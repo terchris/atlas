@@ -1,0 +1,99 @@
+{
+  "id"        : { "valgaar": "2023", "valgtype": "KO", "nivaa": "kommune", "navn": "Hjelmeland", "nr": "1133" },
+  "tidspunkt" : { "rapportGenerert": "2023-11-27T21:39:19", "sisteStemmer": "2023-09-13T09:54:06" },
+  "merknader" : [],
+  "antallsb": 1976,
+  "mandater"  : { "antall": 19, "endring": 0 },
+  "stemmer"   : { "total": 1420, "fhs": 458, "totalForkastede": 8, "fhsForkastede": 4 },
+  "stemmegiving": { "totalGodkjente": 1428, "fhsGodkjente": 462, "totalForkastede": 1, "fhsForkastede": 1 },
+  "frammote"  : { "prosent": 71.9, "endring": 2.8, "prosentStemmegiving": 72.3 },
+  "opptalt"   : { "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0 },
+  "partier": [
+    {
+      "id"        : { "partikategori": 1, "partikode": "A", "navn": "Arbeiderpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 7.85714, "endring": { "samme": -5.11137 }, "antall": { "total": 110, "fhs": 44 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 0, "sisteMandat": { "kvotient": 716.66667, "mandatrang": 18 }, "nesteMandat": { "kvotient": 430.00000, "mandatrang": 31 }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "SV", "navn": "SV - Sosialistisk Venstreparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 6.71429, "endring": { "samme": 1.01713 }, "antall": { "total": 94, "fhs": 38 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "sisteMandat": { "kvotient": 1283.57143, "mandatrang": 10 }, "nesteMandat": { "kvotient": 599.00000, "mandatrang": 23 }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "SP", "navn": "Senterpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 48.21429, "endring": { "samme": 0.91294 }, "antall": { "total": 675, "fhs": 181 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 9, "endring": 0, "sisteMandat": { "kvotient": 747.64706, "mandatrang": 17 }, "nesteMandat": { "kvotient": 668.94737, "mandatrang": 21 }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "KRF", "navn": "Kristelig Folkeparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 10.35714, "endring": { "samme": -0.43746 }, "antall": { "total": 145, "fhs": 45 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 0, "sisteMandat": { "kvotient": 903.33333, "mandatrang": 14 }, "nesteMandat": { "kvotient": 542.00000, "mandatrang": 26 }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "MDG", "navn": "Miljøpartiet De Grønne" },
+      "stemmer": {
+        "resultat"  : { "prosent": 3.42857, "endring": { "samme": -1.29407 }, "antall": { "total": 48, "fhs": 22 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": -1, "sisteMandat": { "kvotient": null, "mandatrang": null }, "nesteMandat": { "kvotient": 679.28571, "mandatrang": 20 }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "H", "navn": "Høyre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 23.42857, "endring": { "samme": 4.91283 }, "antall": { "total": 328, "fhs": 119 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 1, "sisteMandat": { "kvotient": 698.00000, "mandatrang": 19 }, "nesteMandat": { "kvotient": 571.09091, "mandatrang": 24 }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLANKE", "navn": "Blanke" },
+      "stemmer": {
+        "resultat"  : { "prosent": 1.42857, "endring": { "samme": 0.07925 }, "antall": { "total": 20, "fhs": 9 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "sisteMandat": { "kvotient": null, "mandatrang": null }, "nesteMandat": { "kvotient": null, "mandatrang": null }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 0, "partikode": "Andre", "navn": "Andre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00000, "endring": { "samme": 0.00000 }, "antall": { "total": 0, "fhs": 0 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "sisteMandat": { "kvotient": null, "mandatrang": null }, "nesteMandat": { "kvotient": null, "mandatrang": null }, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 0, "partikode": "Andre2", "navn": "Andre2" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00000, "endring": { "samme": 0.00000 }, "antall": { "total": 0, "fhs": 0 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "sisteMandat": { "kvotient": null, "mandatrang": null }, "nesteMandat": { "kvotient": null, "mandatrang": null }, "utjevningAntall": 0 }
+      }
+    }
+  ],
+  "_links": {
+    "related": [],
+    "self"      : { "nr": "1133", "href": "/2023/ko/11/1133", "hrefNavn": "/2023/ko/rogaland/hjelmeland", "navn": "Hjelmeland", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0 },
+    "up"        : { "nr": "11", "href": "/2023/ko/11", "hrefNavn": "/2023/ko/rogaland", "navn": "Rogaland" }
+  }
+}

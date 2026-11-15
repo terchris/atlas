@@ -1,0 +1,90 @@
+# Hand-authored catalogue metadata for Valgdirektoratet's kommunestyrevalg (municipal council
+# election) results.
+# Ingest runs do not modify this file.
+
+source_id: valgresultat-kommunestyrevalg
+upstream_id: kommunestyrevalg
+upstream_url: https://valgresultat.no/api/
+upstream_landing_page: https://valgresultat.no/
+upstream_title: "Valgresultat — Kommunestyrevalg"
+description: |
+  Valgdirektoratet (the Norwegian Electoral Authority) publishes municipal council election
+  results — turnout, per-party vote share, and council seats won — per kommune. Atlas ingests
+  the latest kommunestyrevalg cycle (2023) via `valgresultat.no/api/`'s own real, anonymous
+  HAL+JSON REST API, not the press/info page an earlier investigation pointed at. Atlas's first
+  Valgdirektoratet source, and its first civic-engagement (rather than need-side or supply-side)
+  signal — a recruitment/engagement overlay for NGO-supply data, not a gap-fill for an existing
+  report. v1 ingests kommunestyrevalg only (not Stortings-, fylkestings-, or sametingsvalg) and
+  the latest cycle only; see this source's README for the full reasoning.
+publisher: Valgdirektoratet
+license: NLOD
+license_url: https://data.norge.no/nlod
+periodicity: irregular
+eu_theme: GOVE
+attribution: "Kilde: Valgdirektoratet, Valgresultat"
+
+# 🔵 Licence: Valgdirektoratet is a Norwegian government directorate; its published election
+# results are treated as NLOD under the same default this project applies to an unstated
+# Norwegian public-sector licence, same convention as imdi-bosetting's own manifest note — not
+# independently confirmed on a dedicated Valgdirektoratet terms page (none was found in the time
+# spent).
+
+tags:
+  provider: valgdirektoratet
+  topic: civic-engagement
+  geo: kommune
+  cadence: irregular
+
+dimensions:
+  - code: kommune_nr
+    meaning: The kommune's real 4-digit SSB kommune code, from the API's own id.nr field
+    value_format: "4-digit string, e.g. '1103' = Stavanger"
+    notes: >
+      Confirmed live 2026-10-04: the API's own hierarchy already uses SSB's real kommune codes
+      directly — no crosswalk needed. kommune_nr/region_kind are still re-derived via
+      classify_region_code/region_code_to_kommune_nr downstream, same discipline as every other
+      source, rather than trusting this at face value.
+  - code: year
+    meaning: The election year
+    value_format: "4-digit integer, e.g. 2023"
+    notes: v1 ships the latest kommunestyrevalg cycle only (2023); backfill to 2011/2015/2019 deferred.
+  - code: parti_kode
+    meaning: The party's (or pseudo-party's) stable short code from the API's own partikode field
+    value_format: "e.g. 'A' (Arbeiderpartiet), 'SV', 'RØDT'; the sentinel '_TURNOUT' for the kommune-level turnout row"
+    notes: >
+      Confirmed live: includes real pseudo-party codes alongside registered parties — 'BLANKE'
+      (blank votes) and 'Andre'/'Andre2' (catch-all others) — kept verbatim, not filtered out.
+      '_TURNOUT' is not a real or possible API value; used because this column is part of the
+      raw table's primary key, which cannot be NULL.
+  - code: parti_navn
+    meaning: The party's (or pseudo-party's) full name, verbatim from the API
+    value_format: "Free text, e.g. 'Arbeiderpartiet'; NULL for the kommune-level turnout row"
+    notes: NULL for the kommune-level turnout row.
+  - code: measure
+    meaning: Which figure this row's value is
+    value_format: "frammote_prosent (kommune-level turnout), or stemmer_prosent/stemmer_antall/mandater_antall (per-party vote share/count/seats)"
+    notes: Long format — one row per (kommune, year, party-or-null, measure).
+  - code: value
+    meaning: The measure's value
+    value_format: Numeric.
+    notes: No suppression marker found or expected — election results are not small-cell-suppressed data.
+
+lifecycle: stable
+time_coverage:
+  start: 2023
+  end: 2023
+keywords:
+  - valgresultat
+  - election
+  - kommunestyrevalg
+  - civic-engagement
+  - turnout
+methodology_notes: |
+  Kommunestyrevalg (municipal council election) results, per kommune, for the 2023 cycle — the
+  latest available. Valgdirektoratet's own API has no bulk-fetch shape: one HTTP call per
+  kommune is required (confirmed live, ~371 calls total: 15 fylke-discovery calls + ~356 kommune
+  result calls). Earlier cycles (2011, 2015, 2019) were not ingested — their response shape was
+  not verified to match 2023's, and this project's own experience this session (a sibling
+  source's real year-to-year schema drift) argues against assuming continuity across a decade of
+  cycles without checking each one directly.
+suggested_joins: []

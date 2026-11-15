@@ -9,7 +9,7 @@ report.
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — Phase 1 complete, ready to move to active/ for Phase 2
+## Status: Active — Phase 1 DONE, Phase 2 in progress
 
 **Goal**: Add `valgresultat-kommunestyrevalg` as a served Atlas source — per-kommune turnout and
 party vote share/seats, an NGO-recruitment/civic-engagement overlay the investigation's own

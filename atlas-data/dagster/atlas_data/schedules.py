@@ -3,8 +3,8 @@ Schedules for the Atlas pipeline.
 
 Cadence is derived from what the upstreams actually publish, not from a blanket
 nightly. Every source declares a `periodicity` in its manifest.yml, and across
-Atlas's 55 sources that is: 46 × P1Y (annual), 3 × P1D (daily, the Brreg
-sources), 3 × P1M (monthly, nav-uforetrygd, nav-aap and nav-helt-ledige), and 3 × irregular. Fetching an
+Atlas's 58 sources that is: 48 × P1Y (annual), 3 × P1D (daily, the Brreg
+sources), 3 × P1M (monthly, nav-uforetrygd, nav-aap and nav-helt-ledige), and 4 × irregular. Fetching an
 annual SSB or FHI table every night would be ~15,000 pointless requests a year
 against public-sector APIs Atlas depends on staying welcome at.
 
@@ -219,6 +219,19 @@ _MONTHLY_SOURCE_IDS = [
     "nav-uforetrygd",
 ]
 
+# Sources whose manifest declares periodicity irregular but, unlike
+# redcross-branches, CAN run unattended — the upstream is just event-driven
+# (an election) rather than clock-driven. Does not belong in
+# _ANNUAL_SOURCE_IDS for the same reason _MONTHLY_SOURCE_IDS doesn't: that
+# job's docstring says P1Y, and this is not. Not in
+# cadence.UNSCHEDULED_SOURCES either — that grouping means "no automation
+# condition, cannot run", and this source's automation_condition is
+# cadence.weekly_polled() like every other OTHER_SOURCES asset; a poll
+# between elections just finds nothing new. First member:
+# valgresultat-kommunestyrevalg.
+_IRREGULAR_SOURCE_IDS = [
+    "valgresultat-kommunestyrevalg",
+]
 
 def _asset_selection(source_ids: list[str]) -> AssetSelection:
     """
@@ -242,7 +255,7 @@ annual_sources_job = define_asset_job(
     selection=_asset_selection(_ANNUAL_SOURCE_IDS),
     executor_def=_ingest_executor(),
     description=(
-        "The 46 sources whose manifest declares periodicity P1Y. Polled weekly "
+        "The 48 sources whose manifest declares periodicity P1Y. Polled weekly "
         "rather than annually: publication dates drift by weeks and nobody wants "
         "to discover a new release eleven months late. Weekly means a new "
         "release is picked up within 7 days for ~60 requests a week across 45 "
@@ -370,6 +383,20 @@ redcross_branches_job = define_asset_job(
         "asset (~512MiB working set) and it is scraping someone else's website, "
         "so it should not be competing for the 4 run-pod slots with 37 API "
         "fetches."
+    ),
+)
+valgresultat_job = define_asset_job(
+    name="valgresultat_sources_refresh",
+    selection=_asset_selection(_IRREGULAR_SOURCE_IDS),
+    executor_def=_ingest_executor(),
+    description=(
+        "valgresultat-kommunestyrevalg on its own, not folded into "
+        "annual_sources_refresh (that job is P1Y-only by its own docstring, and "
+        "this source's real cadence is irregular — one election roughly every "
+        "four years). Its automation_condition is cadence.weekly_polled() like "
+        "every other OTHER_SOURCES asset, so it already self-materialises; this "
+        "job exists only so it is reachable by name for a manual run, same "
+        "reasoning as monthly_sources_refresh and seed_sources_refresh."
     ),
 )
 
@@ -827,6 +854,7 @@ jobs = [
     brreg_feed_job,
     brreg_transform_job,
     redcross_branches_job,
+    valgresultat_job,
     transform_job,
     api_v1_checks_job,
     api_v1_publish_job,

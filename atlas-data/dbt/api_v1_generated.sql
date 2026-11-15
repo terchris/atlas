@@ -142,13 +142,13 @@ SUPPLY — voluntary-sector presence:
   distrikt_summary             chapters by district.
   kommune_local_chapters       chapters resolved to a kommune.
 
-PER-SOURCE INDICATOR RELATIONS — 52 of them, one per upstream table, at the
+PER-SOURCE INDICATOR RELATIONS — 55 of them, one per upstream table, at the
 grain the publisher actually uses. The cross-source views above impose ONE
 shape on every source; these keep the source''s own dimensions, so a breakdown
 those views flatten away (a sex, an age band, a household or family type, a
 parental-education split) is only answerable here.
 
-🔴 ALL 52 ARE stability:source. THE COLUMN SET FOLLOWS THE PUBLISHER, NOT
+🔴 ALL 55 ARE stability:source. THE COLUMN SET FOLLOWS THE PUBLISHER, NOT
 ATLAS. If SSB, FHI or Bufdir adds, renames or drops a dimension, these change
 with it — that is the deliberate trade for getting the real grain. Filter
 `meta_endpoints?tags=cs.{stability:curated}` for the relations whose shape
@@ -178,17 +178,19 @@ same source_id, and through the ref_* lists above where one exists.
     indicators__lottstift_momskompensasjon
   nav (3):
     indicators__nav_aap indicators__nav_helt_ledige indicators__nav_uforetrygd
-  ssb (19):
+  ssb (21):
     indicators__ssb_06083 indicators__ssb_06913 indicators__ssb_06944
     indicators__ssb_06947 indicators__ssb_07459 indicators__ssb_08484
     indicators__ssb_08487 indicators__ssb_08764 indicators__ssb_09405
-    indicators__ssb_09406 indicators__ssb_09429 indicators__ssb_10826
-    indicators__ssb_12063 indicators__ssb_12131 indicators__ssb_12132
-    indicators__ssb_12292 indicators__ssb_12451 indicators__ssb_12944
-    indicators__ssb_13995
+    indicators__ssb_09406 indicators__ssb_09429 indicators__ssb_10501
+    indicators__ssb_10826 indicators__ssb_12063 indicators__ssb_12131
+    indicators__ssb_12132 indicators__ssb_12292 indicators__ssb_12451
+    indicators__ssb_12891 indicators__ssb_12944 indicators__ssb_13995
   udir (4):
     indicators__udir_elevundersokelsen_mobbing indicators__udir_fravar
     indicators__udir_gsi indicators__udir_nasjonale_prover
+  valgdirektoratet (1):
+    indicators__valgresultat_kommunestyrevalg
 
 REFERENCE:
   dim_kommune                  the municipality dimension. Keeps SSB''s 9999
@@ -2301,6 +2303,29 @@ COMMENT ON COLUMN api_v1.indicators__ssb_09429.value IS 'The measured value. NUL
 COMMENT ON COLUMN api_v1.indicators__ssb_09429.status IS 'The publisher''s own suppression or quality marker for this cell, passed through verbatim.';
 COMMENT ON COLUMN api_v1.indicators__ssb_09429.updated_at IS 'When Atlas last loaded this row from the upstream.';
 
+-- indicators__ssb_10501  ←  marts.mart_indicators__ssb_10501
+CREATE OR REPLACE VIEW api_v1.indicators__ssb_10501 AS SELECT * FROM marts.mart_indicators__ssb_10501;
+COMMENT ON VIEW api_v1.indicators__ssb_10501 IS 'Per-source indicator data for ssb-10501 (SSB), at the publisher''s own grain.
+
+Persons by first name, per year — a reference list added for identifying Norwegian first
+names in free text, not a kommune-level demographic indicator. One row per (first_name,
+year). Nationwide only; SSB publishes no kommune/fylke breakdown for this table.
+
+🔴 NOT AN EXHAUSTIVE NAME LIST. Only first names used by 200 or more persons in Norway at
+year-end appear as a row, in any year — a name with fewer bearers never appears here at
+all. This list is a useful floor for catching common names, not a ceiling for catching
+every real one.
+🔵 stability:source — the column set here follows SSB table 10501, not Atlas.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.source_id IS 'Atlas catalogue id for this ingest — always ssb-10501.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.first_name IS 'The first name, properly cased as SSB publishes it. Only names used by 200+ persons in Norway at year-end appear here — this is NOT an exhaustive list of Norwegian first names.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.sex IS 'male / female, derived from SSB''s name-code gender prefix. Never ''all'' — every row here is gender-specific.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.year IS 'Calendar year. 2013-2025.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.contents_code IS 'SSB ContentsCode — degenerate, always ''Personer'' for this table.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.contents_label IS 'Human-readable gloss for contents_code.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.value IS 'Count of persons with this first name at year-end. NULL where SSB suppressed the cell (200 or fewer bearers that year).';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.status IS 'SSB''s own suppression or quality marker for this cell. NULL when value is present.';
+COMMENT ON COLUMN api_v1.indicators__ssb_10501.updated_at IS 'When Atlas last loaded this row from the upstream.';
+
 -- indicators__ssb_10826  ←  marts.mart_indicators__ssb_10826
 CREATE OR REPLACE VIEW api_v1.indicators__ssb_10826 AS SELECT * FROM marts.mart_indicators__ssb_10826;
 COMMENT ON VIEW api_v1.indicators__ssb_10826 IS 'Per-source indicator data for ssb-10826 (Statistisk sentralbyrå), at the publisher''s own grain.
@@ -2441,6 +2466,29 @@ COMMENT ON COLUMN api_v1.indicators__ssb_12451.contents_label IS 'Human-readable
 COMMENT ON COLUMN api_v1.indicators__ssb_12451.value IS 'The measure''s value for this kommune and quarter. No suppression observed live.';
 COMMENT ON COLUMN api_v1.indicators__ssb_12451.status IS 'SSB''s own cell-level status flag, when one exists (none observed at ingest time).';
 COMMENT ON COLUMN api_v1.indicators__ssb_12451.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
+
+-- indicators__ssb_12891  ←  marts.mart_indicators__ssb_12891
+CREATE OR REPLACE VIEW api_v1.indicators__ssb_12891 AS SELECT * FROM marts.mart_indicators__ssb_12891;
+COMMENT ON VIEW api_v1.indicators__ssb_12891 IS 'Per-source indicator data for ssb-12891 (SSB), at the publisher''s own grain.
+
+Surnames used by 200 or more persons, per year — a reference list added for identifying
+Norwegian surnames in free text, alongside mart_indicators__ssb_10501 (first names). One
+row per (surname, year). Nationwide only; SSB publishes no kommune/fylke breakdown for this
+table.
+
+🔴 NOT AN EXHAUSTIVE SURNAME LIST. Only surnames used by 200 or more persons appear as a
+row. Unlike the first-name caveat above, this threshold is not an arbitrary
+disclosure-avoidance cutoff — it is the exact threshold Norwegian naming law uses to
+protect rarer surnames from being freely adopted by others.
+🔵 stability:source — the column set here follows SSB table 12891, not Atlas.';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.source_id IS 'Atlas catalogue id for this ingest — always ssb-12891.';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.surname IS 'The surname, properly cased as SSB publishes it. Only surnames used by 200+ persons appear here — this is NOT an exhaustive list of Norwegian surnames, and the 200-person floor is Norwegian naming law''s own protection boundary.';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.year IS 'Calendar year. 2018-2025.';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.contents_code IS 'SSB ContentsCode — degenerate, always ''Personer'' for this table.';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.contents_label IS 'Human-readable gloss for contents_code.';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.value IS 'Count of persons with this surname at year-end. NULL where SSB suppressed the cell (200 or fewer bearers that year).';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.status IS 'SSB''s own suppression or quality marker for this cell. NULL when value is present.';
+COMMENT ON COLUMN api_v1.indicators__ssb_12891.updated_at IS 'When Atlas last loaded this row from the upstream.';
 
 -- indicators__ssb_12944  ←  marts.mart_indicators__ssb_12944
 CREATE OR REPLACE VIEW api_v1.indicators__ssb_12944 AS SELECT * FROM marts.mart_indicators__ssb_12944;
@@ -2584,6 +2632,31 @@ COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.contents_code IS 'Atl
 COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.contents_label IS 'The real measure label, verbatim from the API (Skalapoeng/Usikkerhet/Antall elever deltatt).';
 COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.value IS 'The measure''s value for this region/grade/subject/year slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
 COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
+
+-- indicators__valgresultat_kommunestyrevalg  ←  marts.mart_indicators__valgresultat_kommunestyrevalg
+CREATE OR REPLACE VIEW api_v1.indicators__valgresultat_kommunestyrevalg AS SELECT * FROM marts.mart_indicators__valgresultat_kommunestyrevalg;
+COMMENT ON VIEW api_v1.indicators__valgresultat_kommunestyrevalg IS 'Per-source indicator data for valgresultat-kommunestyrevalg (Valgdirektoratet), at the publisher''s own grain.
+
+Per-source indicator relation for `valgresultat-kommunestyrevalg` (Valgdirektoratet),
+published at the grain the publisher actually uses rather than flattened into the
+cross-source views. One row per (region_code, year, parti_kode, measure). Atlas''s first
+Valgdirektoratet source, and its first civic-engagement signal.
+🔴 stability:source — the column set here follows Valgdirektoratet, not Atlas. If the
+publisher adds, renames or drops a dimension, this relation changes with it. That is the
+deliberate trade for getting the real grain; prefer a stability:curated relation if you
+need a shape Atlas promises to hold still. Decode codes through meta_dimensions filtered
+to source_id=valgresultat-kommunestyrevalg.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.source_id IS 'Atlas catalogue id for this ingest — always valgresultat-kommunestyrevalg.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.region_code IS 'The kommune''s real 4-digit SSB kommune code, verbatim from the API''s own id.nr field.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.kommune_nr IS 'Four-digit kommune code, derived through region_code_to_kommune_nr.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.region_kind IS 'What region_code is, from classify_region_code — ''kommune'' for every real row this source produces.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.year IS 'The election year. v1 ships 2023 only (the latest kommunestyrevalg cycle).';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.parti_kode IS 'The party''s (or pseudo-party''s, e.g. BLANKE/Andre/Andre2) stable short code. The sentinel ''_TURNOUT'' for the kommune-level turnout row, which has no real party dimension.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.parti_navn IS 'The party''s (or pseudo-party''s) full name, verbatim from the API. NULL for the turnout row.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.contents_code IS 'Atlas-normalised variable code: fixed prefix `valgresultat_kommunestyrevalg__` joined with the measure. Unique only in combination with parti_kode.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.contents_label IS 'The real measure name, verbatim (frammote_prosent/stemmer_prosent/stemmer_antall/mandater_antall).';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.value IS 'The measure''s value. No suppression marker — election results are not small-cell-suppressed.';
+COMMENT ON COLUMN api_v1.indicators__valgresultat_kommunestyrevalg.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
 
 -- ingest_health  ←  marts.mart_ingest_health
 CREATE OR REPLACE VIEW api_v1.ingest_health AS SELECT * FROM marts.mart_ingest_health;

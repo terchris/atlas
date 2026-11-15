@@ -6,12 +6,12 @@ This section is for **anyone consuming Atlas's public PostgREST API** to build t
 
 <!-- BEGIN holdings (generated) -->
 
-**55 upstream sources** from **10 publishers**, served as **92 read-only relations**.
+**58 upstream sources** from **11 publishers**, served as **95 read-only relations**.
 
 | publisher | sources | broadly |
 |---|---|---|
 | Folkehelseinstituttet | 21 | public health, and the Ungdata youth surveys |
-| Statistisk sentralbyrå | 18 | population, income, families, housing, education, crime |
+| Statistisk sentralbyrå | 20 | population, income, families, housing, education, crime |
 | Utdanningsdirektoratet | 4 | — |
 | Brønnøysundregistrene | 3 | the company and voluntary-organisation registers |
 | Arbeids- og velferdsdirektoratet | 3 | — |
@@ -20,10 +20,11 @@ This section is for **anyone consuming Atlas's public PostgREST API** to build t
 | Integrerings- og mangfoldsdirektoratet | 1 | — |
 | Lotteri- og stiftelsestilsynet | 1 | — |
 | Norges Røde Kors | 1 | local chapters and their activities |
+| Valgdirektoratet | 1 | — |
 
-By EU data theme: **SOCI** 28 (society) · **HEAL** 12 (health) · **EDUC** 9 (education) · **GOVE** 5 (government) · **JUST** 1 (justice).
+By EU data theme: **SOCI** 30 (society) · **HEAL** 12 (health) · **EDUC** 9 (education) · **GOVE** 6 (government) · **JUST** 1 (justice).
 
-Licences: **NLOD** for 51 of 55 — Norwegian public data, free to reuse with attribution. The exceptions are `nav-aap` (CC BY 4.0) and `nav-helt-ledige` (CC BY 4.0) and `nav-uforetrygd` (CC BY 4.0) and `redcross-branches` (permissive) — Red Cross's own data rather than the state's.
+Licences: **NLOD** for 54 of 58 — Norwegian public data, free to reuse with attribution. The exceptions are `nav-aap` (CC BY 4.0) and `nav-helt-ledige` (CC BY 4.0) and `nav-uforetrygd` (CC BY 4.0) and `redcross-branches` (permissive) — Red Cross's own data rather than the state's.
 
 ### What you can query
 
@@ -85,18 +86,21 @@ Licences: **NLOD** for 51 of 55 — Norwegian public data, free to reuse with at
 | `indicators__ssb_09405` | Per-source indicator data for ssb-09405, at the publisher's own grain. |
 | `indicators__ssb_09406` | Per-source indicator data for ssb-09406, at the publisher's own grain. |
 | `indicators__ssb_09429` | Per-source indicator data for ssb-09429 (Statistisk sentralbyrå), at the publisher's own grain. |
+| `indicators__ssb_10501` | Per-source indicator data for ssb-10501 (SSB), at the publisher's own grain. |
 | `indicators__ssb_10826` | Per-source indicator data for ssb-10826 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__ssb_12063` | Per-source indicator data for ssb-12063 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__ssb_12131` | Per-source indicator data for ssb-12131 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__ssb_12132` | Per-source indicator data for ssb-12132 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__ssb_12292` | Per-source indicator data for ssb-12292 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__ssb_12451` | Per-source indicator data for ssb-12451 (Statistisk sentralbyrå), at the publisher's own grain. |
+| `indicators__ssb_12891` | Per-source indicator data for ssb-12891 (SSB), at the publisher's own grain. |
 | `indicators__ssb_12944` | Per-source indicator data for ssb-12944 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__ssb_13995` | Per-source indicator data for ssb-13995 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__udir_elevundersokelsen_mobbing` | Per-source indicator data for udir-elevundersokelsen-mobbing (Utdanningsdirektoratet), at the publisher's own grain. |
 | `indicators__udir_fravar` | Per-source indicator data for udir-fravar (Utdanningsdirektoratet), at the publisher's own grain. |
 | `indicators__udir_gsi` | Per-source indicator data for udir-gsi (Utdanningsdirektoratet), at the publisher's own grain. |
 | `indicators__udir_nasjonale_prover` | Per-source indicator data for udir-nasjonale-prover (Utdanningsdirektoratet), at the publisher's own grain. |
+| `indicators__valgresultat_kommunestyrevalg` | Per-source indicator data for valgresultat-kommunestyrevalg (Valgdirektoratet), at the publisher's own grain. |
 | `ingest_health` | One row per source: its most recent completed ingest run, and whether that run succeeded. |
 | `kommune_befolkning_alder` | Population by kommune, year and age band — the denominator layer for rates. |
 | `kommune_local_chapters` | One row per local chapter resolved to a kommune, with its NGO and category. |

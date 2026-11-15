@@ -129,3 +129,16 @@ publishers:
       (momskompensasjon) — the financial-resolution half of the Norwegian
       NGO sector that Brreg's own Frivillighetsregisteret (status/ICNPO
       category, already in `dim_brreg_enhet`) does not carry on its own.
+
+  - id: valgdirektoratet
+    display_name: Valgdirektoratet
+    homepage: https://www.valg.no/
+    logo: /img/publishers/valgdirektoratet.svg
+    feedback_url: https://www.valg.no/om-valgdirektoratet/om-valgdirektoratet/
+    notes: |
+      The Norwegian Electoral Authority. Publishes municipal council
+      election (kommunestyrevalg) results — turnout, per-party vote share,
+      and council seats — per kommune, via a real anonymous REST API
+      (`valgresultat.no/api/`), not the press/info page an earlier
+      investigation pointed at. A civic-engagement signal, not a need-side
+      or supply-side measurement.

@@ -344,6 +344,123 @@ models:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns: [source_id, region_code, education_level, sex, year, contents_code]
 
+  - name: indicators__ssb_10501
+    description: |
+      Per-source indicator passthrough for SSB 10501 — persons by first name, per
+      year. One row per (first_name, year). Nationwide only; no kommune/fylke
+      breakdown exists in this table.
+
+      ⚠️ NOT AN EXHAUSTIVE NAME LIST. Only first names used by 200 or more
+      persons in Norway at year-end appear as a row, in any year. Added as a
+      reference list for identifying Norwegian first names in free text
+      (name-scrubbing), not as a demographic indicator in the usual Atlas sense.
+    columns:
+      - name: source_id
+        description: "Atlas source identifier for the upstream table this row came from — the same id used by meta_sources and meta_dimensions."
+        data_tests:
+          - not_null
+          - accepted_values: {values: [ssb-10501]}
+        data_type: text
+      - name: first_name
+        description: "The first name, properly cased as SSB publishes it (e.g. \"Abigail\"). Only names used by 200+ persons in Norway at year-end appear here at all — this is NOT an exhaustive list of Norwegian first names."
+        data_tests:
+          - not_null
+        data_type: text
+      - name: sex
+        description: "male / female, derived from SSB's name-code gender prefix (1=girl, 2=boy). Never \"all\" — every row in this table is gender-specific."
+        data_tests:
+          - not_null
+          - accepted_values: {values: [male, female]}
+        data_type: text
+      - name: year
+        description: "Calendar year (from SSB's Tid dimension)."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 2013, max_value: 2040}
+        data_type: integer
+      - name: contents_code
+        description: "SSB ContentsCode — degenerate, always \"Personer\" for this table."
+        data_tests:
+          - not_null
+          - accepted_values: {values: [Personer]}
+        data_type: text
+      - name: contents_label
+        description: "Human-readable gloss for contents_code."
+        data_type: text
+      - name: value
+        description: "Count of persons with this first name at year-end. NULL where SSB suppressed the cell (200 or fewer bearers that year) — see status."
+        data_type: numeric
+      - name: status
+        description: "SSB's own suppression or quality marker for this cell, passed through verbatim. NULL when value is present."
+        data_type: text
+      - name: updated_at
+        description: "When Atlas last loaded this row from the upstream."
+        data_tests: [not_null]
+        data_type: timestamp with time zone
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          # ⚠️ `sex` IS PART OF THE KEY, NOT (source_id, first_name, year,
+          # contents_code). Measured, not assumed: 8 names in this table are
+          # genuinely unisex (Alaa, Inge, Isa, Kim, Marian, Nikola, Thanh, X) —
+          # each carries its own SSB code per sex (e.g. 1KIM and 2KIM) and a
+          # shared label ("Kim"). Omitting sex from the PK produced 104 false
+          # "duplicates" (8 names × 13 years) on first build of this model.
+          combination_of_columns: [source_id, first_name, sex, year, contents_code]
+
+  - name: indicators__ssb_12891
+    description: |
+      Per-source indicator passthrough for SSB 12891 — surnames used by 200+
+      persons, per year. One row per (surname, year). Nationwide only; no
+      kommune/fylke breakdown exists in this table. Companion to
+      indicators__ssb_10501 (first names).
+
+      ⚠️ NOT AN EXHAUSTIVE SURNAME LIST. Only surnames used by 200 or more
+      persons appear as a row. Unlike the first-name caveat above, this
+      threshold is not an arbitrary disclosure-avoidance cutoff — it is the
+      exact threshold Norwegian naming law uses to protect rarer surnames from
+      being freely adopted by others. Added as a reference list for identifying
+      Norwegian surnames in free text (name-scrubbing).
+    columns:
+      - name: source_id
+        description: "Atlas source identifier for the upstream table this row came from — the same id used by meta_sources and meta_dimensions."
+        data_tests:
+          - not_null
+          - accepted_values: {values: [ssb-12891]}
+        data_type: text
+      - name: surname
+        description: "The surname, properly cased as SSB publishes it (e.g. \"Abbas\"). Only surnames used by 200+ persons appear here at all — this is NOT an exhaustive list of Norwegian surnames, and the 200-person floor is Norwegian naming law's own protection boundary."
+        data_tests:
+          - not_null
+        data_type: text
+      - name: year
+        description: "Calendar year (from SSB's Tid dimension)."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 2018, max_value: 2040}
+        data_type: integer
+      - name: contents_code
+        description: "SSB ContentsCode — degenerate, always \"Personer\" for this table."
+        data_tests:
+          - not_null
+          - accepted_values: {values: [Personer]}
+        data_type: text
+      - name: contents_label
+        description: "Human-readable gloss for contents_code."
+        data_type: text
+      - name: value
+        description: "Count of persons with this surname at year-end. NULL where SSB suppressed the cell (200 or fewer bearers that year) — see status."
+        data_type: numeric
+      - name: status
+        description: "SSB's own suppression or quality marker for this cell, passed through verbatim. NULL when value is present."
+        data_type: text
+      - name: updated_at
+        description: "When Atlas last loaded this row from the upstream."
+        data_tests: [not_null]
+        data_type: timestamp with time zone
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [source_id, surname, year, contents_code]
+
   - name: indicators__ssb_12063
     description: Per-source indicator passthrough for SSB KOSTRA 12063 (municipal leisure services).
     columns:
@@ -2864,6 +2981,90 @@ models:
             - source_id
             - organisasjonsnummer
             - year
+
+  - name: indicators__valgresultat_kommunestyrevalg
+    description: |-
+      Per-source passthrough for Valgdirektoratet's kommunestyrevalg (municipal council
+      election) results — turnout, per-party vote share, and council seats won. One row per
+      (region_code, year, parti_kode, measure). Atlas's first Valgdirektoratet source, and its
+      first civic-engagement signal.
+    columns:
+      - name: source_id
+        description: Atlas catalogue id for this ingest — always valgresultat-kommunestyrevalg.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [valgresultat-kommunestyrevalg]
+        data_type: text
+      - name: region_code
+        description: The kommune's real 4-digit SSB kommune code, verbatim from the API's own id.nr field.
+        data_tests:
+          - not_null
+        data_type: text
+      - name: kommune_nr
+        description: Four-digit kommune code, derived through region_code_to_kommune_nr.
+        data_tests:
+          - relationships:
+              to: ref('dim_kommune')
+              field: kommune_nr
+        data_type: text
+      - name: region_kind
+        description: What region_code is, from classify_region_code — 'kommune' for every real row this source produces.
+        data_tests:
+          - not_null
+          - relationships: {to: ref('ref_region_kind'), field: region_kind}
+        data_type: text
+      - name: year
+        description: The election year. v1 ships 2023 only (the latest kommunestyrevalg cycle).
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 2009
+              max_value: 2030
+        data_type: integer
+      - name: parti_kode
+        description: >-
+          The party's (or pseudo-party's, e.g. BLANKE/Andre/Andre2) stable short code. The
+          sentinel '_TURNOUT' for the kommune-level turnout row, which has no real party
+          dimension.
+        data_tests:
+          - not_null
+        data_type: text
+      - name: parti_navn
+        description: The party's (or pseudo-party's) full name, verbatim from the API. NULL for the turnout row.
+        data_type: text
+      - name: contents_code
+        description: |
+          Atlas-normalised variable code: fixed prefix `valgresultat_kommunestyrevalg__`
+          joined with the measure (frammote_prosent/stemmer_prosent/stemmer_antall/
+          mandater_antall). Unique only in combination with parti_kode — many parties share the
+          same measure.
+        data_tests:
+          - not_null
+        data_type: text
+      - name: contents_label
+        description: The real measure name, verbatim (frammote_prosent/stemmer_prosent/stemmer_antall/mandater_antall).
+        data_tests:
+          - not_null
+        data_type: text
+      - name: value
+        description: The measure's value. No suppression marker — election results are not small-cell-suppressed.
+        data_tests:
+          - not_null
+        data_type: numeric
+      - name: updated_at
+        description: Timestamp when the row was last written by ingest (from raw.loaded_at).
+        data_tests:
+          - not_null
+        data_type: timestamp with time zone
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - source_id
+            - region_code
+            - year
+            - parti_kode
+            - contents_code
 
   - name: indicators__husbanken_bostotte
     description: |-

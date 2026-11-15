@@ -62,6 +62,15 @@ See _factory.make_raw_ingest_asset. Currently:
   Lottstift source. Trivially cheap — 6 HTTP calls for one run, annual
   data, polled weekly like the sources above — see
   atlas-data/ingest/src/sources/lottstift-momskompensasjon/README.md.
+- valgresultat-kommunestyrevalg: discovers fylke/kommune lists from the API's
+  own HAL+JSON _links.related arrays, then one HTTP call per kommune (no
+  bulk-fetch shape). Atlas's first Valgdirektoratet source. ~371 calls for
+  one run (15 fylke-discovery + ~356 kommune results), not trivial but not
+  expensive, polled weekly like the sources above even though the real
+  upstream cadence is irregular (event-driven, per election) — a poll
+  between elections just finds nothing new, same "upsert is a no-op"
+  reasoning this project already applies elsewhere. See
+  atlas-data/ingest/src/sources/valgresultat-kommunestyrevalg/README.md.
 - redcross-branches: Crawlee-based scraper of Red Cross chapter pages.
   Heavier resource profile (per UIS Dagster INVESTIGATE — headless browser
   state, ~512MiB working set).
@@ -97,6 +106,7 @@ OTHER_SOURCES = [
     "udir-fravar",
     "udir-gsi",
     "udir-nasjonale-prover",
+    "valgresultat-kommunestyrevalg",
 ]
 
 # redcross-branches is absent from the scheduled list on purpose — it has no
@@ -113,6 +123,7 @@ assets = [
             "udir-fravar",
             "udir-gsi",
             "udir-nasjonale-prover",
+            "valgresultat-kommunestyrevalg",
         ],
         group_name="raw_other",
         automation_condition=cadence.weekly_polled(),

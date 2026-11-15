@@ -1,0 +1,1762 @@
+{
+  "id"        : { "valgaar": "2023", "valgtype": "KO", "nivaa": "land", "navn": "norge", "nr": "0" },
+  "tidspunkt" : { "rapportGenerert": "2023-11-27T21:39:21", "sisteStemmer": "2023-09-15T12:21:44" },
+  "merknader" : [],
+  "antallsb": 4341850,
+  "mandater"  : { "antall": 9125, "endring": -211 },
+  "stemmer"   : { "total": 2699900, "fhs": 1325002, "totalForkastede": 4379, "fhsForkastede": 3531 },
+  "stemmegiving": { "totalGodkjente": 2711471, "fhsGodkjente": 1331764, "totalForkastede": 2365, "fhsForkastede": 586 },
+  "frammote"  : { "prosent": 62.2, "endring": -2.2, "prosentStemmegiving": 62.4 },
+  "opptalt"   : { "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0 },
+  "partier": [
+    {
+      "id"        : { "partikategori": 1, "partikode": "A", "navn": "Arbeiderpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 21.58971, "endring": { "samme": -3.18825 }, "antall": { "total": 576082, "fhs": 283221 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2263, "endring": -316, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "SV", "navn": "SV - Sosialistisk Venstreparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 6.87973, "endring": { "samme": 0.77924 }, "antall": { "total": 183573, "fhs": 97318 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 531, "endring": 74, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "RØDT", "navn": "Rødt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 3.48160, "endring": { "samme": -0.29518 }, "antall": { "total": 92900, "fhs": 49099 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 205, "endring": 12, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "SP", "navn": "Senterpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 8.15525, "endring": { "samme": -6.24679 }, "antall": { "total": 217608, "fhs": 84177 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1485, "endring": -781, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "KRF", "navn": "Kristelig Folkeparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 3.98251, "endring": { "samme": -0.01305 }, "antall": { "total": 106266, "fhs": 48278 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 396, "endring": -15, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "MDG", "navn": "Miljøpartiet De Grønne" },
+      "stemmer": {
+        "resultat"  : { "prosent": 4.20231, "endring": { "samme": -2.60257 }, "antall": { "total": 112131, "fhs": 59989 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 169, "endring": -138, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "V", "navn": "Venstre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 5.02467, "endring": { "samme": 1.13606 }, "antall": { "total": 134074, "fhs": 62823 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 309, "endring": 45, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "H", "navn": "Høyre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 25.85720, "endring": { "samme": 5.77355 }, "antall": { "total": 689952, "fhs": 361957 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1851, "endring": 363, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "FRP", "navn": "Fremskrittspartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 11.34505, "endring": { "samme": 3.11749 }, "antall": { "total": 302722, "fhs": 143904 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1007, "endring": 306, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "AAN", "navn": "Alliansen - Alternativ for Norge" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03740, "endring": { "samme": 0.03740 }, "antall": { "total": 998, "fhs": 528 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "ARJA", "navn": "Árja" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00585, "endring": { "samme": 0.00462 }, "antall": { "total": 156, "fhs": 70 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "DEMN", "navn": "Norgesdemokratene" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.49627, "endring": { "samme": 0.10702 }, "antall": { "total": 13242, "fhs": 6058 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 10, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "FNB", "navn": "Folkets Parti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.17194, "endring": { "samme": -2.26226 }, "antall": { "total": 4588, "fhs": 2216 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": -51, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "HELSE", "navn": "Helsepartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01934, "endring": { "samme": -0.09920 }, "antall": { "total": 516, "fhs": 234 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "INP", "navn": "Industri- og Næringspartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 2.99799, "endring": { "samme": 2.99799 }, "antall": { "total": 79996, "fhs": 37279 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 238, "endring": 238, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "KRISTNE", "navn": "Konservativt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.46385, "endring": { "samme": 0.07158 }, "antall": { "total": 12377, "fhs": 5620 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 13, "endring": 7, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "KYST", "navn": "Kystpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02151, "endring": { "samme": 0.00407 }, "antall": { "total": 574, "fhs": 216 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "LIBS", "navn": "Liberalistene" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.17603, "endring": { "samme": 0.00735 }, "antall": { "total": 4697, "fhs": 2053 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "NKP", "navn": "Norges Kommunistiske Parti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03129, "endring": { "samme": 0.00061 }, "antall": { "total": 835, "fhs": 368 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "PP", "navn": "Pensjonistpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 1.49173, "endring": { "samme": 0.36036 }, "antall": { "total": 39804, "fhs": 22843 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 84, "endring": 25, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "PS", "navn": "Partiet Sentrum" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.42176, "endring": { "samme": 0.42176 }, "antall": { "total": 11254, "fhs": 4955 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 7, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "SAME", "navn": "Samefolkets Parti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00532, "endring": { "samme": -0.00157 }, "antall": { "total": 142, "fhs": 59 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "AL", "navn": "Arendalslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00660, "endring": { "samme": 0.00660 }, "antall": { "total": 176, "fhs": 61 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "AL_SV_R", "navn": "Fellesliste Sosialistisk Venstreparti og Rødt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00266, "endring": { "samme": 0.00266 }, "antall": { "total": 71, "fhs": 26 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "APKRF", "navn": "Arbeiderpartiet og Kristelig Folkeparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01480, "endring": { "samme": 0.00120 }, "antall": { "total": 395, "fhs": 203 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 10, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "APV", "navn": "Fellesliste for Arbeiderpartiet og Venstre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00349, "endring": { "samme": 0.00349 }, "antall": { "total": 93, "fhs": 40 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "ASKØY", "navn": "Askøylisten" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03534, "endring": { "samme": -0.04443 }, "antall": { "total": 943, "fhs": 493 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": -3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BBL", "navn": "By- og bygdelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.18761, "endring": { "samme": -0.01727 }, "antall": { "total": 5006, "fhs": 2305 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 12, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BEBL", "navn": "Beiarn Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00750, "endring": { "samme": 0.00310 }, "antall": { "total": 200, "fhs": 97 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BFR", "navn": "Bygdelista Framover" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02181, "endring": { "samme": 0.02181 }, "antall": { "total": 582, "fhs": 327 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 8, "endring": 8, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BJBYGD", "navn": "Bjerkreim Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00971, "endring": { "samme": 0.00971 }, "antall": { "total": 259, "fhs": 108 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BJLISTA", "navn": "Bjerkreimlista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00229, "endring": { "samme": 0.00229 }, "antall": { "total": 61, "fhs": 19 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLANKE", "navn": "Blanke" },
+      "stemmer": {
+        "resultat"  : { "prosent": 1.18363, "endring": { "samme": 0.30967 }, "antall": { "total": 31583, "fhs": 13025 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLBU", "navn": "Buviklista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01578, "endring": { "samme": 0.00258 }, "antall": { "total": 421, "fhs": 123 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLFLÅ", "navn": "Bygdelista for Flå" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01139, "endring": { "samme": 0.00107 }, "antall": { "total": 304, "fhs": 150 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLI", "navn": "Bygdelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00375, "endring": { "samme": 0.00375 }, "antall": { "total": 100, "fhs": 23 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLLOM", "navn": "Bygdalista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01379, "endring": { "samme": 0.00727 }, "antall": { "total": 368, "fhs": 192 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLSTA", "navn": "Bygdelista i Stange" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01225, "endring": { "samme": 0.00297 }, "antall": { "total": 327, "fhs": 85 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLTS", "navn": "Bygdalista i Vågå" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02931, "endring": { "samme": 0.01112 }, "antall": { "total": 782, "fhs": 350 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLV", "navn": "Bygdelista i Vang" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01162, "endring": { "samme": 0.00662 }, "antall": { "total": 310, "fhs": 138 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLVA", "navn": "Bygdelista Valle" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00592, "endring": { "samme": 0.00592 }, "antall": { "total": 158, "fhs": 66 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLVS", "navn": "Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00892, "endring": { "samme": 0.00012 }, "antall": { "total": 238, "fhs": 101 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BMG", "navn": "Bygdelista for Midtre Gauldal" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03073, "endring": { "samme": 0.01261 }, "antall": { "total": 820, "fhs": 226 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BOF", "navn": "Borgerlig fellesliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00618, "endring": { "samme": -0.00056 }, "antall": { "total": 165, "fhs": 87 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BOK", "navn": "Bygdeliste for hele Osen kommune" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00682, "endring": { "samme": 0.00682 }, "antall": { "total": 182, "fhs": 65 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BRG", "navn": "Bergenslisten" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.27665, "endring": { "samme": 0.27665 }, "antall": { "total": 7382, "fhs": 3872 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BS", "navn": "Bygdalista i Skjåk" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01121, "endring": { "samme": 0.00476 }, "antall": { "total": 299, "fhs": 212 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BVS", "navn": "Bygdelista Våler i Solør" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01267, "endring": { "samme": 0.00078 }, "antall": { "total": 338, "fhs": 89 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYG", "navn": "Bygdalista i Gausdal" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02192, "endring": { "samme": 0.01089 }, "antall": { "total": 585, "fhs": 254 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYGDEL", "navn": "Bygdelista for Nordre Land" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00723, "endring": { "samme": 0.00723 }, "antall": { "total": 193, "fhs": 83 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYGDL", "navn": "Bygdelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00877, "endring": { "samme": -0.01956 }, "antall": { "total": 234, "fhs": 86 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYGDS", "navn": "Bygdelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01833, "endring": { "samme": 0.00438 }, "antall": { "total": 489, "fhs": 101 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYGKV", "navn": "Bygdelisten" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00465, "endring": { "samme": 0.00465 }, "antall": { "total": 124, "fhs": 56 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYGS", "navn": "Bygdalista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00813, "endring": { "samme": -0.01073 }, "antall": { "total": 217, "fhs": 94 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": -5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYKB", "navn": "Bykle Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00161, "endring": { "samme": 0.00161 }, "antall": { "total": 43, "fhs": 15 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYLA", "navn": "By- og Landlista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03703, "endring": { "samme": 0.03703 }, "antall": { "total": 988, "fhs": 323 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYMA", "navn": "Bygdelista i Måsøy" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00592, "endring": { "samme": 0.00592 }, "antall": { "total": 158, "fhs": 110 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYMILJØ", "navn": "Bymiljølista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.05408, "endring": { "samme": 0.01348 }, "antall": { "total": 1443, "fhs": 547 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYS", "navn": "Seter kretsliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00139, "endring": { "samme": -0.00033 }, "antall": { "total": 37, "fhs": 25 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BÅTL", "navn": "BÅTSFJORDLISTA" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01143, "endring": { "samme": 0.01143 }, "antall": { "total": 305, "fhs": 121 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "DOV", "navn": "Dovrelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00768, "endring": { "samme": -0.00756 }, "antall": { "total": 205, "fhs": 99 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "DSL", "navn": "Deanu Sámelistu - Samelista i Tana" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00787, "endring": { "samme": 0.00068 }, "antall": { "total": 210, "fhs": 104 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "ETL", "navn": "Evenes Tverrpolitiske Liste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00888, "endring": { "samme": 0.00049 }, "antall": { "total": 237, "fhs": 128 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FA", "navn": "Din Stemme" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00652, "endring": { "samme": 0.00652 }, "antall": { "total": 174, "fhs": 68 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FDL", "navn": "Flakstad distriktsliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00772, "endring": { "samme": 0.00507 }, "antall": { "total": 206, "fhs": 51 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FESVR", "navn": "Fellesliste SV/RØDT Måsøy" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00079, "endring": { "samme": 0.00079 }, "antall": { "total": 21, "fhs": 14 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FH", "navn": "Framtida Holtålen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01645, "endring": { "samme": 0.00680 }, "antall": { "total": 439, "fhs": 147 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FHF", "navn": "Fellesliste for Høyre og Fremskrittspartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01458, "endring": { "samme": 0.00395 }, "antall": { "total": 389, "fhs": 126 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FHV", "navn": "Fellesliste for Høyre og Venstre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00899, "endring": { "samme": 0.00899 }, "antall": { "total": 240, "fhs": 72 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FID", "navn": "Folk i Drammen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01788, "endring": { "samme": 0.01788 }, "antall": { "total": 477, "fhs": 230 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FIL", "navn": "Folkelista i Loppa" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00296, "endring": { "samme": 0.00296 }, "antall": { "total": 79, "fhs": 17 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FKFV", "navn": "Fellesliste for Kristelig Folkeparti og Venstre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00367, "endring": { "samme": 0.00367 }, "antall": { "total": 98, "fhs": 44 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FLBY", "navn": "Bygdelista Flesberg" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00375, "endring": { "samme": 0.00375 }, "antall": { "total": 100, "fhs": 32 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FLG", "navn": "Felleslista i Gamvik kommune" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00086, "endring": { "samme": 0.00086 }, "antall": { "total": 23, "fhs": 12 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FLH", "navn": "Felleslista Hasvik" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00157, "endring": { "samme": 0.00157 }, "antall": { "total": 42, "fhs": 23 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FLHKV", "navn": "Felleslista Høyre-KrF-Venstre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00824, "endring": { "samme": 0.00824 }, "antall": { "total": 220, "fhs": 80 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FLRSV", "navn": "Fellesliste Raudt og Sosialistisk Venstreparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00300, "endring": { "samme": 0.00300 }, "antall": { "total": 80, "fhs": 27 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOHAR", "navn": "Folkelista for Hareid kommune" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.05146, "endring": { "samme": 0.02823 }, "antall": { "total": 1373, "fhs": 587 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 11, "endring": 6, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLI", "navn": "Folkelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00450, "endring": { "samme": -0.00609 }, "antall": { "total": 120, "fhs": 62 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLKE", "navn": "Folkestyret- listen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01432, "endring": { "samme": 0.01432 }, "antall": { "total": 382, "fhs": 181 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLKEL", "navn": "FOLKELISTA" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02031, "endring": { "samme": 0.00007 }, "antall": { "total": 542, "fhs": 158 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLKST", "navn": "Folkets Stemme" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03609, "endring": { "samme": 0.03609 }, "antall": { "total": 963, "fhs": 537 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLKSTLI", "navn": "Folkestyret-listen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00723, "endring": { "samme": 0.00723 }, "antall": { "total": 193, "fhs": 79 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLL", "navn": "Folkestyret-listen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00090, "endring": { "samme": 0.00090 }, "antall": { "total": 24, "fhs": 6 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLLD", "navn": "Folldalslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00405, "endring": { "samme": 0.00405 }, "antall": { "total": 108, "fhs": 44 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLY", "navn": "Folkelista Lyngen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01724, "endring": { "samme": 0.01724 }, "antall": { "total": 460, "fhs": 227 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 6, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FRBB", "navn": "Folkets Røst" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.08451, "endring": { "samme": 0.08451 }, "antall": { "total": 2255, "fhs": 1035 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FRP_H", "navn": "Fellesliste FrP/ Høyre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01289, "endring": { "samme": 0.01289 }, "antall": { "total": 344, "fhs": 150 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FRRR", "navn": "Felleslista for Ringvassøy, Reinøy og Rebbenesøy" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00352, "endring": { "samme": 0.00352 }, "antall": { "total": 94, "fhs": 41 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FRSV", "navn": "Felleslista Rødt SV" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.05524, "endring": { "samme": 0.05524 }, "antall": { "total": 1474, "fhs": 719 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FSL", "navn": "Folkestyret-listen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.07477, "endring": { "samme": 0.07477 }, "antall": { "total": 1995, "fhs": 1458 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FSTY", "navn": "Folkestyrelisten" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03171, "endring": { "samme": 0.03171 }, "antall": { "total": 846, "fhs": 475 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FSVRØ", "navn": "Fellesliste SV - Sosialistisk Venstreparti og Rødt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00311, "endring": { "samme": 0.00076 }, "antall": { "total": 83, "fhs": 35 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FTSSH", "navn": "Fellesliste for Tverrpolitisk Liste, Samefolkets Parti, SP og H" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01001, "endring": { "samme": 0.01001 }, "antall": { "total": 267, "fhs": 156 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 7, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FV", "navn": "Felleslista for Værøy" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00450, "endring": { "samme": 0.00204 }, "antall": { "total": 120, "fhs": 42 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FVKRF", "navn": "Venstre og KrF" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00172, "endring": { "samme": 0.00172 }, "antall": { "total": 46, "fhs": 26 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FVS", "navn": "Fellesliste Venstre og Senterpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00491, "endring": { "samme": 0.00491 }, "antall": { "total": 131, "fhs": 35 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "GBL", "navn": "Gran Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.05723, "endring": { "samme": -0.01763 }, "antall": { "total": 1527, "fhs": 605 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "GDL", "navn": "Kautokeino Fastboendes liste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00375, "endring": { "samme": -0.01019 }, "antall": { "total": 100, "fhs": 43 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": -4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "GENR", "navn": "Generasjonspartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03260, "endring": { "samme": 0.03260 }, "antall": { "total": 870, "fhs": 349 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "GH", "navn": "Grønt Hemnes - fellesliste for V og MDG" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00532, "endring": { "samme": 0.00532 }, "antall": { "total": 142, "fhs": 49 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "GIH", "navn": "Glad i Hurdal" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00607, "endring": { "samme": -0.00157 }, "antall": { "total": 162, "fhs": 56 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "GL", "navn": "Gildeskållista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00480, "endring": { "samme": -0.00463 }, "antall": { "total": 128, "fhs": 38 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "GSL", "navn": "Guovdageainnu Sámilistu" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00821, "endring": { "samme": 0.00821 }, "antall": { "total": 219, "fhs": 106 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "HA", "navn": "Halsalista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01038, "endring": { "samme": -0.00289 }, "antall": { "total": 277, "fhs": 97 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "HBL", "navn": "Hemsedal Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00139, "endring": { "samme": -0.00197 }, "antall": { "total": 37, "fhs": 14 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "HBY", "navn": "Herøy Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00896, "endring": { "samme": 0.00240 }, "antall": { "total": 239, "fhs": 130 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "HL", "navn": "Hå-lista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.04134, "endring": { "samme": -0.04608 }, "antall": { "total": 1103, "fhs": 619 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": -5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "HOBL", "navn": "Hol Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00660, "endring": { "samme": 0.00660 }, "antall": { "total": 176, "fhs": 72 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "HV", "navn": "Fellesliste Høyre og Venstre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00974, "endring": { "samme": 0.00974 }, "antall": { "total": 260, "fhs": 148 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "H_KRF", "navn": "Høyre og Kristelig folkeparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00697, "endring": { "samme": 0.00697 }, "antall": { "total": 186, "fhs": 61 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "JL", "navn": "Kautokeino Flyttsameliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01304, "endring": { "samme": 0.00238 }, "antall": { "total": 348, "fhs": 212 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KARLI", "navn": "Karmøylista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.11805, "endring": { "samme": 0.02135 }, "antall": { "total": 3150, "fhs": 1619 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KARLIS", "navn": "Karasjok lista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01372, "endring": { "samme": 0.00648 }, "antall": { "total": 366, "fhs": 206 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KBL", "navn": "Kongsberglista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.05018, "endring": { "samme": 0.05018 }, "antall": { "total": 1339, "fhs": 633 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KLEPP", "navn": "Kleppelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.04898, "endring": { "samme": 0.04898 }, "antall": { "total": 1307, "fhs": 690 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KLIF", "navn": "Kommunelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02241, "endring": { "samme": -0.00797 }, "antall": { "total": 598, "fhs": 371 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": -3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KOM", "navn": "Kommunelista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00270, "endring": { "samme": -0.00122 }, "antall": { "total": 72, "fhs": 33 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KP", "navn": "Karlsøy Pensjonistliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00337, "endring": { "samme": 0.00337 }, "antall": { "total": 90, "fhs": 35 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KRFTP", "navn": "KrF/Tverrpolitisk" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00435, "endring": { "samme": 0.00435 }, "antall": { "total": 116, "fhs": 51 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KVB", "navn": "Kvænangen Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00401, "endring": { "samme": 0.00084 }, "antall": { "total": 107, "fhs": 45 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "LEB", "navn": "Leka Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00191, "endring": { "samme": 0.00191 }, "antall": { "total": 51, "fhs": 24 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "LOMSL", "navn": "Lomslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01106, "endring": { "samme": 0.00144 }, "antall": { "total": 295, "fhs": 160 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "MARBYG", "navn": "Marker Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00982, "endring": { "samme": 0.00982 }, "antall": { "total": 262, "fhs": 89 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "MEL", "navn": "Melhuslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02608, "endring": { "samme": 0.02608 }, "antall": { "total": 696, "fhs": 303 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "METPBL", "navn": "Meråker Tverrpolitiske Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01345, "endring": { "samme": 0.00130 }, "antall": { "total": 359, "fhs": 174 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "MFF", "navn": "Meløy Frie Folkevalgte" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00843, "endring": { "samme": 0.00843 }, "antall": { "total": 225, "fhs": 134 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "MKBYGD", "navn": "Bygdelista i Moskenes" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00401, "endring": { "samme": -0.00479 }, "antall": { "total": 107, "fhs": 32 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": -4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "MOFELL", "navn": "Moskenes Fellesliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00809, "endring": { "samme": 0.00809 }, "antall": { "total": 216, "fhs": 119 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 9, "endring": 9, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "MOS", "navn": "Melbu og omegn samarbeidsliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03084, "endring": { "samme": 0.00915 }, "antall": { "total": 823, "fhs": 283 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "NANB", "navn": "Nannestad bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02912, "endring": { "samme": 0.02912 }, "antall": { "total": 777, "fhs": 215 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "NBL", "navn": "Nes bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00562, "endring": { "samme": -0.02513 }, "antall": { "total": 150, "fhs": 74 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": -8, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "NBT", "navn": "NEI TIL BOMPENGER I TROMSØ" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03096, "endring": { "samme": 0.03096 }, "antall": { "total": 826, "fhs": 350 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "NLO", "navn": "Nærmiljølista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.05719, "endring": { "samme": 0.02741 }, "antall": { "total": 1526, "fhs": 475 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "NOREXIT", "navn": "NOREXIT" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00382, "endring": { "samme": 0.00382 }, "antall": { "total": 102, "fhs": 46 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "NORM", "navn": "Nordmørslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.04763, "endring": { "samme": -0.02249 }, "antall": { "total": 1271, "fhs": 904 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": -3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "NYKURS", "navn": "Ny Kurs" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.06409, "endring": { "samme": -0.03358 }, "antall": { "total": 1710, "fhs": 663 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "OPTI", "navn": "Optimum" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00615, "endring": { "samme": 0.00324 }, "antall": { "total": 164, "fhs": 81 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "PMB", "navn": "Partiet Mot Bompenger" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03309, "endring": { "samme": 0.03309 }, "antall": { "total": 883, "fhs": 422 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "PN", "navn": "Partiet Nord" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03043, "endring": { "samme": 0.03043 }, "antall": { "total": 812, "fhs": 435 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "RB", "navn": "Røyrvik Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00262, "endring": { "samme": 0.00262 }, "antall": { "total": 70, "fhs": 36 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "RF", "navn": "Rettferd og Frihets partiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00090, "endring": { "samme": 0.00090 }, "antall": { "total": 24, "fhs": 4 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "RFL", "navn": "Rødøy fellesliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00963, "endring": { "samme": 0.00285 }, "antall": { "total": 257, "fhs": 158 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "RS", "navn": "Røst Samarbeidsliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00652, "endring": { "samme": -0.00030 }, "antall": { "total": 174, "fhs": 96 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 9, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "RSL", "navn": "Ringsaklista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01188, "endring": { "samme": -0.00210 }, "antall": { "total": 317, "fhs": 114 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "R_SV", "navn": "SV/Rødt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00431, "endring": { "samme": 0.00431 }, "antall": { "total": 115, "fhs": 44 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "RØL", "navn": "Røroslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00502, "endring": { "samme": 0.00025 }, "antall": { "total": 134, "fhs": 62 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SAFOSA", "navn": "Sammen For Sarpsborg" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02121, "endring": { "samme": -0.04141 }, "antall": { "total": 566, "fhs": 215 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SALT", "navn": "Saltdalslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00937, "endring": { "samme": 0.00102 }, "antall": { "total": 250, "fhs": 99 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SAMLIS", "navn": "Kárášjoga sámelistu" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00562, "endring": { "samme": 0.00562 }, "antall": { "total": 150, "fhs": 71 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SAMLISTE", "navn": "Samlingslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01383, "endring": { "samme": 0.01383 }, "antall": { "total": 369, "fhs": 210 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SAMVE", "navn": "Samarbeidslisten" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00390, "endring": { "samme": -0.00158 }, "antall": { "total": 104, "fhs": 56 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": -3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SBLRØ", "navn": "Samarbeidslista i Røyrvik" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00630, "endring": { "samme": -0.00023 }, "antall": { "total": 168, "fhs": 88 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SDH", "navn": "Sosialdemokratene Hemnes" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01716, "endring": { "samme": 0.00691 }, "antall": { "total": 458, "fhs": 123 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SELI", "navn": "Sentrumslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00154, "endring": { "samme": -0.00320 }, "antall": { "total": 41, "fhs": 23 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SENJA", "navn": "Senjalista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03328, "endring": { "samme": 0.00230 }, "antall": { "total": 888, "fhs": 417 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SFBY", "navn": "Sør-Fron Bygdaliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00461, "endring": { "samme": -0.00050 }, "antall": { "total": 123, "fhs": 48 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SFSHA", "navn": "Sammen for Sørøya" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01121, "endring": { "samme": 0.01121 }, "antall": { "total": 299, "fhs": 105 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 8, "endring": 8, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SFV", "navn": "Sosialistisk Forum" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01417, "endring": { "samme": 0.01417 }, "antall": { "total": 378, "fhs": 179 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SIA", "navn": "Samlingslista i Austrheim" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00645, "endring": { "samme": 0.00645 }, "antall": { "total": 172, "fhs": 71 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SLB", "navn": "Søndre Land Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01908, "endring": { "samme": -0.00027 }, "antall": { "total": 509, "fhs": 179 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SLMO", "navn": "Samlingslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00408, "endring": { "samme": -0.00013 }, "antall": { "total": 109, "fhs": 39 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SLTVSØ", "navn": "Sotralista - TVØ" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.04344, "endring": { "samme": 0.04344 }, "antall": { "total": 1159, "fhs": 562 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SMPO", "navn": "Småbypartiet Orkland" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03159, "endring": { "samme": 0.03159 }, "antall": { "total": 843, "fhs": 409 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SOBY", "navn": "Sør-Odal Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01507, "endring": { "samme": -0.00048 }, "antall": { "total": 402, "fhs": 116 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SOLR", "navn": "Solrenningslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00405, "endring": { "samme": 0.00051 }, "antall": { "total": 108, "fhs": 41 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SOP", "navn": "Sørlandspartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01709, "endring": { "samme": 0.01709 }, "antall": { "total": 456, "fhs": 211 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "STYR", "navn": "Hvaler Styrbord" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00787, "endring": { "samme": -0.00346 }, "antall": { "total": 210, "fhs": 99 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "SVRØDT", "navn": "Sosialistisk Venstreparti og Rødt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02751, "endring": { "samme": 0.02751 }, "antall": { "total": 734, "fhs": 344 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TJTL", "navn": "Tjeldsund Tverrpolitiske Liste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02848, "endring": { "samme": 0.02848 }, "antall": { "total": 760, "fhs": 300 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": 6, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TLP", "navn": "Tverrpolitisk liste i Porsanger TLP" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01945, "endring": { "samme": 0.00625 }, "antall": { "total": 519, "fhs": 202 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TPFL", "navn": "Tverrpolitisk fellesliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00858, "endring": { "samme": 0.00858 }, "antall": { "total": 229, "fhs": 97 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TPG", "navn": "Tverrpolitisk liste for Giske" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01630, "endring": { "samme": -0.00368 }, "antall": { "total": 435, "fhs": 114 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TPLH", "navn": "Tverrpolitisk liste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00266, "endring": { "samme": -0.00081 }, "antall": { "total": 71, "fhs": 23 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TPLS", "navn": "Tverrpolitisk liste Sømna" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01139, "endring": { "samme": 0.00457 }, "antall": { "total": 304, "fhs": 107 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TVE", "navn": "Tverrpolitisk liste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00277, "endring": { "samme": 0.00277 }, "antall": { "total": 74, "fhs": 24 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TVG", "navn": "Tverrpolitisk Liste for Gratangen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00184, "endring": { "samme": -0.00055 }, "antall": { "total": 49, "fhs": 29 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TVLRING", "navn": "Tverrpolitisk liste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01188, "endring": { "samme": 0.00252 }, "antall": { "total": 317, "fhs": 109 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "TVPL", "navn": "Tverrpolitisk liste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01173, "endring": { "samme": -0.00411 }, "antall": { "total": 313, "fhs": 110 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": -2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "UAVH", "navn": "Sulalista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01649, "endring": { "samme": -0.00685 }, "antall": { "total": 440, "fhs": 153 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": -1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "UL", "navn": "Utsiralista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00352, "endring": { "samme": 0.00352 }, "antall": { "total": 94, "fhs": 46 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 8, "endring": 8, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "UTB", "navn": "Utsira Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00157, "endring": { "samme": 0.00157 }, "antall": { "total": 42, "fhs": 28 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "VBY", "navn": "Vinje tverrpolitiske bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01057, "endring": { "samme": 0.01057 }, "antall": { "total": 282, "fhs": 70 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "VDL", "navn": "Verdalslista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.04047, "endring": { "samme": 0.04047 }, "antall": { "total": 1080, "fhs": 543 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "VEL", "navn": "Flekkefjords Vel " },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00506, "endring": { "samme": 0.00506 }, "antall": { "total": 135, "fhs": 76 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "VILI", "navn": "Vindafjordlista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02013, "endring": { "samme": 0.02013 }, "antall": { "total": 537, "fhs": 112 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "VRL", "navn": "Værøylista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00671, "endring": { "samme": 0.00238 }, "antall": { "total": 179, "fhs": 81 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "VTPPV", "navn": "Vefsn tverrpolitiske parti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00780, "endring": { "samme": -0.00298 }, "antall": { "total": 208, "fhs": 98 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "ÅSBY", "navn": "Åsnes Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01259, "endring": { "samme": 0.01259 }, "antall": { "total": 336, "fhs": 163 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 2, "endring": 2, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "ÅTLÅ", "navn": "Ålesundlista Tverrpolitisk liste for Ålesund" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.14275, "endring": { "samme": 0.04956 }, "antall": { "total": 3809, "fhs": 2143 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 0, "partikode": "Andre", "navn": "Andre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 9.48197, "endring": { "samme": 1.53950 }, "antall": { "total": 253009, "fhs": 121211 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 909, "endring": 437, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 0, "partikode": "Andre2", "navn": "Andre2" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00000, "endring": { "samme": -1.53258 }, "antall": { "total": 0, "fhs": 0 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": -198, "utjevningAntall": 0 }
+      }
+    }
+  ],
+  "_links": {
+    "related": [
+      { "nr": "03", "href": "/2023/ko/03", "hrefNavn": "/2023/ko/oslo", "navn": "Oslo", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "11", "href": "/2023/ko/11", "hrefNavn": "/2023/ko/rogaland", "navn": "Rogaland", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "15", "href": "/2023/ko/15", "hrefNavn": "/2023/ko/m%C3%B8re+og+romsdal", "navn": "Møre og Romsdal", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "18", "href": "/2023/ko/18", "hrefNavn": "/2023/ko/nordland", "navn": "Nordland", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "31", "href": "/2023/ko/31", "hrefNavn": "/2023/ko/%C3%B8stfold", "navn": "Østfold", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "32", "href": "/2023/ko/32", "hrefNavn": "/2023/ko/akershus", "navn": "Akershus", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "33", "href": "/2023/ko/33", "hrefNavn": "/2023/ko/buskerud", "navn": "Buskerud", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "34", "href": "/2023/ko/34", "hrefNavn": "/2023/ko/innlandet", "navn": "Innlandet", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "39", "href": "/2023/ko/39", "hrefNavn": "/2023/ko/vestfold", "navn": "Vestfold", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "40", "href": "/2023/ko/40", "hrefNavn": "/2023/ko/telemark", "navn": "Telemark", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "42", "href": "/2023/ko/42", "hrefNavn": "/2023/ko/agder", "navn": "Agder", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "46", "href": "/2023/ko/46", "hrefNavn": "/2023/ko/vestland", "navn": "Vestland", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "50", "href": "/2023/ko/50", "hrefNavn": "/2023/ko/tr%C3%B8ndelag+tr%C3%B6%C3%B6ndelage", "navn": "Trøndelag Trööndelage", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "55", "href": "/2023/ko/55", "hrefNavn": "/2023/ko/troms+romsa", "navn": "Troms Romsa", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true },
+      { "nr": "56", "href": "/2023/ko/56", "hrefNavn": "/2023/ko/finnmark+finnm%C3%A1rku", "navn": "Finnmark Finnmárku", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:21", "harUnderordnet": true }
+    ],
+    "self"      : { "nr": "0", "href": "/2023/ko", "hrefNavn": "/2023/ko", "navn": "norge", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0 },
+    "up"        : { "nr": null, "href": "/2023", "hrefNavn": "/2023", "navn": null }
+  }
+}

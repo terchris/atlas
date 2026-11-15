@@ -299,6 +299,43 @@ sources:
             data_type: text
           - name: loaded_at
             data_type: timestamp with time zone
+      - name: ssb_10501
+        description: |
+          SSB statistikkbanktabell 10501 — Personer, etter jente- eller guttenavn
+          (persons by first name, per year). Only names used by 200+ persons at
+          year-end appear at all — NOT an exhaustive name list.
+          Populated by atlas-data/ingest/src/sources/ssb-10501.
+        loaded_at_field: loaded_at
+        meta:
+          ingest_cadence: weekly
+        freshness:
+          warn_after: {count: 400, period: day}
+          error_after: {count: 800, period: day}
+        columns:
+          - name: name_code
+            description: SSB's composite code — leading digit 1=girl name, 2=boy name, then the uppercased name.
+            data_tests:
+              - not_null
+          - name: name_label
+            data_type: text
+          - name: year
+            description: Calendar year (from SSB's Tid dimension).
+            data_tests:
+              - not_null
+          - name: contents_code
+            description: SSB ContentsCode — degenerate, always "Personer" for this table.
+            data_tests:
+              - not_null
+              - accepted_values:
+                  values: [Personer]
+          - name: contents_label
+            data_type: text
+          - name: value
+            data_type: numeric
+          - name: status
+            data_type: text
+          - name: loaded_at
+            data_type: timestamp with time zone
       - name: ssb_12063
         description: SSB KOSTRA 12063 — municipal leisure services / voluntary youth associations.
         loaded_at_field: loaded_at
@@ -415,6 +452,43 @@ sources:
             data_tests: [not_null]
           - name: contents_code
             data_tests: [not_null]
+          - name: contents_label
+            data_type: text
+          - name: value
+            data_type: numeric
+          - name: status
+            data_type: text
+          - name: loaded_at
+            data_type: timestamp with time zone
+      - name: ssb_12891
+        description: |
+          SSB statistikkbanktabell 12891 — Etternavn brukt av 200 personer eller
+          flere (surnames used by 200+ persons, per year). NOT an exhaustive
+          surname list — the 200-person threshold is Norwegian naming law's own
+          protection boundary. Populated by atlas-data/ingest/src/sources/ssb-12891.
+        loaded_at_field: loaded_at
+        meta:
+          ingest_cadence: weekly
+        freshness:
+          warn_after: {count: 400, period: day}
+          error_after: {count: 800, period: day}
+        columns:
+          - name: name_code
+            description: SSB's uppercased surname code, no gender prefix (unlike ssb_10501.name_code).
+            data_tests:
+              - not_null
+          - name: name_label
+            data_type: text
+          - name: year
+            description: Calendar year (from SSB's Tid dimension).
+            data_tests:
+              - not_null
+          - name: contents_code
+            description: SSB ContentsCode — degenerate, always "Personer" for this table.
+            data_tests:
+              - not_null
+              - accepted_values:
+                  values: [Personer]
           - name: contents_label
             data_type: text
           - name: value
@@ -1964,6 +2038,52 @@ sources:
               meaning (requested/approved/awarded/paid) differs by year.
             data_tests:
               - not_null
+          - name: loaded_at
+            data_type: timestamp with time zone
+      - name: valgresultat_kommunestyrevalg
+        description: |
+          Valgdirektoratet kommunestyrevalg — turnout, per-party vote share, and council seats
+          won, per kommune. Long format: one row per (kommune_nr, year, parti_kode-or-sentinel,
+          measure). Atlas's first Valgdirektoratet source, and its first civic-engagement
+          signal. v1 ships kommunestyrevalg only, 2023 only (the latest cycle) — not the real
+          investigation URL (a press/info page); the real API is valgresultat.no/api/, with no
+          bulk-fetch shape (one HTTP call per kommune, ~371 calls for one cycle).
+          Populated by atlas-data/ingest/src/sources/valgresultat-kommunestyrevalg.
+        loaded_at_field: loaded_at
+        meta:
+          ingest_cadence: weekly
+        freshness:
+          warn_after: {count: 1500, period: day}
+          error_after: {count: 3000, period: day}
+        columns:
+          - name: kommune_nr
+            description: The kommune's real 4-digit SSB kommune code, from the API's own id.nr field.
+            data_tests:
+              - not_null
+          - name: year
+            description: The election year. v1 ships 2023 only (the latest kommunestyrevalg cycle).
+            data_tests:
+              - not_null
+          - name: parti_kode
+            description: >-
+              The party's (or pseudo-party's, e.g. BLANKE/Andre/Andre2) stable short code. The
+              sentinel '_TURNOUT' for the kommune-level turnout row, which has no real party
+              dimension (NOT NULL — this column is part of the raw table's primary key).
+            data_tests:
+              - not_null
+          - name: parti_navn
+            description: The party's (or pseudo-party's) full name, verbatim from the API. NULL for the turnout row.
+          - name: measure
+            description: >-
+              frammote_prosent (kommune-level turnout), or stemmer_prosent/stemmer_antall/
+              mandater_antall (per-party vote share/count/seats).
+            data_tests:
+              - not_null
+          - name: value
+            description: The measure's value. No suppression marker — election results are not small-cell-suppressed.
+            data_tests:
+              - not_null
+            data_type: numeric
           - name: loaded_at
             data_type: timestamp with time zone
       - name: husbanken_bostotte

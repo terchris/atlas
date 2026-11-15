@@ -113,18 +113,21 @@
 -- depends_on: {{ ref('mart_indicators__ssb_09405') }}
 -- depends_on: {{ ref('mart_indicators__ssb_09406') }}
 -- depends_on: {{ ref('mart_indicators__ssb_09429') }}
+-- depends_on: {{ ref('mart_indicators__ssb_10501') }}
 -- depends_on: {{ ref('mart_indicators__ssb_10826') }}
 -- depends_on: {{ ref('mart_indicators__ssb_12063') }}
 -- depends_on: {{ ref('mart_indicators__ssb_12131') }}
 -- depends_on: {{ ref('mart_indicators__ssb_12132') }}
 -- depends_on: {{ ref('mart_indicators__ssb_12292') }}
 -- depends_on: {{ ref('mart_indicators__ssb_12451') }}
+-- depends_on: {{ ref('mart_indicators__ssb_12891') }}
 -- depends_on: {{ ref('mart_indicators__ssb_12944') }}
 -- depends_on: {{ ref('mart_indicators__ssb_13995') }}
 -- depends_on: {{ ref('mart_indicators__udir_elevundersokelsen_mobbing') }}
 -- depends_on: {{ ref('mart_indicators__udir_fravar') }}
 -- depends_on: {{ ref('mart_indicators__udir_gsi') }}
 -- depends_on: {{ ref('mart_indicators__udir_nasjonale_prover') }}
+-- depends_on: {{ ref('mart_indicators__valgresultat_kommunestyrevalg') }}
 -- depends_on: {{ ref('mart_ingest_health') }}
 -- depends_on: {{ ref('mart_kommune_befolkning_alder') }}
 -- depends_on: {{ ref('mart_kommune_local_chapters') }}
@@ -217,18 +220,21 @@
   {'relation': 'indicators__ssb_09405', 'mart': 'mart_indicators__ssb_09405'},
   {'relation': 'indicators__ssb_09406', 'mart': 'mart_indicators__ssb_09406'},
   {'relation': 'indicators__ssb_09429', 'mart': 'mart_indicators__ssb_09429'},
+  {'relation': 'indicators__ssb_10501', 'mart': 'mart_indicators__ssb_10501'},
   {'relation': 'indicators__ssb_10826', 'mart': 'mart_indicators__ssb_10826'},
   {'relation': 'indicators__ssb_12063', 'mart': 'mart_indicators__ssb_12063'},
   {'relation': 'indicators__ssb_12131', 'mart': 'mart_indicators__ssb_12131'},
   {'relation': 'indicators__ssb_12132', 'mart': 'mart_indicators__ssb_12132'},
   {'relation': 'indicators__ssb_12292', 'mart': 'mart_indicators__ssb_12292'},
   {'relation': 'indicators__ssb_12451', 'mart': 'mart_indicators__ssb_12451'},
+  {'relation': 'indicators__ssb_12891', 'mart': 'mart_indicators__ssb_12891'},
   {'relation': 'indicators__ssb_12944', 'mart': 'mart_indicators__ssb_12944'},
   {'relation': 'indicators__ssb_13995', 'mart': 'mart_indicators__ssb_13995'},
   {'relation': 'indicators__udir_elevundersokelsen_mobbing', 'mart': 'mart_indicators__udir_elevundersokelsen_mobbing'},
   {'relation': 'indicators__udir_fravar', 'mart': 'mart_indicators__udir_fravar'},
   {'relation': 'indicators__udir_gsi', 'mart': 'mart_indicators__udir_gsi'},
   {'relation': 'indicators__udir_nasjonale_prover', 'mart': 'mart_indicators__udir_nasjonale_prover'},
+  {'relation': 'indicators__valgresultat_kommunestyrevalg', 'mart': 'mart_indicators__valgresultat_kommunestyrevalg'},
   {'relation': 'ingest_health', 'mart': 'mart_ingest_health'},
   {'relation': 'kommune_befolkning_alder', 'mart': 'mart_kommune_befolkning_alder'},
   {'relation': 'kommune_local_chapters', 'mart': 'mart_kommune_local_chapters'},

@@ -1,0 +1,303 @@
+{
+  "id"        : { "valgaar": "2023", "valgtype": "KO", "nivaa": "fylke", "navn": "Rogaland", "nr": "11" },
+  "tidspunkt" : { "rapportGenerert": "2023-11-27T21:39:21", "sisteStemmer": "2023-09-13T09:55:05" },
+  "merknader" : [],
+  "antallsb": 376242,
+  "mandater"  : { "antall": 669, "endring": 0 },
+  "stemmer"   : { "total": 241486, "fhs": 121361, "totalForkastede": 276, "fhsForkastede": 226 },
+  "stemmegiving": { "totalGodkjente": 242389, "fhsGodkjente": 121879, "totalForkastede": 297, "fhsForkastede": 91 },
+  "frammote"  : { "prosent": 64.2, "endring": -0.5, "prosentStemmegiving": 64.4 },
+  "opptalt"   : { "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0 },
+  "partier": [
+    {
+      "id"        : { "partikategori": 1, "partikode": "A", "navn": "Arbeiderpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 20.62997, "endring": { "samme": -2.67947 }, "antall": { "total": 49364, "fhs": 25522 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 117, "endring": -26, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "SV", "navn": "SV - Sosialistisk Venstreparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 4.54399, "endring": { "samme": 0.17580 }, "antall": { "total": 10873, "fhs": 5799 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 27, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "RØDT", "navn": "Rødt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 2.70600, "endring": { "samme": 0.13582 }, "antall": { "total": 6475, "fhs": 3584 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 11, "endring": 4, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "SP", "navn": "Senterpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 6.59888, "endring": { "samme": -3.97922 }, "antall": { "total": 15790, "fhs": 6072 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 80, "endring": -31, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "KRF", "navn": "Kristelig Folkeparti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 8.65795, "endring": { "samme": 0.46963 }, "antall": { "total": 20717, "fhs": 9461 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 74, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "MDG", "navn": "Miljøpartiet De Grønne" },
+      "stemmer": {
+        "resultat"  : { "prosent": 2.27806, "endring": { "samme": -2.21269 }, "antall": { "total": 5451, "fhs": 2918 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 6, "endring": -15, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "V", "navn": "Venstre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 3.45574, "endring": { "samme": 0.28265 }, "antall": { "total": 8269, "fhs": 3828 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 21, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "H", "navn": "Høyre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 26.27600, "endring": { "samme": 4.90298 }, "antall": { "total": 62874, "fhs": 33706 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 166, "endring": 31, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 1, "partikode": "FRP", "navn": "Fremskrittspartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 14.93671, "endring": { "samme": 2.52975 }, "antall": { "total": 35741, "fhs": 17729 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 95, "endring": 19, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "DEMN", "navn": "Norgesdemokratene" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.52114, "endring": { "samme": 0.52114 }, "antall": { "total": 1247, "fhs": 587 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "FNB", "navn": "Folkets Parti" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.23988, "endring": { "samme": -4.83106 }, "antall": { "total": 574, "fhs": 247 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": -17, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "INP", "navn": "Industri- og Næringspartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 4.63552, "endring": { "samme": 4.63552 }, "antall": { "total": 11092, "fhs": 5560 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 28, "endring": 28, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "KRISTNE", "navn": "Konservativt" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.60096, "endring": { "samme": -0.08979 }, "antall": { "total": 1438, "fhs": 642 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 1, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "LIBS", "navn": "Liberalistene" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.28502, "endring": { "samme": 0.06005 }, "antall": { "total": 682, "fhs": 272 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "PP", "navn": "Pensjonistpartiet" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.88598, "endring": { "samme": -0.07644 }, "antall": { "total": 2120, "fhs": 1321 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 2, "partikode": "PS", "navn": "Partiet Sentrum" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.29588, "endring": { "samme": 0.29588 }, "antall": { "total": 708, "fhs": 317 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BJBYGD", "navn": "Bjerkreim Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.10824, "endring": { "samme": 0.10824 }, "antall": { "total": 259, "fhs": 108 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BJLISTA", "navn": "Bjerkreimlista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.02549, "endring": { "samme": 0.02549 }, "antall": { "total": 61, "fhs": 19 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BLANKE", "navn": "Blanke" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.92067, "endring": { "samme": 0.06623 }, "antall": { "total": 2203, "fhs": 957 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "BYGKV", "navn": "Bygdelisten" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.05182, "endring": { "samme": 0.05182 }, "antall": { "total": 124, "fhs": 56 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "FOLKE", "navn": "Folkestyret- listen" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.15964, "endring": { "samme": 0.15964 }, "antall": { "total": 382, "fhs": 181 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": 0, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "HL", "navn": "Hå-lista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.46096, "endring": { "samme": -0.54389 }, "antall": { "total": 1103, "fhs": 619 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 4, "endring": -5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KARLI", "navn": "Karmøylista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 1.31643, "endring": { "samme": 0.20489 }, "antall": { "total": 3150, "fhs": 1619 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 7, "endring": 1, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "KRFTP", "navn": "KrF/Tverrpolitisk" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.04848, "endring": { "samme": 0.04848 }, "antall": { "total": 116, "fhs": 51 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 5, "endring": 5, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "UL", "navn": "Utsiralista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.03928, "endring": { "samme": 0.03928 }, "antall": { "total": 94, "fhs": 46 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 8, "endring": 8, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "UTB", "navn": "Utsira Bygdeliste" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.01755, "endring": { "samme": 0.01755 }, "antall": { "total": 42, "fhs": 28 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 3, "partikode": "VILI", "navn": "Vindafjordlista" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.22442, "endring": { "samme": 0.22442 }, "antall": { "total": 537, "fhs": 112 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 3, "endring": 3, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 0, "partikode": "Andre", "navn": "Andre" },
+      "stemmer": {
+        "resultat"  : { "prosent": 9.91671, "endring": { "samme": 0.37474 }, "antall": { "total": 23729, "fhs": 11785 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 72, "endring": 37, "utjevningAntall": 0 }
+      }
+    },
+    {
+      "id"        : { "partikategori": 0, "partikode": "Andre2", "navn": "Andre2" },
+      "stemmer": {
+        "resultat"  : { "prosent": 0.00000, "endring": { "samme": -0.47650 }, "antall": { "total": 0, "fhs": 0 } }
+      },
+      "mandater": {
+        "resultat"  : { "antall": 0, "endring": -28, "utjevningAntall": 0 }
+      }
+    }
+  ],
+  "_links": {
+    "related": [
+      { "nr": "1101", "href": "/2023/ko/11/1101", "hrefNavn": "/2023/ko/rogaland/eigersund", "navn": "Eigersund", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1103", "href": "/2023/ko/11/1103", "hrefNavn": "/2023/ko/rogaland/stavanger", "navn": "Stavanger", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1106", "href": "/2023/ko/11/1106", "hrefNavn": "/2023/ko/rogaland/haugesund", "navn": "Haugesund", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1108", "href": "/2023/ko/11/1108", "hrefNavn": "/2023/ko/rogaland/sandnes", "navn": "Sandnes", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1111", "href": "/2023/ko/11/1111", "hrefNavn": "/2023/ko/rogaland/sokndal", "navn": "Sokndal", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1112", "href": "/2023/ko/11/1112", "hrefNavn": "/2023/ko/rogaland/lund", "navn": "Lund", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1114", "href": "/2023/ko/11/1114", "hrefNavn": "/2023/ko/rogaland/bjerkreim", "navn": "Bjerkreim", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1119", "href": "/2023/ko/11/1119", "hrefNavn": "/2023/ko/rogaland/h%C3%A5", "navn": "Hå", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1120", "href": "/2023/ko/11/1120", "hrefNavn": "/2023/ko/rogaland/klepp", "navn": "Klepp", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1121", "href": "/2023/ko/11/1121", "hrefNavn": "/2023/ko/rogaland/time", "navn": "Time", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1122", "href": "/2023/ko/11/1122", "hrefNavn": "/2023/ko/rogaland/gjesdal", "navn": "Gjesdal", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1124", "href": "/2023/ko/11/1124", "hrefNavn": "/2023/ko/rogaland/sola", "navn": "Sola", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1127", "href": "/2023/ko/11/1127", "hrefNavn": "/2023/ko/rogaland/randaberg", "navn": "Randaberg", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1130", "href": "/2023/ko/11/1130", "hrefNavn": "/2023/ko/rogaland/strand", "navn": "Strand", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1133", "href": "/2023/ko/11/1133", "hrefNavn": "/2023/ko/rogaland/hjelmeland", "navn": "Hjelmeland", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1134", "href": "/2023/ko/11/1134", "hrefNavn": "/2023/ko/rogaland/suldal", "navn": "Suldal", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1135", "href": "/2023/ko/11/1135", "hrefNavn": "/2023/ko/rogaland/sauda", "navn": "Sauda", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1144", "href": "/2023/ko/11/1144", "hrefNavn": "/2023/ko/rogaland/kvits%C3%B8y", "navn": "Kvitsøy", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1145", "href": "/2023/ko/11/1145", "hrefNavn": "/2023/ko/rogaland/bokn", "navn": "Bokn", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1146", "href": "/2023/ko/11/1146", "hrefNavn": "/2023/ko/rogaland/tysv%C3%A6r", "navn": "Tysvær", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1149", "href": "/2023/ko/11/1149", "hrefNavn": "/2023/ko/rogaland/karm%C3%B8y", "navn": "Karmøy", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true },
+      { "nr": "1151", "href": "/2023/ko/11/1151", "hrefNavn": "/2023/ko/rogaland/utsira", "navn": "Utsira", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": false },
+      { "nr": "1160", "href": "/2023/ko/11/1160", "hrefNavn": "/2023/ko/rogaland/vindafjord", "navn": "Vindafjord", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0, "rapportGenerert": "2023-11-27T21:39:19", "harUnderordnet": true }
+    ],
+    "self"      : { "nr": "11", "href": "/2023/ko/11", "hrefNavn": "/2023/ko/rogaland", "navn": "Rogaland", "forelopigFhs": 100.0, "forelopigVts": 100.0, "forelopig": 100.0, "endelig": 100.0, "oppgjor": 100.0 },
+    "up"        : { "nr": "0", "href": "/2023/ko", "hrefNavn": "/2023/ko", "navn": "norge" }
+  }
+}

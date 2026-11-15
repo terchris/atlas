@@ -78,3 +78,13 @@ categories:
       indicator: kommune and fylke classifications from SSB Klass.
     emoji: 🗺️
     order: 70
+
+  - id: civic-engagement
+    name: Civic engagement
+    description: |
+      Democratic participation — election turnout, vote share, and council
+      composition per kommune. A civic-engagement proxy, not a need-side or
+      supply-side measurement: pairs with NGO-supply data for a
+      recruitment/engagement overlay.
+    emoji: 🗳️
+    order: 68
