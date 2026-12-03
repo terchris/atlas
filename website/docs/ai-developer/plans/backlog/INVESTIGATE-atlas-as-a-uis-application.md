@@ -1,6 +1,12 @@
-# INVESTIGATE: Install Atlas on UIS the way a service is installed
+---
+schema: urb-plan/1
+kind: investigation
+ref: atlas-as-a-uis-application
+status: backlog
+owner: atlas
+---
 
-## Status: Backlog
+# INVESTIGATE: Install Atlas on UIS the way a service is installed
 
 **Question**: What has to exist — in UIS and in this repo — for someone to install Atlas on a UIS
 cluster with a single command, using the Dagster, PostgreSQL and PostgREST that UIS already ships

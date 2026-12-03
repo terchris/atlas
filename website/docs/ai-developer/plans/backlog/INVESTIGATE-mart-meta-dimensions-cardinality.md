@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: mart-meta-dimensions-cardinality
+status: backlog
+owner: atlas
+---
+
 # Investigate: `mart_meta_dimensions` cardinality + example-values enrichment
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
 > - [PLANS.md](../../PLANS.md) — Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Add the `cardinality`, `example_values`, and `null_count` columns to `mart_meta_dimensions` so the customer frontend's per-source detail page can show "what each upstream dimension *actually contains* in our raw landings", not just the editorial `meaning` text. Decide the column-name resolution strategy + the introspection mechanism. Output: a recommendation + a sequenced PLAN, **not** the implementation itself.
 

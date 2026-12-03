@@ -1,6 +1,11 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: investigation
+ref: nlod-attribution
+status: parked
+owner: atlas
 ---
 
 # INVESTIGATE: NLOD attribution across everything Atlas publishes
@@ -57,3 +62,7 @@ The machinery is built and mostly used:
 Audit, before designing: for every source in `meta_sources`, does it declare a licence and an
 attribution, and does any published surface show them. **The answer for `brreg-enheter` is already
 known to be no**, which is one concrete thing to fix regardless of how the rest is answered.
+
+## Why it is parked
+
+Terje's direction, 2026-09-11: the NLOD obligation applies to all Atlas data, not just Brreg; write it down and do not focus on it now

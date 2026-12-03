@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: reports-and-indicators-from-catalogue
+status: backlog
+owner: atlas
+---
+
 # Investigate: Reports & indicators we can build from the 41-source catalogue
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 🔴 **2026-10-04 — `ssb-10501` and `ssb-12891` added, and deliberately OUT OF SCOPE for this
 document's per-report framework.** Per the maintenance checklist's own item 4 ("do not define

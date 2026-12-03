@@ -1,3 +1,12 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: "019-dsb-kommuneundersokelsen"
+status: parked
+owner: atlas
+investigation: new-norwegian-public-sources
+---
+
 # Plan: DSB Kommuneundersøkelsen — municipal preparedness
 
 **Phase 1 conclusion: do not proceed to Phase 2.** `dsb.no` is behind a Cloudflare managed JS
@@ -8,7 +17,7 @@ from one failed request.
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — Phase 1 complete. NOT ready to move to `active/`; blocked on tool access,
+*Status note:* Phase 1 complete. NOT ready to move to `active/`; blocked on tool access,
 not a data-design question.
 
 **Goal** (as originally framed): kommune-level municipal-preparedness scores, pairing with
@@ -84,3 +93,7 @@ data — treated as absence of access from here.
 
 None in this PLAN. If a one-time manual fetch becomes available, resume from Phase 2 of the
 investigation's own framing (§8), not from scratch.
+
+## Why it is parked
+
+dsb.no is behind a Cloudflare managed JS challenge this agent's tools cannot pass, confirmed with two independent tools. Set aside on tool access, not a data-design question (status note, 2026-10-04).

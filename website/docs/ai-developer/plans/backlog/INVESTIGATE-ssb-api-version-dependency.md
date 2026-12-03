@@ -1,6 +1,12 @@
-# INVESTIGATE: All SSB ingest depends on a beta API surface
+---
+schema: urb-plan/1
+kind: investigation
+ref: ssb-api-version-dependency
+status: backlog
+owner: atlas
+---
 
-## Status: Backlog
+# INVESTIGATE: All SSB ingest depends on a beta API surface
 
 **Question**: Every SSB source fetches through `api/pxwebapi/v2-beta`. On 2026-08-30 that entire
 surface returned 503 for hours while the rest of SSB answered normally. Do we stay on it, add a

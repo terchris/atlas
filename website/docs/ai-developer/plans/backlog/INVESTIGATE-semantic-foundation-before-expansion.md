@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: semantic-foundation-before-expansion
+status: backlog
+owner: atlas
+---
+
 # Investigate: Lock the semantic foundation before adding more NGO supply sources
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide what semantic-layer artifacts (concept catalogue, dbt model contracts, cross-NGO taxonomy decisions) must land **before** Atlas adds more NGO supply sources beyond Folkehjelp, so that those decisions don't get baked into 5+ more `supply__<ngo>_*` models and have to be retroactively undone.
 

@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: deployment-pipeline
+status: backlog
+owner: atlas
+---
+
 # Investigate: Deployment pipeline
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:

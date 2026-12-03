@@ -1,3 +1,13 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: "021-valgresultat-kommunestyrevalg"
+status: active
+owner: atlas
+investigation: new-norwegian-public-sources
+started: 2026-12-03
+---
+
 # Plan: Valgresultat — kommunestyrevalg per kommune
 
 Ingests Valgdirektoratet's kommunestyrevalg (municipal council election) results — turnout,
@@ -9,7 +19,7 @@ report.
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — Phase 1 complete, ready to move to active/ for Phase 2
+*Status note:* Phase 1 complete, ready to move to active/ for Phase 2
 
 **Goal**: Add `valgresultat-kommunestyrevalg` as a served Atlas source — per-kommune turnout and
 party vote share/seats, an NGO-recruitment/civic-engagement overlay the investigation's own

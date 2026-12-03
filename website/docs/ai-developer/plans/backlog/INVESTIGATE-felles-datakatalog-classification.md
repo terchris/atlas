@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: felles-datakatalog-classification
+status: backlog
+owner: atlas
+---
+
 # Investigate: Adopt Felles datakatalog classification (DCAT-AP-NO, EU Data Theme, LOS)
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide how Atlas should align its source-classification scheme (PLAN-007 `manifest.yml` tags) with the controlled vocabularies used by [Felles datakatalog](https://data.norge.no/) (DCAT-AP-NO), so Atlas's catalogue is interoperable with national and EU dataset discovery without giving up the domain-precise vocabulary the contributor frontend benefits from.
 
