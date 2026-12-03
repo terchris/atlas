@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: tag-indicators-sdg-icnpo
+status: backlog
+owner: atlas
+---
+
 # Investigate: Tag existing indicators with SDG and ICNPO codes
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide whether and how to enrich Atlas's existing demand-side indicators (`fact_kommune_indicators` and the 17 underlying `indicators__*` models) with **SDG goal numbers** and **ICNPO category codes**, so the same data can be browsed, filtered, and reported under the international/national taxonomies that funders, journalists, researchers, and the NGO sector itself use.
 

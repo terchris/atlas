@@ -99,7 +99,7 @@ apply. Run commands on the host. Do not invent a cage.
   at all, because there is no old table to preserve.** Only a cluster that already holds data can.
   On 2026-09-12 an unset `on_schema_change` took `api_v1` to zero views on every existing install
   while every fresh install passed. The full account is in
-  [`plans/active/PLAN-003-brreg-dim-and-frivillig.md`](plans/active/PLAN-003-brreg-dim-and-frivillig.md)
+  [`plans/backlog/PLAN-003-brreg-dim-and-frivillig.md`](plans/backlog/PLAN-003-brreg-dim-and-frivillig.md)
   under *"The upgrade path is invisible to everyone except imac"*.
 - 🔴 **Measure in the unit the threshold is stated in, and name the unit beside the number.** A
   question with one obvious answer often has four, and the most authoritative-looking source can be

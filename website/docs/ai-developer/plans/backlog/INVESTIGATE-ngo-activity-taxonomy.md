@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: ngo-activity-taxonomy
+status: backlog
+owner: atlas
+---
+
 # Investigate: One activity taxonomy across the NGOs — Norwegian as people search it
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — validated 2026-10-04 (atlas, urb-agents #1844); merged as #555 (#554 had to
+*Status note:* validated 2026-10-04 (atlas, urb-agents #1844); merged as #555 (#554 had to
 be replaced after a squash-merge ancestry conflict — same content, sha256-verified). [Q1]–[Q4] and
 [Q6] answered below; [Q5] (the crosswalk's candidate categories and its row-by-row content) is the
 owner's decision, not atlas's — nothing here should be read as pre-empting it.

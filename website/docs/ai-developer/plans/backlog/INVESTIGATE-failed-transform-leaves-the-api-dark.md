@@ -1,6 +1,11 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: investigation
+ref: failed-transform-leaves-the-api-dark
+status: backlog
+owner: atlas
 ---
 
 # INVESTIGATE: a failed transform can leave published relations missing, and the check that would notice is downstream of the failure

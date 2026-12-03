@@ -1,6 +1,12 @@
-# INVESTIGATE: Make atlas-data a self-contained application anyone can deploy on UIS
+---
+schema: urb-plan/1
+kind: investigation
+ref: atlas-data-as-deployable-application
+status: backlog
+owner: atlas
+---
 
-## Status: Backlog
+# INVESTIGATE: Make atlas-data a self-contained application anyone can deploy on UIS
 
 **Question**: What has to be true for `atlas-data` to be a single deployable application — one that gathers all the data and exposes it as a queryable API — installable on a UIS instance by someone who is not us?
 

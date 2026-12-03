@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: "009-retire-doc-from-dim-brreg-enhet"
+status: backlog
+owner: atlas
+---
+
 # PLAN-009 — Retire `doc` from dim_brreg_enhet
 
 Rewrites the Brreg incremental merge so it reconciles 61 columns instead of one JSON document, which is what "extract all fields and there is no need for doc" requires — and the reason it is a plan rather than a commit.
@@ -6,7 +14,7 @@ Rewrites the Brreg incremental merge so it reconciles 61 columns instead of one 
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — awaiting a decision from Terje
+*Status note:* awaiting a decision from Terje
 
 **Goal**: Remove `doc` from `marts.dim_brreg_enhet` without changing a single value any consumer already reads.
 

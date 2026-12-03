@@ -1,6 +1,11 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: investigation
+ref: two-digit-codes-that-are-not-fylker
+status: backlog
+owner: atlas
 ---
 
 # INVESTIGATE: six two-digit region codes claim to be fylker and are not

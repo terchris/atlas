@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: customer-frontend-data-display
+status: backlog
+owner: atlas
+---
+
 # Investigate: `/data` shows everything that isn't gated
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog (recommendation accepted; execution tracked in [PLAN-007](../completed/PLAN-007-data-display-open-by-default.md))
+*Status note:* (recommendation accepted; execution tracked in [PLAN-007](../completed/PLAN-007-data-display-open-by-default.md))
 
 **Goal**: Reframe what the customer frontend's `/data` displays. Today it shows the 9 curated `api_v1.*` endpoints — a small slice of the data Atlas actually holds. Atlas is a *play-with-the-data* platform, so the rule is: **open by default; only data explicitly defined as gated is hidden**. Plus an explicit requirement: a per-source list with last-ingestion timestamps. Output is the implementation shape (PostgREST schema exposure, grants, frontend layout) — not the implementation itself (a follow-on PLAN handles that).
 

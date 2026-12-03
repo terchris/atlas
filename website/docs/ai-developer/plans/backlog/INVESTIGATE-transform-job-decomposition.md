@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: transform-job-decomposition
+status: backlog
+owner: atlas
+---
+
 # INVESTIGATE: decompose `transform_and_publish` — plan size, not job count
 
 > **IMPLEMENTATION RULES:** Before implementing, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — RE-SCOPED 2026-08-24 after Terje's architectural review
+*Status note:* RE-SCOPED 2026-08-24 after Terje's architectural review
 
 ⚠️ **Read this first.** The tactical unblock has been separated out and shipped as
 [PLAN-transform-checks-split](../completed/PLAN-transform-checks-split.md) (711 → 65
