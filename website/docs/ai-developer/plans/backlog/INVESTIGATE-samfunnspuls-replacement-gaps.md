@@ -277,11 +277,11 @@ report before it: every claim below was checked against the live API or the repo
 | # | statistic | maps to | status |
 |---|---|---|---|
 | 1 | Barn og unge, aldersgruppe × bosted × husholdningstype | [Q46]/[Q8] `ssb-spesialbestilt-bosted-husholdning` | **blocked on Røde Kors/SSB** — no public table covers it, confirmed live 2026-10-01; needs a bespoke SSB order Røde Kors places or locates |
-| 2 | Mobbing, Vg1 | [Q4] of `PLAN-015-udir-elevundersokelsen-mobbing.md` guessed VGO would be "a natural, cheap follow-up" — **checked live 2026-12-06, wrong**: `VGO_EUV_mobbing`'s `EnhetID` hierarchy is `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level, same shape as #5 | **blocked on the same cross-cutting grain decision as #5/#6** — not cheap, corrected below |
+| 2 | Mobbing, Vg1 | [Q4] of `PLAN-015-udir-elevundersokelsen-mobbing.md` guessed VGO would be "a natural, cheap follow-up" — **checked live 2026-12-06, wrong**: `VGO_EUV_mobbing`'s `EnhetID` hierarchy is `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level, same shape as #5 | ✅ **drafted** — [`PLAN-udir-vgo-fylke-grain-decision.md`](PLAN-udir-vgo-fylke-grain-decision.md), [Q1] needs a human decision |
 | 3 | Støtte hjemmefra, grunnskolen | [Q3] of the same PLAN — a *different* Elevundersøkelsen indicator family, GSK confirmed kommune-resolved live 2026-12-06 (`EnhetID` has a real `Kommune` level, unlike VGO) | ✅ **drafted** — [`PLAN-udir-elevundersokelsen-stotte-hjemmefra.md`](PLAN-udir-elevundersokelsen-stotte-hjemmefra.md), Phase 1 done, not blocked |
-| 4 | Støtte hjemmefra, Vg1 | combination of #2 and #3's VGO half — checked live 2026-12-06: `VGO_EUV_indikator`'s `EnhetID` hierarchy is also `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level | **blocked on the same cross-cutting grain decision as #2/#5/#6** |
-| 5 | Fravær, videregående skole | `VGO_fravaer` has **no kommune-level resolution in Udir's API at all** (fylke/school-grain only, confirmed live in `PLAN-017-udir-fravar.md` Phase 1.3) | **blocked on a cross-cutting Atlas decision** — fylke-only grain as a new first-class resolution, build `dim_school`, or don't ship it; open since 2026-10-03/04 |
-| 6 | Avbrudd (VIGO), videregående skole | [Q40] `udir-sluttet-vgs` — never drafted (no `PLAN-014` exists). The sibling investigation already predicted it "will also hit the identical structural blocker [Q40]" as #5 | **almost certainly the same blocker as #5 — resolve once, for both** |
+| 4 | Støtte hjemmefra, Vg1 | combination of #2 and #3's VGO half — checked live 2026-12-06: `VGO_EUV_indikator`'s `EnhetID` hierarchy is also `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level | ✅ **drafted** — same plan as #2, [Q1] needs a human decision |
+| 5 | Fravær, videregående skole | `VGO_fravaer` has **no kommune-level resolution in Udir's API at all** (fylke/school-grain only, confirmed live in `PLAN-017-udir-fravar.md` Phase 1.3) | ✅ **drafted** — same plan as #2, [Q1] needs a human decision |
+| 6 | Avbrudd (VIGO), videregående skole | [Q40] `udir-sluttet-vgs` — the sibling investigation predicted it "will also hit the identical structural blocker [Q40]" as #5 — **confirmed live 2026-12-06, not just predicted**: the real report is `VGO_slutta` ("Sluttet i løpet av året"), `EnhetID` hierarchy `["Nasjonalt","Fylke","Enhet"]`, same shape | ✅ **drafted** — same plan as #2, [Q1] needs a human decision |
 | 7 | Demografi, aldersgruppe × husholdningstype × bosted, **whole population** | no existing investigation — [Q46]'s spec is scoped to persons 0–18 only | **new — see below** |
 | 8 | Innvandrere, innvandringsgrunn × kjønn | [Q42] `imdi-innvandringsgrunn-kjonn`, fully specified in [`INVESTIGATE-imdikator-api.md`](INVESTIGATE-imdikator-api.md) | **open, no code blocker — needs one headless-browser session against `arkiv.imdi.no/statistikk/`**, not yet done |
 | 9 | Røde Kors medlemmer, årsrapport | [Q47] `rk-internal-medlemmer-frivillige`, private data, scoped to [`INVESTIGATE-multi-ngo-supply-model-extensions.md`](INVESTIGATE-multi-ngo-supply-model-extensions.md) | **blocked on Røde Kors supplying it** — same shape as `PLAN-redcross-branches-private-input.md`, currently parked |
@@ -296,6 +296,12 @@ VGO, and VGO has no kommune-level resolution anywhere in Udir's API (confirmed o
 VGO reports), the same blocker #5/#6 already carry. **Four of the ten items, not two, are blocked
 on the one cross-cutting Udir-VGO grain decision.** #3 is drafted
 ([`PLAN-udir-elevundersokelsen-stotte-hjemmefra.md`](PLAN-udir-elevundersokelsen-stotte-hjemmefra.md));
+#2/#4/#5/#6 are now all drafted together as one plan
+([`PLAN-udir-vgo-fylke-grain-decision.md`](PLAN-udir-vgo-fylke-grain-decision.md)), which confirms
+a fourth VGO report (`VGO_slutta`, the real target behind [Q40]/#6) live rather than leaving it a
+prediction, and surfaces that `dim_fylke`/`fylke_nr` already exist as a usable dimension — so the
+"fylke-grain" option is cheaper than `PLAN-017`'s own [Q4] implied. That plan does not implement
+anything yet; it needs a human decision ([Q1]) before Phase 2 can start.
 #8 (IMDikator's known backend host) is still a cheap, no-code-blocker reuse, unaffected by this
 correction. None of these needed a new idea, only a pointer to where the idea already lives — which
 is itself the finding this file's sibling already made about this exact backlog: **"a

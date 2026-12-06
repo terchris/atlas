@@ -1,0 +1,242 @@
+# Plan: Resolve the Udir VGO fylke-grain decision — unblocks 4 Samfunnspuls items
+
+Decides whether Atlas ships videregående-skole (VGO) indicators at fylke grain, builds a
+school→kommune crosswalk, or declines to ship them — then, once decided, ingests all four
+Samfunnspuls gap-items that share this one structural blocker: Vg1 mobbing, Vg1 støtte
+hjemmefra, videregående fravær, and avbrudd/dropout (VIGO). This is a cross-cutting decision,
+not a per-source implementation detail — flagged as such by `PLAN-017-udir-fravar.md` [Q4] on
+2026-10-03/04 and still open.
+
+> **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
+> - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
+> - [PLANS.md](../../PLANS.md) - Plan structure and best practices
+
+## Status: Backlog — Phase 1 complete, [Q1] needs a human decision before Phase 2 can start
+
+**Goal**: Decide how Atlas handles indicator data that Udir's own API only resolves to fylke
+(county), not kommune — then ship the four Samfunnspuls "Mangler i Atlas" items blocked on
+that fact: Mobbing Vg1, Støtte hjemmefra Vg1, Fravær (videregående), and Avbrudd (VIGO).
+
+**Last Updated**: 2026-12-06
+
+**Investigation**: [INVESTIGATE-samfunnspuls-replacement-gaps.md](INVESTIGATE-samfunnspuls-replacement-gaps.md)
+items 2, 4, 5, 6 (§[Q10] table); `PLAN-017-udir-fravar.md` [Q4] (first raised this exact
+question, 2026-10-03/04, deliberately left open rather than decided per-source);
+`INVESTIGATE-new-norwegian-public-sources.md` [Q40] (`udir-sluttet-vgs`, predicted to hit the
+same blocker, confirmed live in Phase 1.4 below).
+
+**Prerequisites**: None technically — but Phase 2 cannot be scoped concretely until [Q1] is
+answered. This plan's Phase 1 is research only; it does not implement anything.
+
+---
+
+## Phase 1: Confirm the real shape and scope of the blocker — DONE (verified 2026-12-06)
+
+### Tasks
+
+- [x] 1.1 `VGO_fravaer` (fravær, videregående). **Inherited from `PLAN-017-udir-fravar.md`
+  Phase 1.3, not re-run** — `EnhetID` hierarchy `["Nasjonalt","Fylke","Enhet"]`, no kommune
+  level; next tier down is individual schools (org numbers).
+- [x] 1.2 `VGO_EUV_mobbing` (mobbing, Vg1). Checked live earlier this session (recorded in
+  `INVESTIGATE-samfunnspuls-replacement-gaps.md` item 2) — same hierarchy shape, no kommune
+  level.
+- [x] 1.3 `VGO_EUV_indikator` (støtte hjemmefra, Vg1). Checked live earlier this session (same
+  investigation, item 4) — same hierarchy shape, no kommune level.
+- [x] 1.4 `VGO_slutta` ("Sluttet i løpet av året" — avbrudd/dropout, the real report behind
+  `udir-sluttet-vgs`/[Q40]). **Newly checked live in this plan**, not just inherited as a
+  prediction: found via the full `Rapportside` listing (`rapportsidekode: "VGO_slutta"`,
+  `tabellnavn` under `skjema: "VGO"`), data endpoint
+  `rest/v1/Statistikk/VGO/SluttaV/1/2/data`. A fylke-level call (`EnhetID(-12)`,
+  `radSti=-12.*`) returns the response's own `metadata.rowHierarchy`:
+  `["Nasjonalt","Fylke","Enhet"]` — 15 fylke rows (e.g. Agder: "2,6" % sluttet, 12 210 elever,
+  316 sluttet), confirming [Q40]'s prediction rather than assuming it true.
+- [x] 1.5 **Generalize across all four independent reports, not per-source.** This is not a
+  quirk of one report — every VGO report checked (fravær, EUV mobbing, EUV indikator, slutta)
+  has the identical `["Nasjonalt","Fylke","Enhet"]` shape, because videregående skoler are
+  organised and owned by fylkeskommune in Norway, not kommune — Udir's own `EnhetID` tree
+  reflects that structurally. Treat this as settled going forward; it does not need re-checking
+  per VGO source.
+- [x] 1.6 **Checked how much of option (a) below already exists.** `dim_fylke` and a
+  `fylke_nr` column already exist as a validated, joinable dimension
+  (`atlas-data/dbt/models/marts/schema.yml`), used today as an attribute joined onto every
+  kommune-level fact table (`fact_kommune_indicators.sql` joins `dim_fylke` using `fylke_nr`
+  derived from `dim_kommune`). **Not yet used as a relation's own primary grain** — every
+  `indicators__*`/`mart_indicators__*` relation today is keyed by `kommune_nr`. This narrows
+  `PLAN-017`'s own framing of option (a): it is not "support a brand-new geographic concept,"
+  it is "key one relation by a dimension Atlas already has, instead of by `kommune_nr`."
+- [x] 1.7 **Checked how much of option (b) below already exists.** `dim_school` does not
+  exist — confirmed by `grep -rl dim_school atlas-data/`, which finds it mentioned only as
+  deferred future work in two README files (`udir-gsi`, `udir-fravar`), no actual table,
+  migration, or seed. Option (b) is genuinely new infrastructure, not a small lift, consistent
+  with it having been deferred twice already (`PLAN-010-udir-gsi.md` [Q2],
+  `INVESTIGATE-new-norwegian-public-sources.md` [Q10]/[Q12]).
+- [x] 1.8 **Checked whether a fylke-grain relation would need
+  `check-kommune-marts-exclude-sentinels.sh` rewritten.** No — that gate derives its checklist
+  from the dbt manifest by finding models that document a `kommune_nr` column; a relation with
+  no `kommune_nr` column (fylke-grain) falls outside its scope automatically. Option (a) needs
+  no gate changes.
+
+### Validation
+
+✅ Confirmed 2026-12-06. Four independent live API calls against
+`statistikkportalen.udir.no/api/rapportering` (one per VGO report), plus a repo-wide grep
+for `dim_school` and a read of `check-kommune-marts-exclude-sentinels.sh`'s actual matching
+logic — not inherited from any single source's prose.
+
+---
+
+## Open Questions
+
+- **[Q1] THE decision — needs a human, not resolvable by this agent.** Three real options for
+  the four blocked items (Mobbing Vg1, Støtte hjemmefra Vg1, Fravær VGO, Avbrudd VIGO):
+
+  - **(a) Fylke-grain as a new first-class indicator resolution.** Ship all four at fylke
+    level, honestly labelled, reusing the `dim_fylke`/`fylke_nr` infrastructure that already
+    exists (1.6). Fastest, least new infrastructure. Cost: these four relations would have no
+    `kommune_nr` at all — a genuinely new shape a consumer must learn to expect from a VGO
+    source, different from every kommune-grain indicator Atlas has shipped so far.
+  - **(b) Build `dim_school` + a school→kommune crosswalk**, aggregate VGO's real per-school
+    rows up to kommune. Matches every other Atlas indicator's grain. Cost: real new
+    infrastructure (deferred twice already), a methodology choice with no clean answer
+    (registered kommune vs. catchment kommune, for boarding/cross-kommune students — same
+    unresolved question `INVESTIGATE-new-norwegian-public-sources.md` [Q10] already named), and
+    a much larger call volume (per-school data calls, not per-fylke — hundreds of rows per
+    report instead of 15).
+  - **(c) Don't ship.** Leave these four Samfunnspuls items unaddressed. No existing Atlas
+    source substitutes: `fhi-vgs-gjennomforing` measures 3-year completion, not within-year
+    dropout ([Q40]'s own methodological note); nothing in Atlas today covers Vg1
+    mobbing/støtte-hjemmefra at all.
+
+  **Recommendation: (a) for v1.** It reuses infrastructure Atlas already has, ships a real
+  signal for all four items fastest, and is honest about the grain rather than inventing a
+  kommune figure Udir itself does not publish. (b) is worth revisiting only if a consumer
+  specifically needs kommune-level VGO data and is willing to accept the registered-kommune
+  methodology call — not needed to satisfy the Samfunnspuls gap list, which asks for these four
+  statistics, not for a specific grain.
+
+- **[Q2] If (a) is chosen: naming.** Does a fylke-grain relation get an explicit suffix (e.g.
+  `indicators__udir_fravar_vgo_fylke`) or reuse the unsuffixed `indicators__X` pattern with a
+  structurally-absent `kommune_nr`? **Recommendation: explicit suffix** — a consumer scanning
+  relation names should see the grain difference without opening the schema, not discover it
+  by noticing a missing column.
+- **[Q3] Sequencing once [Q1] is decided.** Ship all four in one Phase 2–4 pass (same client,
+  same decision, same new relation shape) or as four separate small plans each citing this
+  one's decision? **Recommendation: one pass** — the same reasoning `PLAN-017` itself used for
+  not deciding this per-source applies equally to not re-implementing it per-source once
+  decided.
+- **[Q4] Presentation sensitivity.** Fylke-level figures are far less small-cell-prone than
+  kommune-level (15 fylker, each a large population) — likely **not** `sensitive` the way every
+  kommune-grain Udir source this session has been. Confirm against real suppression rates
+  during Phase 2 rather than assuming from grain alone.
+
+---
+
+## Phase 2: Ingest modules + raw tables (not started — blocked on [Q1])
+
+### Tasks (sketched now, scoped precisely once [Q1]/[Q2] are answered)
+
+- [ ] 2.1 If (a): one new source folder per report (`udir-fravar-vgo`, `udir-elevundersokelsen-mobbing-vgo`,
+  `udir-elevundersokelsen-stotte-hjemmefra-vgo`, `udir-sluttet-vgs`), each reusing the existing
+  `statistikkportalen.udir.no` client pattern (`fetch_retry.ts` copied, same `index.ts` shape as
+  `udir-fravar`/`udir-elevundersokelsen-mobbing`). Call volume per report is cheap — 15 fylke
+  rows per year, same shape as `VGO_slutta`'s own confirmed response (1.4) — no per-school call
+  explosion the way option (b) would need.
+- [ ] 2.2 `manifest.yml` per source — `provider: udir`, `periodicity: P1Y`, `license: NLOD`,
+  description stating the fylke-only grain explicitly (not silently narrower than a consumer
+  would assume from the source name).
+- [ ] 2.3 Migrations: `raw.<source>(fylke_nr, year, ..., measure, value, loaded_at)` — no
+  `kommune_nr` column at all, consistent with [Q1]'s decision.
+- [ ] 2.4 `npm run ingest:<source>` added and verified FIRST, per
+  `check-every-source-has-an-ingest-script.sh`, before any other Phase 2 work.
+
+### Validation
+
+Real run against the live API per source, zero rows silently dropped, cross-checked against
+this plan's own Phase 1 fylke row counts (15 fylker + any sentinel/absence rows).
+
+---
+
+## Phase 3: dbt staging and marts (not started — blocked on [Q1])
+
+### Tasks
+
+- [ ] 3.1 Add each `raw.<source>` to `models/indicators/sources.yml`.
+- [ ] 3.2 `indicators__<source>.sql` per source, resolving `fylke_nr` through whatever
+  validation `dim_fylke` already applies (not a new macro — reuse the existing join).
+- [ ] 3.3 Per [Q2]: name the `marts/api/` relation per the decided convention; document every
+  column (no `kommune_nr`) in `schema.yml`.
+- [ ] 3.4 Confirm `check-kommune-marts-exclude-sentinels.sh` genuinely skips these relations
+  (predicted in 1.8 — verify against the real manifest, not just the prediction).
+- [ ] 3.5 `dbt build` against real loaded data.
+
+### Validation
+
+Real local Postgres, not an empty schema; explicit check that the new relations carry no
+`kommune_nr` column (grain is honestly fylke, not a null-padded kommune grain).
+
+---
+
+## Phase 4: Deploy and verify arrival (not started — blocked on [Q1])
+
+Same shape as every prior source's Phase 4 this session. Predict all four new relations as
+served; independently re-verify against the live public API before closing the deploy task,
+per this repo's "a deploy is not successful until the data arrived" rule.
+
+---
+
+## Acceptance Criteria
+
+- [x] **The blocker is confirmed on all four items, independently, not inherited from one
+  source's finding** — `VGO_fravaer`, `VGO_EUV_mobbing`, `VGO_EUV_indikator`, and `VGO_slutta`
+  all checked live, all share the identical `["Nasjonalt","Fylke","Enhet"]` `EnhetID` hierarchy.
+- [x] **Existing Atlas infrastructure for each option was checked, not assumed** —
+  `dim_fylke`/`fylke_nr` already exist (option a is cheaper than `PLAN-017` [Q4] implied);
+  `dim_school` does not exist (option b is real new work, not a small lift).
+- [ ] [Q1] is answered by a human.
+- [ ] All four sources ingest cleanly with zero rows silently dropped.
+- [ ] Their mart relations build and test clean against real loaded data, with no `kommune_nr`
+  column (if option a).
+- [ ] All four appear in `meta_sources.served_as` after a real deploy, independently verified
+  via live `curl`.
+- [ ] `INVESTIGATE-samfunnspuls-replacement-gaps.md` items 2, 4, 5, 6 and `PLAN-017`'s own [Q4]
+  are updated to mark this decided and shipped (or, if (c), explicitly marked declined with the
+  reason recorded).
+
+---
+
+## Implementation Notes
+
+- **This plan intentionally does not implement anything in Phase 2–4 yet.** Per `PLANS.md` and
+  the precedent `PLAN-017-udir-fravar.md` [Q4] itself set, a cross-cutting grain decision is not
+  this plan's (or any single source's) call to make unilaterally — it is drafted here, with
+  real research behind each option, for a human to decide.
+- **Do not re-litigate the VGO-no-kommune finding per source.** It is now confirmed on four
+  independent reports (1.1–1.5) — a structural property of how Norway organises videregående
+  skole, not a per-report quirk worth re-checking a fifth time.
+- **If (a) is chosen, this is Atlas's first fylke-primary-grain indicator relation** — a
+  genuinely new shape, but built on dimension infrastructure (`dim_fylke`) that already exists
+  and is already trusted elsewhere in the schema.
+
+---
+
+## Files to Modify
+
+(Scoped precisely once [Q1]/[Q2] are decided — sketch below assumes option (a).)
+
+- `atlas-data/ingest/src/sources/udir-fravar-vgo/`, `udir-elevundersokelsen-mobbing-vgo/`,
+  `udir-elevundersokelsen-stotte-hjemmefra-vgo/`, `udir-sluttet-vgs/` (new source folders:
+  `manifest.yml`, `index.ts`, `parse.ts`, `fetch_retry.ts` copied, `README.md`, `__tests__/`)
+- `atlas-data/ingest/package.json` (four new `ingest:*` scripts — add FIRST)
+- `atlas-data/migrations/<next>_raw_udir_vgo_*.sql` (new, four tables, fylke-keyed)
+- `atlas-data/dagster/atlas_data/assets/raw_other.py`, `schedules.py` (registration — same
+  weekly-polled annual-cadence group as the other Udir sources)
+- `atlas-data/dbt/models/indicators/sources.yml`, four new `indicators__*.sql`, `schema.yml`
+- `atlas-data/dbt/models/marts/api/` four new `mart_indicators__*.sql`, `schema.yml`
+- `atlas-data/dbt/models/marts/api/mart_atlas_inventory.sql` (depends_on + counted list)
+- `atlas-data/dbt/scripts/generate_api_v1.py` (`SCHEMA_COMMENT`'s listing — bump the count)
+- `atlas-data/template-info.yaml`, `website/docs/developers/index.md` (regenerated counts)
+- `website/docs/ai-developer/plans/backlog/INVESTIGATE-samfunnspuls-replacement-gaps.md` (mark
+  items 2, 4, 5, 6 decided/shipped)
+- `website/docs/ai-developer/plans/completed/PLAN-017-udir-fravar.md` (close out [Q4] with the
+  decision actually made, carried forward rather than left open indefinitely)
+- `website/docs/ai-developer/plans/backlog/1PRIORITY.md` (mark shipped)
