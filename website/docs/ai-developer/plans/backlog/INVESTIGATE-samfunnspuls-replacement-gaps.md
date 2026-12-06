@@ -277,9 +277,9 @@ report before it: every claim below was checked against the live API or the repo
 | # | statistic | maps to | status |
 |---|---|---|---|
 | 1 | Barn og unge, aldersgruppe × bosted × husholdningstype | [Q46]/[Q8] `ssb-spesialbestilt-bosted-husholdning` | **blocked on Røde Kors/SSB** — no public table covers it, confirmed live 2026-10-01; needs a bespoke SSB order Røde Kors places or locates |
-| 2 | Mobbing, Vg1 | [Q4] of `PLAN-015-udir-elevundersokelsen-mobbing.md` — VGO is "a natural, cheap follow-up reusing this client", deliberately not folded into v1 | **open, cheap, not yet drafted as a PLAN** |
-| 3 | Støtte hjemmefra, grunnskolen | [Q3] of the same PLAN — a *different* Elevundersøkelsen indicator family, deliberately out of v1's bullying-only scope | **open, cheap, not yet drafted** |
-| 4 | Støtte hjemmefra, Vg1 | combination of #2 and #3 — new indicator family **and** VGO schema | **open, cheap, not yet drafted** |
+| 2 | Mobbing, Vg1 | [Q4] of `PLAN-015-udir-elevundersokelsen-mobbing.md` guessed VGO would be "a natural, cheap follow-up" — **checked live 2026-12-06, wrong**: `VGO_EUV_mobbing`'s `EnhetID` hierarchy is `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level, same shape as #5 | **blocked on the same cross-cutting grain decision as #5/#6** — not cheap, corrected below |
+| 3 | Støtte hjemmefra, grunnskolen | [Q3] of the same PLAN — a *different* Elevundersøkelsen indicator family, GSK confirmed kommune-resolved live 2026-12-06 (`EnhetID` has a real `Kommune` level, unlike VGO) | ✅ **drafted** — [`PLAN-udir-elevundersokelsen-stotte-hjemmefra.md`](PLAN-udir-elevundersokelsen-stotte-hjemmefra.md), Phase 1 done, not blocked |
+| 4 | Støtte hjemmefra, Vg1 | combination of #2 and #3's VGO half — checked live 2026-12-06: `VGO_EUV_indikator`'s `EnhetID` hierarchy is also `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level | **blocked on the same cross-cutting grain decision as #2/#5/#6** |
 | 5 | Fravær, videregående skole | `VGO_fravaer` has **no kommune-level resolution in Udir's API at all** (fylke/school-grain only, confirmed live in `PLAN-017-udir-fravar.md` Phase 1.3) | **blocked on a cross-cutting Atlas decision** — fylke-only grain as a new first-class resolution, build `dim_school`, or don't ship it; open since 2026-10-03/04 |
 | 6 | Avbrudd (VIGO), videregående skole | [Q40] `udir-sluttet-vgs` — never drafted (no `PLAN-014` exists). The sibling investigation already predicted it "will also hit the identical structural blocker [Q40]" as #5 | **almost certainly the same blocker as #5 — resolve once, for both** |
 | 7 | Demografi, aldersgruppe × husholdningstype × bosted, **whole population** | no existing investigation — [Q46]'s spec is scoped to persons 0–18 only | **new — see below** |
@@ -288,13 +288,21 @@ report before it: every claim below was checked against the live API or the repo
 | 10 | Røde Kors frivillige, årsrapport | same as #9 | **blocked on Røde Kors**, same ask |
 
 **Every one of the 10 already has a name and a next step.** Nine map directly onto work this
-investigation or its sibling already specified — several of them (#2, #3, #4, #8) are cheap
-because they reuse a client Atlas already built and proved (`udir-elevundersokelsen-mobbing`'s
-`ElevundersoekelsenG` client for #2–4; IMDikator's known backend host for #8). None of the nine
-needed a new idea here, only a pointer to where the idea already lives — which is itself the
-finding this file's sibling already made about this exact backlog: **"a fully-specified plan
-rotting unexecuted is a different failure from a report never being filed at all, and arguably a
-more wasteful one."**
+investigation or its sibling already specified. ⚠️ **Corrected 2026-12-06 — #2 and #4 are not
+cheap, checked live.** The first pass through this table (written the same day, before checking)
+assumed `udir-elevundersokelsen-mobbing`'s client made all four Elevundersøkelsen items (#2–4)
+cheap reuses. Checking `EnhetID` hierarchies live found that is true for #3 only — #2 and #4 are
+VGO, and VGO has no kommune-level resolution anywhere in Udir's API (confirmed on two independent
+VGO reports), the same blocker #5/#6 already carry. **Four of the ten items, not two, are blocked
+on the one cross-cutting Udir-VGO grain decision.** #3 is drafted
+([`PLAN-udir-elevundersokelsen-stotte-hjemmefra.md`](PLAN-udir-elevundersokelsen-stotte-hjemmefra.md));
+#8 (IMDikator's known backend host) is still a cheap, no-code-blocker reuse, unaffected by this
+correction. None of these needed a new idea, only a pointer to where the idea already lives — which
+is itself the finding this file's sibling already made about this exact backlog: **"a
+fully-specified plan rotting unexecuted is a different failure from a report never being filed at
+all, and arguably a more wasteful one."** ⚠️ **And a label written the same day as the measurement
+it describes can still be wrong — re-check before reusing a "cheap"/"blocked" claim from this file,
+the same discipline [Q6] already demands of a consumer's own claims.**
 
 **#7 is the one genuinely new question.** [Q46]'s SSB bespoke-extract specification is written for
 *children 0–18 only* — this item asks for the same cross-tabulation (age band × bosted ×
@@ -383,10 +391,13 @@ possible; shipping `ref_fhi_landbak` removes the need for it rather than only ex
 
 ### [Q13] What this changes about sequencing
 
-- **Parts of [Q10] need nothing new from Atlas** — #2, #3, #4 and #8 reuse clients Atlas has
-  already built and proved; #5 and #6 are the one real decision (fylke-only grain vs. `dim_school`
-  vs. don't-ship) blocking two items at once, open since 2026-10-03/04 and a human's to make, not
-  Atlas's; #1, #7, #9, #10 are blocked outside Atlas, on Røde Kors and SSB.
+- **Parts of [Q10] need nothing new from Atlas** — #3 and #8 reuse clients Atlas has already
+  built and proved, and #3 is now drafted as a PLAN. ⚠️ **Corrected 2026-12-06**: #2 and #4 do
+  NOT belong in this "nothing new" group — checked live, both are VGO, and VGO has no
+  kommune-level resolution anywhere in Udir's API. #2, #4, #5 and #6 are all the **same** one real
+  decision (fylke-only grain vs. `dim_school` vs. don't-ship) blocking four items at once, open
+  since 2026-10-03/04 and a human's to make, not Atlas's; #1, #7, #9, #10 are blocked outside
+  Atlas, on Røde Kors and SSB.
 - **[Q12] is the single cheapest, highest-leverage item in this report** — no new infrastructure,
   no decision pending, the pattern already exists twice in the schema.
 - **[Q11]'s real first step is the per-source audit, not building [Q1] blind.** Build [Q1] once the
