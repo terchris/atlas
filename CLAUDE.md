@@ -137,11 +137,30 @@ on a change, not on a timer.
 | what | host | verified |
 |---|---|---|
 | documentation site | `atlas.sovereignsky.no` | 200, GitHub Pages, Docusaurus 3.10.1 |
-| **public API** | **`api-atlas.urbalurba.com`** | 200, `application/openapi+json`, 19 definitions |
+| API this site currently points at | `api-atlas.urbalurba.com` | 200, `application/openapi+json`, 19 definitions |
 
 🔴 **`api-atlas.sovereignsky.no` DOES NOT EXIST and never did.** It is NXDOMAIN. It was
 inferred by analogy from the site hostname, and the two are not symmetrical.
 `atlas.urbalurba.com` is a UIS platform placeholder, not Atlas.
+
+🔴 **`.com` is k3s TEST, not prod — `api-atlas.urbalurba.no` is k3s PROD.** Terje, 2026-12-06,
+in direct answer to this agent asking which was which (both domains return 200 with
+near-identical OpenAPI content, so the names alone don't tell you). A third environment, "dev
+on imac", is separate from both and not reachable the way these two are. ⚠️ **Not yet
+reconciled with code**: `website/hosts.mjs`'s `ATLAS_API_BASE_URL` default and
+`website/src/data/sources-registry.json`'s `postgrest_base_url` both still point at `.com`
+(test) — confirmed never overridden by any CI/deploy config in this repo, so that is
+literally what the live public docs site uses today. ⚠️ **Do not just repoint them to `.no`
+without checking CORS first** — measured 2026-12-06: `.com` serves full CORS headers
+(`access-control-allow-origin: *`) and a `link: <https://atlas.sovereignsky.no/>; rel="help"`
+header; `.no` serves neither. The Scalar playground on the docs site needs CORS to work in a
+browser (same requirement [`project-atlas.md`](website/docs/ai-developer/project-atlas.md)
+already documents being fixed once, on whichever host was "the" API in 2026-09). Terje says
+this is simply separate Cloudflare ingress per domain, not a sign either host is
+misconfigured generally — but it does mean repointing the site to `.no` today would break the
+in-browser playground until `.no`'s ingress gets the same CORS config. **This agent has no
+cluster access and cannot fix that** — filed as a question to ops/imac rather than guessed at
+or silently left for the next session to rediscover.
 
 🔵 **This agent CAN reach the public API** — read-only, over the internet, no cluster access
 needed. `curl https://api-atlas.urbalurba.com/` returns the OpenAPI document.
