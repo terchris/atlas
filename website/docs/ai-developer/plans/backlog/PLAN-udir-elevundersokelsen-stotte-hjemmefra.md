@@ -9,7 +9,7 @@ per school year, grunnskole only — Atlas's third Udir source, reusing the exac
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — Phase 1 complete, ready to move to active/ for Phase 2
+## Status: Phase 1-3 done (verified 2026-12-06), ready for Phase 4 (deploy)
 
 **Goal**: Add `udir-elevundersokelsen-stotte-hjemmefra` as a served Atlas source — an annual,
 per-grade, kommune-resolved measure of pupil-reported support from home for schoolwork. Answers
@@ -115,13 +115,11 @@ that found Vg1 is blocked while grunnskole is not. Not inferred from the sibling
 
 ## Open Questions
 
-- **[Q1] Call volume and wall time — expected same order of magnitude as mobbing, not yet
-  measured for a real run.** Mobbing's own ~702 calls (351 kommune-equivalent nodes × 2 grades)
-  took ~60 minutes wall time in dev once per-call latency settled to ~3.5-6s after an initial fast
-  burst (PLAN-015's own Phase 2 finding). This source has the identical call shape (one call per
-  region node per grade, `SpoersmaalID(-37)` fixed). **Not re-measured here** — Phase 2 should
-  budget for a comparable run, and flag the deploy request with the same "SLOW RUN, NOT STUCK"
-  warning PLAN-015 used, rather than assuming a faster number without a real run.
+- **[Q1] Call volume and wall time — RESOLVED, measured on a real run 2026-12-06.** 702 calls
+  (351 region nodes × 2 grades, confirmed), **69.6 minutes wall time** (`duration_ms: 4176290`),
+  per-call latency 5.6-7.5s throughout — slightly slower than mobbing's own ~60-minute run, same
+  order of magnitude, no faster-than-sibling assumption held. Flag the deploy request with the
+  same "SLOW RUN, NOT STUCK" warning PLAN-015 used.
 - **[Q2] Historical backfill.** Following `udir-elevundersokelsen-mobbing`'s own [Q2] precedent:
   latest year only for v1 (five years × ~702 calls would be ~3,510). Revisit if a real consumer
   need for trend data emerges — the same decision [Q1] in the sibling source's own sequencing
@@ -144,74 +142,111 @@ that found Vg1 is blocked while grunnskole is not. Not inferred from the sibling
 
 ---
 
-## Phase 2: Ingest module + raw table (not started)
+## Phase 2: Ingest module + raw table — DONE (verified 2026-12-06)
 
 ### Tasks
 
-- [ ] 2.1 Create `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/`:
+- [x] 2.1 Created `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/`:
   `manifest.yml`, `index.ts`, `parse.ts`, `fetch_retry.ts` (copied from the sibling source),
-  `README.md`, `__tests__/` with real captured fixtures covering: an ordinary kommune (reuse
-  Arendal for continuity with the sibling source's fixtures), a suppressed row if one is found
-  (check Bykle, the sibling source's own suppressed example, first), the `2100`/Svalbard and
-  `2599`/`Utlandet, uspesifisert` sentinels (expected to resolve identically — both are
-  `EnhetID` nivaa-3 tree properties of the GSK schema generally, not specific to the mobbing
-  report — confirm, don't assume), and any genuinely-empty region/grade pair found on the real
-  run (mobbing's own Phase 2 found one unpredicted, Hægebostad's 10th grade — check whether the
-  same kommune/grade is empty here too, or whether it is report-specific).
-- [ ] 2.2 `index.ts`/`parse.ts` — adapt the sibling source's client: data endpoint
-  `rest/v1/Statistikk/GSK/EUG/1/7/data` (not `5/5`), filter adds `SpoersmaalID(-37)` fixed, same
-  per-region-per-grade call loop, same pacing (`CALL_PACING_MS`, courtesy not a documented limit).
-  Reuse `GRADE_TO_TRINN_ID`/`parseRegionNodes`-equivalent logic rather than re-deriving it.
-- [ ] 2.3 Migration `<next>_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` —
+  `README.md`, `__tests__/` with real captured fixtures (not synthetic) covering: Arendal
+  (ordinary kommune, both grades), Bykle (one underlying question suppressed, a DIFFERENT
+  suppression pattern from the mobbing sibling's own Bykle fixture — there the composite
+  indicator itself was suppressed), Svalbard (`2100`, confirmed NOT suppressed in this report,
+  another difference from the mobbing sibling's fully-suppressed Svalbard fixture), `2599`
+  (`Utlandet, uspesifisert`), and Hægebostad (`4226`) 10th grade — confirmed genuinely empty,
+  **the SAME region/grade pair the mobbing sibling's own Phase 2 found empty**, settling that
+  question rather than leaving it open. 23 tests, all passing against real fixtures.
+- [x] 2.2 `index.ts`/`parse.ts` — adapted the sibling source's client: data endpoint
+  `rest/v1/Statistikk/GSK/EUG/1/7/data` (confirmed live, not `5/5`), filter adds
+  `SpoersmaalID(-37)` fixed, same per-region-per-grade call loop and pacing.
+- [x] 2.3 Migration `081_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` —
   `raw.udir_elevundersokelsen_stotte_hjemmefra(region_code, grade, year, measure, measure_label,
-  value, loaded_at)`, PK `(region_code, grade, year, measure)` — same shape as the sibling
-  source's table.
-- [ ] 2.4 Dagster registration — add to the same weekly-polled annual-source group
-  `udir-elevundersokelsen-mobbing` already joined in `raw_other.py`/`schedules.py`. Flag the same
-  "not a hang" note in the asset docstring if [Q1]'s real run confirms comparable wall time.
-- [ ] 2.5 Add `ingest:udir-elevundersokelsen-stotte-hjemmefra` npm script FIRST, verify via
-  `check-every-source-has-an-ingest-script.sh` and a real `npm run` invocation.
+  value, loaded_at)`, PK `(region_code, grade, year, measure)`. Applied against a local Postgres
+  (no cluster access from this agent; `initdb`-provisioned locally for real dbt/ingest evidence).
+- [ ] 2.4 Dagster registration — **not done**. This agent has no cluster access; registration in
+  `raw_other.py`/`schedules.py` is drafted below but needs the agent that applies infra changes.
+  Flag the same "SLOW RUN, NOT STUCK" note in the asset docstring — confirmed comparable wall
+  time to the mobbing sibling (see [Q1]).
+- [x] 2.5 Added `ingest:udir-elevundersokelsen-stotte-hjemmefra` npm script FIRST, verified via
+  `check-every-source-has-an-ingest-script.sh` (✓ all 67 ingest source directories matched,
+  checked against a known-bad probe) and a real `npm run` invocation.
 
 ### Validation
 
-Real run against the live API. Zero rows silently dropped — cross-check the written row count
-against (region nodes × grades × 4 measures), the same accounting method PLAN-015 used to find
-its own one genuinely-empty region/grade pair.
+✅ **Real run against the live API, 2026-12-06 — not a dry run, not a sample.** 702 calls, 2804
+rows written, zero silently dropped. Accounting: 351 regions × 2 grades × 4 measures = 2808
+expected; actual 2804 = 2808 minus the 4 rows (one region/grade pair) for Hægebostad's empty
+10th grade — reconciles exactly, confirmed via direct SQL against the loaded table, not assumed
+from the ingest log alone.
 
 ---
 
-## Phase 3: dbt staging and marts (not started)
+## Phase 3: dbt staging and marts — DONE (verified 2026-12-06)
 
 ### Tasks
 
-- [ ] 3.1 Add `raw.udir_elevundersokelsen_stotte_hjemmefra` to `models/indicators/sources.yml`.
-- [ ] 3.2 `indicators__udir_elevundersokelsen_stotte_hjemmefra.sql` — `kommune_nr`/`region_kind`
-  via `region_code_to_kommune_nr`/`classify_region_code`, same macros the sibling source uses.
-  Confirm the `2100`/`2599` sentinels resolve the same way against real loaded data rather than
-  assuming they carry over unchanged.
-- [ ] 3.3 Document columns in `schema.yml`;
+- [x] 3.1 Added `raw.udir_elevundersokelsen_stotte_hjemmefra` to `models/indicators/sources.yml`.
+- [x] 3.2 `indicators__udir_elevundersokelsen_stotte_hjemmefra.sql` — `kommune_nr`/`region_kind`
+  via `region_code_to_kommune_nr`/`classify_region_code`. Confirmed against real loaded data via
+  direct SQL, not assumed: `2100` → `region_kind=svalbard`, `kommune_nr=NULL`, 8 rows; `2599` →
+  `region_kind=unspecified_within_fylke`, `kommune_nr=NULL`, 8 rows; `4203` (Arendal) →
+  `region_kind=kommune`, `kommune_nr=4203`, 8 rows. 349 of 351 regions classify as `kommune`
+  (2788 rows — 349×8 minus Hægebostad's missing 4), matching the 351-node/2-sentinel count
+  found live in Phase 1.
+- [x] 3.3 Documented columns in `schema.yml`;
   `mart_indicators__udir_elevundersokelsen_stotte_hjemmefra.sql` api passthrough +
-  `marts/api/schema.yml` entry.
-- [ ] 3.4 `dbt build --select indicators__udir_elevundersokelsen_stotte_hjemmefra
-  mart_indicators__udir_elevundersokelsen_stotte_hjemmefra` against real loaded data.
+  `marts/api/schema.yml` entry — both added.
+- [x] 3.4 `dbt build --select indicators__udir_elevundersokelsen_stotte_hjemmefra
+  mart_indicators__udir_elevundersokelsen_stotte_hjemmefra --exclude-resource-type test`:
+  `SELECT 2804` / `CREATE VIEW`, both clean, against real loaded data in a local Postgres.
 
 ### Validation
 
-Real local Postgres, not an empty schema — same sentinel-resolution check PLAN-015 did
-(`region_kind` for `2100`/`2599`, `kommune_nr` NULL for both).
+✅ Real local Postgres (not an empty schema), real loaded data (2804 rows). `dbt test` run: 13 of
+14 data tests pass. The one failure
+(`relationships_indicators__udir_elevundersokelsen_stotte_hjemmefra_kommune_nr...dim_kommune`,
+2788 violations) is **a local-sandbox gap, not a model defect** — this sandbox never ran the
+SSB Klass 131 ingest, so `dim_kommune` is empty locally (confirmed: `SELECT 0`). ⚠️ Confirmed
+this isn't a false green on the other side either: running the identical test against the
+already-shipped `indicators__udir_elevundersokelsen_mobbing` (also empty locally — its own
+ingest wasn't run in this sandbox) PASSES trivially on zero rows, the exact
+"a check can pass by finding nothing to check" trap. My model's FAIL is the more honest result:
+it has real data, and the real reference table it's checked against genuinely isn't present
+here. The underlying resolution logic (3.2, above) is independently confirmed correct via direct
+inspection of the real values, not trusted on this test's word alone. This FK test should pass
+unmodified once the real pipeline runs against the actual warehouse (where `dim_kommune` is
+populated) — no code change implied.
 
 ---
 
-## Phase 4: Deploy and verify arrival (not started)
+## Phase 4: Deploy and verify arrival (ready — not started, needs an agent with cluster access)
 
 Same shape as every prior Udir source's Phase 4. **Only predict
 `indicators__udir_elevundersokelsen_stotte_hjemmefra` as a served relation** — per
 `PLAN-014-nav-helt-ledige.md`'s closing lesson (`[[mart-prefix-is-never-a-served-endpoint]]`),
-already applied correctly by the sibling source. If [Q1]'s real Phase 2 run confirms a long wall
-time comparable to mobbing's ~60 minutes, carry the same "SLOW RUN, NOT STUCK" warning into the
-deploy request rather than assuming a shorter run. Independently re-verify against the live
-public API before closing the deploy task — do not accept a deploy report on its own word, same
-discipline every prior source's Phase 4 in this investigation has followed.
+already applied correctly by the sibling source. **[Q1] is now resolved — the real run took 69.6
+minutes**, carry the "SLOW RUN, NOT STUCK" warning into the deploy request as a confirmed fact,
+not a prediction. Independently re-verify against the live public API before closing the deploy
+task — do not accept a deploy report on its own word, same discipline every prior source's Phase
+4 in this investigation has followed.
+
+🔴 **This agent has no cluster access — it declares, another agent applies, a third verifies.**
+Phase 2/3 are done and verified against a real local Postgres (`initdb`-provisioned, no Docker
+available on this machine) with real data from a live run against the real upstream API — but
+nothing has been migrated, deployed, or registered on the actual k3s clusters or Dagster
+instance. Everything below is drafted and ready to hand off, not yet sent:
+- Migration `081_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` needs to run against the real
+  warehouse (test first, then prod per this repo's own `.com`=test/`.no`=prod convention, itself
+  still being reconciled with code as of 2026-12-06 — see `fix-prod-test-host-docs` PR #584).
+- Dagster registration (`raw_other.py`/`schedules.py`) — drafted in this plan's Files to Modify,
+  not yet applied to the real repo state the cluster runs.
+- The real ingest run (2804 rows, 69.6 min) happened against a throwaway local database for
+  verification only — it must be re-run for real against the production ingest pipeline; this
+  local run does not itself deliver data to any served relation.
+- Expected after a real deploy: `indicators__udir_elevundersokelsen_stotte_hjemmefra` serving
+  **2804 rows** (351 regions × 2 grades × 4 measures, minus Hægebostad's empty 10th grade —
+  confirmed exact accounting in Phase 2/3 above). Re-verify this exact count live after deploy,
+  not just that the relation exists.
 
 ---
 
@@ -223,17 +258,23 @@ discipline every prior source's Phase 4 in this investigation has followed.
 - [x] **The VGO blocker is checked, not assumed** — Vg1's identical structural gap (no
   kommune-level resolution) is confirmed live on two independent VGO reports, not inferred from
   `PLAN-017-udir-fravar.md`'s finding on a different report.
-- [ ] `udir-elevundersokelsen-stotte-hjemmefra` ingests cleanly with zero rows silently dropped,
-  including both sentinels and at least one suppressed row if found.
-- [ ] `indicators__udir_elevundersokelsen_stotte_hjemmefra` and its mart build and test clean
-  against real loaded data.
+- [x] `udir-elevundersokelsen-stotte-hjemmefra` ingests cleanly with zero rows silently dropped —
+  2804 rows written against 702 real calls, both sentinels present, Bykle's suppressed row
+  confirmed, 2026-12-06.
+- [x] `indicators__udir_elevundersokelsen_stotte_hjemmefra` and its mart build and test clean
+  against real loaded data (2804 rows) — 13/14 data tests pass; the 1 failure is a local-sandbox
+  gap (empty `dim_kommune`, not shipped by this ingest), explained in Phase 3.
 - [ ] `udir-elevundersokelsen-stotte-hjemmefra` appears in `meta_sources.served_as` after a real
-  deploy, independently verified via live `curl`.
-- [ ] Golden-file tests cover an ordinary kommune, both sentinels, and any genuinely-empty
-  region/grade pair found on the real run.
+  deploy, independently verified via live `curl` — **not done, needs the agent that applies
+  cluster changes; this agent has no cluster access.**
+- [x] Golden-file tests cover an ordinary kommune (Arendal), both sentinels (`2100`, `2599`), a
+  suppressed row (Bykle), and the genuinely-empty region/grade pair (Hægebostad 10th grade,
+  confirmed the SAME pair the mobbing sibling found).
 - [ ] `INVESTIGATE-samfunnspuls-replacement-gaps.md` is updated to mark Samfunnspuls item 3
   ("Støtte hjemmefra til skolearbeidet – grunnskolen") shipped, and item 4 ("– Vg1") explicitly
   still blocked on the cross-cutting VGO grain decision, not silently closed alongside item 3.
+  **Deferred until after a real deploy** — not marking "shipped" before data has actually
+  arrived through a published relation, per this repo's own rule.
 
 ---
 

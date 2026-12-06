@@ -1,0 +1,102 @@
+# Hand-authored catalogue metadata for Udir's Elevundersøkelsen "støtte
+# hjemmefra til skolearbeidet" indicator. Ingest runs do not modify this file.
+
+source_id: udir-elevundersokelsen-stotte-hjemmefra
+upstream_id: GSK_EUG_indikator
+upstream_url: https://www.udir.no/tall-og-forskning/statistikk/elevundersokelsen/
+upstream_landing_page: https://www.udir.no/tall-og-forskning/statistikk/elevundersokelsen/
+upstream_title: "Elevundersøkelsen - indikatorer (EUG)"
+description: |
+  Udir (Utdanningsdirektoratet) runs Elevundersøkelsen, an annual nationwide pupil survey on the
+  school learning environment. Atlas ingests its "støtte hjemmefra til skolearbeidet" (support
+  from home for schoolwork) indicator and the three underlying survey questions, per kommune, per
+  grade (7th and 10th — matching the existing `udir-elevundersokelsen-mobbing` axis), for the
+  latest school year. Reached via the same real, Swagger-documented "USS — Udirs
+  StatistikkSystem" API (`statistikkportalen.udir.no/api/rapportering`) the mobbing source already
+  proved out — Atlas's third Udir source. This indicator lives inside a report (`GSK_EUG_indikator`)
+  that bundles roughly a dozen indicators (trivsel, støtte fra lærer, vurdering for læring,
+  mestring, motivasjon, and more); a fixed `SpoersmaalID` filter scopes every call to this one
+  indicator family, not the full unfiltered report. v1 ingests only this indicator family and
+  only the latest school year; see this source's README for the full reasoning. Grunnskole
+  (GSK) only — Udir's videregående (VGO) equivalent has no kommune-level resolution in this API
+  at all, a cross-cutting blocker tracked separately in
+  `PLAN-udir-vgo-fylke-grain-decision.md`, not shipped here.
+publisher: Utdanningsdirektoratet
+license: NLOD
+license_url: https://data.norge.no/nlod/no/2.0
+periodicity: P1Y
+eu_theme: EDUC
+attribution: "Kilde: Utdanningsdirektoratet, Elevundersøkelsen"
+
+# 🔵 Licence re-confirmed directly on Udir's own data portal
+# (udir.no/om-udir/data/ — "lisens for offentlig data (NLOD)"), re-fetched
+# and read for this specific source 2026-12-06 rather than assumed to carry
+# over silently from the mobbing sibling.
+
+tags:
+  provider: udir
+  topic: education
+  geo: kommune
+  cadence: annual
+
+dimensions:
+  - code: region_code
+    meaning: Geographic code from Udir's own EnhetID hierarchy (nivaa 3, "kommune-equivalent")
+    value_format: "4-digit kommune code (including Svalbard's pseudo-kommune 2100), or the literal 2599 (Utlandet, uspesifisert — Norwegian schools abroad with no further breakdown)"
+    notes: >
+      Confirmed live 2026-12-06: 351 nivaa-3 nodes total — the identical count to the mobbing
+      sibling source, because both reports share the same underlying GSK/EUG EnhetID tree. A
+      kommune with nothing to report that year is absent from the tree entirely, not
+      present-and-suppressed. region_kind is derived downstream via classify_region_code: 2100
+      resolves via the existing svalbard branch, 2599 via the existing unspecified_within_fylke
+      (^\d{2}99$) branch — same macro, no changes needed.
+  - code: grade
+    meaning: Which grade this row's figures are for
+    value_format: "7 or 10 (the real grade number — Udir's own internal TrinnID ids, 6 and 9, are translated to this before storage)"
+    notes: >
+      Matches udir-elevundersokelsen-mobbing's own established 7th+10th-grade axis — a choice
+      (Samfunnspuls's own ask names no specific grade), not a measured fact, made to avoid a
+      third different "which grades" convention across two indicator families from the same
+      survey.
+  - code: year
+    meaning: School year code from Udir's own TidID dimension, discovered dynamically
+    value_format: "6-digit integer, e.g. 202512 = school year 2025-26"
+    notes: >
+      v1 ingests the latest available year only — same deferral reasoning as the mobbing sibling
+      (call cost scales linearly with years; confirmed live 5 years are equally live-queryable).
+  - code: measure
+    meaning: Stable identifier for the indicator or survey question this row's value answers
+    value_format: "Udir's own code, e.g. EUIndeks_1381 (the composite 'Støtte hjemmefra' indicator) or EUSpoersmaal_Q6839/Q6840/Q6841 (the three underlying questions)"
+    notes: Same convention as the mobbing sibling — a stable API-provided code, not a constructed string.
+  - code: measure_label
+    meaning: The real Norwegian survey question or indicator text, verbatim from the API
+    value_format: free text
+    notes: Kept alongside measure because the literal question wording carries real meaning here.
+  - code: value
+    meaning: Percentage of surveyed pupils reporting this, for the region/grade/year/measure slice
+    value_format: "Percentage (0-100), Norwegian decimal comma in the raw API text, parsed to a plain number"
+    notes: >
+      NULL when Udir itself suppressed the cell (its own marker, the literal character '*').
+      Suppression is per-row, not per-kommune or per-indicator — confirmed live on Bykle, where
+      the composite indicator and two of its three questions carried real values while the third
+      question was suppressed, a different pattern from the mobbing sibling's own Bykle fixture
+      (there, the composite indicator itself was suppressed).
+
+lifecycle: stable
+time_coverage:
+  start: null
+  end: null
+keywords:
+  - elevundersokelsen
+  - stotte-hjemmefra
+  - school-environment
+  - home-support
+  - kommune
+suggested_joins: []
+methodology_notes: |
+  Elevundersøkelsen is Udir's annual nationwide survey of pupils' school and learning environment.
+  This source covers the "støtte hjemmefra til skolearbeidet" indicator family only — pupil-
+  reported support from home for schoolwork, a different indicator family from the existing
+  udir-elevundersokelsen-mobbing source, sharing the same survey and API but a different
+  Rapportside/report. Small-cell suppression applies (Udir's own marker, the literal character *)
+  — confirmed live, per-row not per-kommune.
