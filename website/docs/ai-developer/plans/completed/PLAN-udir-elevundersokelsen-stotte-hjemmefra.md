@@ -32,7 +32,7 @@ directly, and names why *"– Vg1"* is **not** also answered here (see Scope, be
 
 **Last Updated**: 2026-12-06
 
-**Investigation**: [INVESTIGATE-samfunnspuls-replacement-gaps.md](INVESTIGATE-samfunnspuls-replacement-gaps.md)
+**Investigation**: [INVESTIGATE-samfunnspuls-replacement-gaps.md](../backlog/INVESTIGATE-samfunnspuls-replacement-gaps.md)
 §"A fourth report, from the real product" [Q10] items 3 and 4; follows directly from
 [PLAN-015-udir-elevundersokelsen-mobbing.md](../completed/PLAN-015-udir-elevundersokelsen-mobbing.md)'s
 own **[Q3]** ("a future `udir-elevundersokelsen-trivsel` or similar would reuse this exact
