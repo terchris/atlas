@@ -3,8 +3,8 @@
 
 source_id: udir-elevundersokelsen-mobbing
 upstream_id: GSK_EUG_mobbing
-upstream_url: https://www.udir.no/tall-og-forskning/statistikk/elevundersokelsen/
-upstream_landing_page: https://www.udir.no/tall-og-forskning/statistikk/elevundersokelsen/
+upstream_url: https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/
+upstream_landing_page: https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/
 upstream_title: "Elevundersøkelsen - mobbing (EUG)"
 description: |
   Udir (Utdanningsdirektoratet) runs Elevundersøkelsen, an annual nationwide pupil survey on the
