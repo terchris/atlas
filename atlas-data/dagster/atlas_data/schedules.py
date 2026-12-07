@@ -209,6 +209,7 @@ _ANNUAL_SOURCE_IDS = [
     "imdi-bosetting",
     "lottstift-momskompensasjon",
     "udir-elevundersokelsen-mobbing",
+    "udir-elevundersokelsen-stotte-hjemmefra",
     "udir-fravar",
     "udir-gsi",
     "udir-nasjonale-prover",
@@ -253,7 +254,7 @@ annual_sources_job = define_asset_job(
     selection=_asset_selection(_ANNUAL_SOURCE_IDS),
     executor_def=_ingest_executor(),
     description=(
-        "The 49 sources in this job (48 of which declare periodicity P1Y; "
+        "The 50 sources in this job (49 of which declare periodicity P1Y; "
         "bring-postnummer is P3M, bucketed here anyway — see the list above). "
         "Polled weekly "
         "rather than annually: publication dates drift by weeks and nobody wants "
@@ -261,11 +262,11 @@ annual_sources_job = define_asset_job(
         "release is picked up within 7 days for ~60 requests a week across 45 "
         "of these sources (udir-nasjonale-prover's own ~18, udir-fravar's own "
         "~22, and lottstift-momskompensasjon's own 6 calls/run included), which "
-        "is nothing to SSB or FHI. The 46th, "
-        "udir-elevundersokelsen-mobbing, is the outlier: one HTTP call per "
-        "kommune-equivalent region node per grade (~702 calls for one run, see "
-        "that source's own README) because its upstream has no bulk-kommune "
-        "query shape for this report — not a cadence or infrastructure change, "
+        "is nothing to SSB or FHI. Two sources are the outlier: "
+        "udir-elevundersokelsen-mobbing and udir-elevundersokelsen-stotte-hjemmefra, "
+        "each ~702 HTTP calls for one run — one HTTP call per kommune-equivalent "
+        "region node per grade, because this upstream report has no bulk-kommune "
+        "query shape — not a cadence or infrastructure change, "
         "just a much larger per-run request count than every sibling here. "
         "The ingests upsert, so a poll that finds nothing new is a no-op."
     ),

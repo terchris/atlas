@@ -61,6 +61,12 @@ See _factory.make_raw_ingest_asset. Currently:
   looks "stuck" on this asset specifically for 20-40 minutes is this source
   behaving normally, not a hang — see its own README before treating that as
   an incident.
+- udir-elevundersokelsen-stotte-hjemmefra: same API/client as
+  udir-elevundersokelsen-mobbing, and the same per-region-per-grade outlier
+  shape (~702 HTTP calls, measured wall time ~70 minutes, 2026-12-06 — see
+  that source's own README and PLAN-udir-elevundersokelsen-stotte-hjemmefra.md
+  [Q1]). A different SpoersmaalID filter on the same GSK_EUG_indikator report,
+  not a different endpoint.
 - udir-nasjonale-prover: same API/client as udir-gsi/udir-elevundersokelsen-mobbing,
   but this report's own shape matches udir-gsi's (EnhetID is the row
   hierarchy) — cheap, ~18 HTTP calls for one run, not an outlier like
@@ -119,6 +125,7 @@ OTHER_SOURCES = [
     "nav-uforetrygd",
     "redcross-branches",
     "udir-elevundersokelsen-mobbing",
+    "udir-elevundersokelsen-stotte-hjemmefra",
     "udir-fravar",
     "udir-gsi",
     "udir-nasjonale-prover",
@@ -136,6 +143,7 @@ assets = [
             "imdi-bosetting",
             "lottstift-momskompensasjon",
             "udir-elevundersokelsen-mobbing",
+            "udir-elevundersokelsen-stotte-hjemmefra",
             "udir-fravar",
             "udir-gsi",
             "udir-nasjonale-prover",

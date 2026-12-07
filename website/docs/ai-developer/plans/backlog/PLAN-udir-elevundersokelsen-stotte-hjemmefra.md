@@ -163,10 +163,15 @@ that found Vg1 is blocked while grunnskole is not. Not inferred from the sibling
   `raw.udir_elevundersokelsen_stotte_hjemmefra(region_code, grade, year, measure, measure_label,
   value, loaded_at)`, PK `(region_code, grade, year, measure)`. Applied against a local Postgres
   (no cluster access from this agent; `initdb`-provisioned locally for real dbt/ingest evidence).
-- [ ] 2.4 Dagster registration — **not done**. This agent has no cluster access; registration in
-  `raw_other.py`/`schedules.py` is drafted below but needs the agent that applies infra changes.
-  Flag the same "SLOW RUN, NOT STUCK" note in the asset docstring — confirmed comparable wall
-  time to the mobbing sibling (see [Q1]).
+- [x] 2.4 Dagster registration — added to `raw_other.py` (`OTHER_SOURCES` +
+  `make_raw_ingest_assets(..., group_name="raw_other", automation_condition=cadence.weekly_polled())`)
+  and `schedules.py` (`_ANNUAL_SOURCE_IDS`), joining the `udir-elevundersokelsen-mobbing` sibling in
+  the same `annual_sources_refresh` job. Verified by loading `atlas_data.definitions.defs` locally
+  (not on the cluster — this agent has no cluster access) and confirming
+  `AssetKey(['raw', 'udir_elevundersokelsen_stotte_hjemmefra'])` is selected by that job (52 assets
+  total). Carries the same "SLOW RUN, NOT STUCK" note as the mobbing sibling — confirmed comparable
+  wall time (see [Q1]). This commit has not yet been run on the real cluster; the first real
+  materialization is still pending a deploy.
 - [x] 2.5 Added `ingest:udir-elevundersokelsen-stotte-hjemmefra` npm script FIRST, verified via
   `check-every-source-has-an-ingest-script.sh` (✓ all 67 ingest source directories matched,
   checked against a known-bad probe) and a real `npm run` invocation.
@@ -238,8 +243,10 @@ instance. Everything below is drafted and ready to hand off, not yet sent:
 - Migration `081_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` needs to run against the real
   warehouse (test first, then prod per this repo's own `.com`=test/`.no`=prod convention, itself
   still being reconciled with code as of 2026-12-06 — see `fix-prod-test-host-docs` PR #584).
-- Dagster registration (`raw_other.py`/`schedules.py`) — drafted in this plan's Files to Modify,
-  not yet applied to the real repo state the cluster runs.
+- Dagster registration (`raw_other.py`/`schedules.py`) is now merged to `main` (2.4 above) — but
+  `uis dagster run annual_sources_refresh` has never run with it on the real cluster, so this is
+  still unverified in production. That job re-fetches all 50 sources in the group, not just this
+  one.
 - The real ingest run (2804 rows, 69.6 min) happened against a throwaway local database for
   verification only — it must be re-run for real against the production ingest pipeline; this
   local run does not itself deliver data to any served relation.
