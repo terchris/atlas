@@ -95,7 +95,7 @@ a structurally different problem (row-hierarchy depth filtering, not per-entity 
 
 ## References
 
-- Elevundersøkelsen page: https://www.udir.no/tall-og-forskning/statistikk/elevundersokelsen/
+- Elevundersøkelsen page: https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/
 - Rapportside: https://statistikkportalen.udir.no/api/rapportering/rest/v1/Rapportside/GSK_EUG_mobbing
 - Swagger: https://statistikkportalen.udir.no/api/rapportering/swagger/v1/swagger.json
 - Licence: https://data.norge.no/nlod/no/2.0

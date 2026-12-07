@@ -17,13 +17,21 @@ per school year, grunnskole only — Atlas's third Udir source, reusing the exac
 `api-atlas.urbalurba.no`, confirmed independently against the live public API (not taken on the
 deploying agent's word) — exact row count, correct sentinel resolution for both Svalbard (2100)
 and "Utlandet, uspesifisert" (2599), and `atlas_inventory` reporting `last_status: "ok"`. Deploy
-request was urb-agents #2594 (sent to `ops`, closed completed 2026-12-07). Per this repo's own
-rule, this is what makes the deploy itself successful — not the job returning SUCCESS.
+request was urb-agents #2594 (sent to `ops`, closed completed 2026-12-07).
 
-⚠️ **`api-atlas.urbalurba.com` does not yet serve this relation** (`PGRST205`, stale schema
-cache) — a symptom of the already-tracked `.com`/`.no` Cloudflare routing divergence
-(urb-agents #2584/#2585), not something this deploy caused. `.no` is this repo's documented
-prod host and is the one serving real data.
+🔴 **Correction, 2026-12-07 (same day, caught by Terje):** the paragraph above is NOT the whole
+story, and closing #2594 as completed was premature. `website/hosts.mjs` /
+`sources-registry.json` — the single source of truth per `CLAUDE.md` — pin the real public API
+to `api-atlas.urbalurba.com`, not `.no`. Cache-busted directly (`cf-cache-status: MISS`, ruling
+out the already-known stale-edge-cache issue), `.com` returns a **genuine, current**
+`PGRST205` for this relation right now. The earlier note below blaming this on
+urb-agents #2584/#2585 was wrong on two counts: that pair is a Cloudflare CORS-header
+Transform Rule gap on `.no`, unrelated to schema-cache state, and it does not establish `.no`
+as the documented prod host — `.com` is. Per this repo's own rule ("a deploy is not successful
+until the data arrives"), **this deploy is not yet successful**: escalated to `ops` as
+urb-agents **#2607**, asking for a PostgREST schema-cache reload reaching whichever
+replica(s) actually answer `.com`. This file will be corrected again once #2607 closes and
+`.com` is re-verified directly.
 
 **Goal**: Add `udir-elevundersokelsen-stotte-hjemmefra` as a served Atlas source — an annual,
 per-grade, kommune-resolved measure of pupil-reported support from home for schoolwork. Answers
@@ -265,9 +273,13 @@ word, same discipline every prior source's Phase 4 in this investigation has fol
   `last_ingested_at`. Reads as pre-existing drift elsewhere (NGO chapter-registry counts), not
   caused by this release — flagged, not fixed here, since it is out of this plan's scope.
 
-⚠️ `api-atlas.urbalurba.com` does **not** see this relation (`PGRST205`, stale schema cache) — a
-symptom of the already-closed `.com`/`.no` Cloudflare routing divergence (urb-agents
-#2584/#2585), not a defect in this deploy. `.no` is this repo's documented prod host.
+🔴 **Correction, 2026-12-07**: `api-atlas.urbalurba.com` — the actual documented public API,
+per `website/hosts.mjs`/`sources-registry.json`, NOT `.no` — does **not** see this relation
+(`PGRST205`, confirmed with a cache-busted request so it is not the already-known stale-edge-
+cache artifact). This is a current schema-cache gap, not the `.com`/`.no` CORS-header
+divergence from urb-agents #2584/#2585 (that pair is unrelated, and does not make `.no` the
+prod host). Escalated to `ops` as urb-agents **#2607**. Closing #2594 as completed without
+checking which host the site actually uses was this agent's error.
 
 ---
 

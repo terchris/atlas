@@ -3,8 +3,8 @@
 
 source_id: udir-nasjonale-prover
 upstream_id: NasjonaleProever
-upstream_url: https://www.udir.no/tall-og-forskning/statistikk/nasjonale-prover/
-upstream_landing_page: https://www.udir.no/tall-og-forskning/statistikk/nasjonale-prover/
+upstream_url: https://www.udir.no/tall-og-forskning/statistikk/statistikk-grunnskole/
+upstream_landing_page: https://www.udir.no/tall-og-forskning/statistikk/statistikk-grunnskole/
 upstream_title: "Nasjonale prøver — 5., 8. og 9. trinn"
 description: |
   Udir (Utdanningsdirektoratet) publishes Nasjonale prøver (national test) results for engelsk
