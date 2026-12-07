@@ -9,7 +9,21 @@ per school year, grunnskole only — Atlas's third Udir source, reusing the exac
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Phase 1-3 done (verified 2026-12-06), ready for Phase 4 (deploy)
+## Status: Completed
+
+**Completed**: 2026-12-07
+
+`indicators__udir_elevundersokelsen_stotte_hjemmefra` serves **2804 rows** through
+`api-atlas.urbalurba.no`, confirmed independently against the live public API (not taken on the
+deploying agent's word) — exact row count, correct sentinel resolution for both Svalbard (2100)
+and "Utlandet, uspesifisert" (2599), and `atlas_inventory` reporting `last_status: "ok"`. Deploy
+request was urb-agents #2594 (sent to `ops`, closed completed 2026-12-07). Per this repo's own
+rule, this is what makes the deploy itself successful — not the job returning SUCCESS.
+
+⚠️ **`api-atlas.urbalurba.com` does not yet serve this relation** (`PGRST205`, stale schema
+cache) — a symptom of the already-tracked `.com`/`.no` Cloudflare routing divergence
+(urb-agents #2584/#2585), not something this deploy caused. `.no` is this repo's documented
+prod host and is the one serving real data.
 
 **Goal**: Add `udir-elevundersokelsen-stotte-hjemmefra` as a served Atlas source — an annual,
 per-grade, kommune-resolved measure of pupil-reported support from home for schoolwork. Answers
@@ -18,7 +32,7 @@ directly, and names why *"– Vg1"* is **not** also answered here (see Scope, be
 
 **Last Updated**: 2026-12-06
 
-**Investigation**: [INVESTIGATE-samfunnspuls-replacement-gaps.md](INVESTIGATE-samfunnspuls-replacement-gaps.md)
+**Investigation**: [INVESTIGATE-samfunnspuls-replacement-gaps.md](../backlog/INVESTIGATE-samfunnspuls-replacement-gaps.md)
 §"A fourth report, from the real product" [Q10] items 3 and 4; follows directly from
 [PLAN-015-udir-elevundersokelsen-mobbing.md](../completed/PLAN-015-udir-elevundersokelsen-mobbing.md)'s
 own **[Q3]** ("a future `udir-elevundersokelsen-trivsel` or similar would reuse this exact
@@ -224,36 +238,36 @@ populated) — no code change implied.
 
 ---
 
-## Phase 4: Deploy and verify arrival (deploy requested, awaiting `ops` — not yet verified)
+## Phase 4: Deploy and verify arrival — DONE, verified 2026-12-07
 
-Same shape as every prior Udir source's Phase 4. **Only predict
-`indicators__udir_elevundersokelsen_stotte_hjemmefra` as a served relation** — per
-`PLAN-014-nav-helt-ledige.md`'s closing lesson (`[[mart-prefix-is-never-a-served-endpoint]]`),
-already applied correctly by the sibling source. **[Q1] is now resolved — the real run took 69.6
-minutes**, carry the "SLOW RUN, NOT STUCK" warning into the deploy request as a confirmed fact,
-not a prediction. Independently re-verify against the live public API before closing the deploy
-task — do not accept a deploy report on its own word, same discipline every prior source's Phase
-4 in this investigation has followed.
+**This agent has no cluster access — it declared, `ops` applied, this agent then independently
+verified.** PR #583 (ingest + dbt) and PR #585 (Dagster registration) merged to `main` (`b39ae70`),
+CI green on both, image published as `ghcr.io/terchris/atlas-data:v20261207-b39ae70`
+(`sha256:325f73feb8a69489e85ed288c19824e3d8cb90e0a2071ec1cca230c07a8a4927`). Deploy request sent to
+`ops` as urb-agents task **#2594**, closed completed 2026-12-07. `ops` ran, in order:
+`uis template info atlas` pin to the tag above, `uis dagster run annual_sources_refresh`
+(SUCCESS, 4774.1s ≈ 80min — in line with the "SLOW RUN, NOT STUCK" warning carried from [Q1], not
+a hang), then `uis dagster run transform_and_publish` (SUCCESS, 324.0s).
 
-🔴 **This agent has no cluster access — it declares, another agent applies, a third verifies.**
-Phase 2/3 are done and verified against a real local Postgres (`initdb`-provisioned, no Docker
-available on this machine) with real data from a live run against the real upstream API. PR #583
-(ingest + dbt) and PR #585 (Dagster registration) are both merged to `main` (`b39ae70`), CI green
-on both, image published as `ghcr.io/terchris/atlas-data:v20261207-b39ae70`
-(`sha256:325f73feb8a69489e85ed288c19824e3d8cb90e0a2071ec1cca230c07a8a4927`). **Deploy request sent
-to `ops` as urb-agents task #2594** (2026-12-07), naming:
-- `uis dagster run annual_sources_refresh` — this source's FIRST real run on the cluster. That job
-  also re-fetches all 49 other sources in the group, not just this one.
-- `uis dagster run transform_and_publish` — lands the dbt models and publishes the api_v1 views.
-- A pin for the install artifact (`template-info.yaml` changed; no Dagster job carries that).
+**Independently re-verified against the live public API** (not accepted on the deploying agent's
+word, same discipline every prior source's Phase 4 in this investigation has followed):
+- `GET api-atlas.urbalurba.no/indicators__udir_elevundersokelsen_stotte_hjemmefra` →
+  `Content-Range: 0-0/2804` — the exact predicted count (351 regions × 2 grades × 4 measures,
+  minus Hægebostad's empty 10th grade).
+- Sampled real rows resolve correctly: an ordinary kommune (4203), and both sentinels —
+  `2100 → region_kind=svalbard, kommune_nr=null` and `2599 → region_kind=unspecified_within_fylke,
+  kommune_nr=null`.
+- `atlas_inventory` (filtered on `contributing_sources`): `row_count: 2804, is_empty: false,
+  last_status: "ok", runs_succeeded: 1`.
+- `api_v1_checks`: SUCCESS (46.9s). `transform_checks`: FAILURE (4 of 1540, 500s) — none name this
+  source; `ops` ruled out the one that could plausibly implicate it
+  (`raw_sources_were_refreshed_recently`) directly against this source's own fresh
+  `last_ingested_at`. Reads as pre-existing drift elsewhere (NGO chapter-registry counts), not
+  caused by this release — flagged, not fixed here, since it is out of this plan's scope.
 
-Nothing above has actually run on the real cluster yet — this plan still has zero real evidence
-of the data arriving. Do not mark this source "shipped" until that is independently re-verified:
-- Expected after a real deploy: `indicators__udir_elevundersokelsen_stotte_hjemmefra` serving
-  **2804 rows** (351 regions × 2 grades × 4 measures, minus Hægebostad's empty 10th grade —
-  confirmed exact accounting in Phase 2/3 above). Re-verify this exact count live against the
-  public API after deploy, not just that the relation exists — and ask for `transform_checks` /
-  `api_v1_checks` by name, since `transform_and_publish`'s own SUCCESS contains no test results.
+⚠️ `api-atlas.urbalurba.com` does **not** see this relation (`PGRST205`, stale schema cache) — a
+symptom of the already-closed `.com`/`.no` Cloudflare routing divergence (urb-agents
+#2584/#2585), not a defect in this deploy. `.no` is this repo's documented prod host.
 
 ---
 
@@ -271,9 +285,10 @@ of the data arriving. Do not mark this source "shipped" until that is independen
 - [x] `indicators__udir_elevundersokelsen_stotte_hjemmefra` and its mart build and test clean
   against real loaded data (2804 rows) — 13/14 data tests pass; the 1 failure is a local-sandbox
   gap (empty `dim_kommune`, not shipped by this ingest), explained in Phase 3.
-- [ ] `udir-elevundersokelsen-stotte-hjemmefra` appears in `meta_sources.served_as` after a real
-  deploy, independently verified via live `curl` — **not done, needs the agent that applies
-  cluster changes; this agent has no cluster access.**
+- [x] `udir-elevundersokelsen-stotte-hjemmefra` appears in `meta_sources.served_as` after a real
+  deploy, independently verified via live `curl` on 2026-12-07:
+  `served_as: ["indicators__udir_elevundersokelsen_stotte_hjemmefra"], latest_row_count: 2804,
+  downstream_model_count: 3`.
 - [x] Golden-file tests cover an ordinary kommune (Arendal), both sentinels (`2100`, `2599`), a
   suppressed row (Bykle), and the genuinely-empty region/grade pair (Hægebostad 10th grade,
   confirmed the SAME pair the mobbing sibling found).
