@@ -17831,8 +17831,8 @@
           "mart_name": "mart_indicators__udir_elevundersokelsen_stotte_hjemmefra",
           "api_v1_name": "indicators__udir_elevundersokelsen_stotte_hjemmefra",
           "title": "Elevundersøkelsen — støtte hjemmefra",
-          "description_short": "Per-source indicator data for udir-elevundersokelsen-stotte-hjemmefra (Utdanningsdirektoratet), at the publisher's own grain.",
-          "description_full": "Per-source indicator data for udir-elevundersokelsen-stotte-hjemmefra (Utdanningsdirektoratet), at the publisher's own grain.\n\nPer-source indicator relation for `udir-elevundersokelsen-stotte-hjemmefra` (Utdanningsdirektoratet), published at the grain\nthe publisher actually uses rather than flattened into the cross-source views. One row per\n(region_code, grade, year, measure). Atlas's third Udir source.\n🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. If the\npublisher adds, renames or drops a dimension, this relation changes with it. That is\nthe deliberate trade for getting the real grain; prefer a stability:curated relation\nif you need a shape Atlas promises to hold still. Decode codes through\nmeta_dimensions filtered to source_id=udir-elevundersokelsen-stotte-hjemmefra.",
+          "description_short": "Per-source indicator data for Udir's \"støtte hjemmefra\" Elevundersøkelsen, at the publisher's own grain.",
+          "description_full": "Per-source indicator data for Udir's \"støtte hjemmefra\" Elevundersøkelsen, at the publisher's own grain.\n\nPer-source indicator relation for `udir-elevundersokelsen-stotte-hjemmefra` (Utdanningsdirektoratet), published at the grain\nthe publisher actually uses rather than flattened into the cross-source views. One row per\n(region_code, grade, year, measure). Atlas's third Udir source.\n🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. If the\npublisher adds, renames or drops a dimension, this relation changes with it. That is\nthe deliberate trade for getting the real grain; prefer a stability:curated relation\nif you need a shape Atlas promises to hold still. Decode codes through\nmeta_dimensions filtered to source_id=udir-elevundersokelsen-stotte-hjemmefra.",
           "sample_query": "https://api-atlas.urbalurba.com/indicators__udir_elevundersokelsen_stotte_hjemmefra?limit=5"
         }
       ],
@@ -18970,7 +18970,7 @@
           "parent_kind": "model",
           "model_name": "mart_indicators__udir_elevundersokelsen_stotte_hjemmefra",
           "title": "Elevundersøkelsen — støtte hjemmefra",
-          "description_short": "Per-source indicator data for udir-elevundersokelsen-stotte-hjemmefra (Utdanningsdirektoratet), at the publisher's own grain."
+          "description_short": "Per-source indicator data for Udir's \"støtte hjemmefra\" Elevundersøkelsen, at the publisher's own grain."
         },
         {
           "parent_kind": "model",
@@ -24581,8 +24581,8 @@
       "mart_name": "mart_indicators__udir_elevundersokelsen_stotte_hjemmefra",
       "api_v1_name": "indicators__udir_elevundersokelsen_stotte_hjemmefra",
       "title": "Elevundersøkelsen — støtte hjemmefra",
-      "description_short": "Per-source indicator data for udir-elevundersokelsen-stotte-hjemmefra (Utdanningsdirektoratet), at the publisher's own grain.",
-      "description_full": "Per-source indicator data for udir-elevundersokelsen-stotte-hjemmefra (Utdanningsdirektoratet), at the publisher's own grain.\n\nPer-source indicator relation for `udir-elevundersokelsen-stotte-hjemmefra` (Utdanningsdirektoratet), published at the grain\nthe publisher actually uses rather than flattened into the cross-source views. One row per\n(region_code, grade, year, measure). Atlas's third Udir source.\n🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. If the\npublisher adds, renames or drops a dimension, this relation changes with it. That is\nthe deliberate trade for getting the real grain; prefer a stability:curated relation\nif you need a shape Atlas promises to hold still. Decode codes through\nmeta_dimensions filtered to source_id=udir-elevundersokelsen-stotte-hjemmefra.",
+      "description_short": "Per-source indicator data for Udir's \"støtte hjemmefra\" Elevundersøkelsen, at the publisher's own grain.",
+      "description_full": "Per-source indicator data for Udir's \"støtte hjemmefra\" Elevundersøkelsen, at the publisher's own grain.\n\nPer-source indicator relation for `udir-elevundersokelsen-stotte-hjemmefra` (Utdanningsdirektoratet), published at the grain\nthe publisher actually uses rather than flattened into the cross-source views. One row per\n(region_code, grade, year, measure). Atlas's third Udir source.\n🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. If the\npublisher adds, renames or drops a dimension, this relation changes with it. That is\nthe deliberate trade for getting the real grain; prefer a stability:curated relation\nif you need a shape Atlas promises to hold still. Decode codes through\nmeta_dimensions filtered to source_id=udir-elevundersokelsen-stotte-hjemmefra.",
       "columns": [
         {
           "name": "source_id",
@@ -24630,7 +24630,7 @@
           "parent_kind": "model",
           "model_name": "indicators__udir_elevundersokelsen_stotte_hjemmefra",
           "title": null,
-          "description_short": "Per-source passthrough for Udir's Elevundersøkelsen \"støtte hjemmefra til skolearbeidet\" indicator and its three underlying questions."
+          "description_short": "Per-source passthrough for Udir's \"støtte hjemmefra\" Elevundersøkelsen indicator."
         }
       ],
       "sample_query": "https://api-atlas.urbalurba.com/indicators__udir_elevundersokelsen_stotte_hjemmefra?limit=5",
