@@ -224,7 +224,7 @@ populated) — no code change implied.
 
 ---
 
-## Phase 4: Deploy and verify arrival (ready — not started, needs an agent with cluster access)
+## Phase 4: Deploy and verify arrival (deploy requested, awaiting `ops` — not yet verified)
 
 Same shape as every prior Udir source's Phase 4. **Only predict
 `indicators__udir_elevundersokelsen_stotte_hjemmefra` as a served relation** — per
@@ -237,23 +237,23 @@ task — do not accept a deploy report on its own word, same discipline every pr
 
 🔴 **This agent has no cluster access — it declares, another agent applies, a third verifies.**
 Phase 2/3 are done and verified against a real local Postgres (`initdb`-provisioned, no Docker
-available on this machine) with real data from a live run against the real upstream API — but
-nothing has been migrated, deployed, or registered on the actual k3s clusters or Dagster
-instance. Everything below is drafted and ready to hand off, not yet sent:
-- Migration `081_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` needs to run against the real
-  warehouse (test first, then prod per this repo's own `.com`=test/`.no`=prod convention, itself
-  still being reconciled with code as of 2026-12-06 — see `fix-prod-test-host-docs` PR #584).
-- Dagster registration (`raw_other.py`/`schedules.py`) is now merged to `main` (2.4 above) — but
-  `uis dagster run annual_sources_refresh` has never run with it on the real cluster, so this is
-  still unverified in production. That job re-fetches all 50 sources in the group, not just this
-  one.
-- The real ingest run (2804 rows, 69.6 min) happened against a throwaway local database for
-  verification only — it must be re-run for real against the production ingest pipeline; this
-  local run does not itself deliver data to any served relation.
+available on this machine) with real data from a live run against the real upstream API. PR #583
+(ingest + dbt) and PR #585 (Dagster registration) are both merged to `main` (`b39ae70`), CI green
+on both, image published as `ghcr.io/terchris/atlas-data:v20261207-b39ae70`
+(`sha256:325f73feb8a69489e85ed288c19824e3d8cb90e0a2071ec1cca230c07a8a4927`). **Deploy request sent
+to `ops` as urb-agents task #2594** (2026-12-07), naming:
+- `uis dagster run annual_sources_refresh` — this source's FIRST real run on the cluster. That job
+  also re-fetches all 49 other sources in the group, not just this one.
+- `uis dagster run transform_and_publish` — lands the dbt models and publishes the api_v1 views.
+- A pin for the install artifact (`template-info.yaml` changed; no Dagster job carries that).
+
+Nothing above has actually run on the real cluster yet — this plan still has zero real evidence
+of the data arriving. Do not mark this source "shipped" until that is independently re-verified:
 - Expected after a real deploy: `indicators__udir_elevundersokelsen_stotte_hjemmefra` serving
   **2804 rows** (351 regions × 2 grades × 4 measures, minus Hægebostad's empty 10th grade —
-  confirmed exact accounting in Phase 2/3 above). Re-verify this exact count live after deploy,
-  not just that the relation exists.
+  confirmed exact accounting in Phase 2/3 above). Re-verify this exact count live against the
+  public API after deploy, not just that the relation exists — and ask for `transform_checks` /
+  `api_v1_checks` by name, since `transform_and_publish`'s own SUCCESS contains no test results.
 
 ---
 
