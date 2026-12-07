@@ -10,11 +10,13 @@ What a consumer needs from Atlas's DATA and API — not its documentation — to
 
 **Goal**: Turn the second outside-consumer report into verified gaps, sized decisions and a sequence — separating what Atlas can decide alone from what needs Terje, and what is blocked on data that has not arrived.
 
-**Last Updated**: 2026-09-29
+**Last Updated**: 2026-12-06 (added [Q10]–[Q13]: the real Samfunnspuls product's own data-status page)
 
 **Origin**: Terje asked the same fresh Claude Code agent that filed [INVESTIGATE-agent-onboarding-friction](INVESTIGATE-agent-onboarding-friction.md) to recreate [samfunnspuls.rodekors.no](https://samfunnspuls.rodekors.no/) using **only** Atlas. It built a working single-file prototype in ~8 minutes, then reported what a *full* replacement would need. The Samfunnspuls inventory comes from that project's own `RKS-PBI-reports-overview.xlsx`.
 
 ⚠️ **The report is input, not audit** — it says so, and it notes the graph-to-Atlas matching was done by title rather than by opening each Power BI file. The "partial" ratings are a starting point. Every claim used below was re-measured against the live API on 2026-09-29.
+
+🔵 **2026-12-06 — a fourth report, and the first from the real product, not a replica.** The user pasted the data-status page of the actual Samfunnspuls rebuild (a Lovable app, `.../mangler-i-atlas`), not another agent's standalone recreation. It states Atlas serves **27 of 37** target statistics and lists exactly which 10 are missing, which 20 are limited to one year/period where the product wants a time series, and one partial gap in an existing dataset. See [Q10]–[Q13].
 
 ---
 
@@ -59,6 +61,7 @@ It worked because three earlier decisions happened to be right:
 | G6 | No kommune boundaries | ✅ **shipped** — PR #479 |
 | G7 | Red Cross chapter tables empty | **blocked** — credential, not code |
 | G8 | Small data-quality items | **planned** — [PLAN-010](PLAN-010-indicator-catalogue-data-quality.md) |
+| G9 | The real product's own gap list: 10 missing, 20 single-year-only, 1 reference table | **open** — [Q10]–[Q13], mostly pointers to work already specified elsewhere |
 
 🔴 **One of G8's suggestions is wrong, and acting on it would have caused a worse defect than the one reported.** See [Q6].
 
@@ -250,3 +253,169 @@ ingested: a private, dated, static extract, documented as such.
   no people-count of any kind. Matches [`INVESTIGATE-new-norwegian-public-sources.md` §C.5
   [Q47]](INVESTIGATE-new-norwegian-public-sources.md), already correctly scoped there as internal
   Røde Kors data belonging to the multi-NGO supply investigation, not a public-data gap.
+
+---
+
+## A fourth report, from the real product — 2026-12-06
+
+Terje pasted the data-status page of the Samfunnspuls rebuild itself (`.../mangler-i-atlas`), not
+another agent's standalone recreation. It names **37 target statistics**, says Atlas serves
+**27**, and lists the remaining 10 by name, with the data each one needs. It separately lists 20
+statistics Atlas serves but only for one year or period, where the product wants a series. And it
+names one partial gap in a dataset Atlas already serves.
+
+🔵 **Why this report is worth more than the two before it, not just another re-ask.** The first two
+reports (this file's own origin, and [Q7]/[Q8]/[Q9] above) were built by agents *recreating*
+Samfunnspuls from the outside, estimating fit by title. This one is the actual replacement
+product's own build telling Atlas, by name, exactly which of its *real* target statistics are
+missing and why — a precise 27/37, not an estimate. Treated as input, not audit, same as every
+report before it: every claim below was checked against the live API or the repository on
+2026-12-06, not assumed from the pasted text.
+
+### [Q10] The 10 missing statistics — nine already have a named next step; one is genuinely new
+
+| # | statistic | maps to | status |
+|---|---|---|---|
+| 1 | Barn og unge, aldersgruppe × bosted × husholdningstype | [Q46]/[Q8] `ssb-spesialbestilt-bosted-husholdning` | **blocked on Røde Kors/SSB** — no public table covers it, confirmed live 2026-10-01; needs a bespoke SSB order Røde Kors places or locates |
+| 2 | Mobbing, Vg1 | [Q4] of `PLAN-015-udir-elevundersokelsen-mobbing.md` guessed VGO would be "a natural, cheap follow-up" — **checked live 2026-12-06, wrong**: `VGO_EUV_mobbing`'s `EnhetID` hierarchy is `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level, same shape as #5 | ✅ **drafted** — [`PLAN-udir-vgo-fylke-grain-decision.md`](PLAN-udir-vgo-fylke-grain-decision.md), [Q1] needs a human decision |
+| 3 | Støtte hjemmefra, grunnskolen | [Q3] of the same PLAN — a *different* Elevundersøkelsen indicator family, GSK confirmed kommune-resolved live 2026-12-06 (`EnhetID` has a real `Kommune` level, unlike VGO) | ✅ **drafted** — [`PLAN-udir-elevundersokelsen-stotte-hjemmefra.md`](PLAN-udir-elevundersokelsen-stotte-hjemmefra.md), Phase 1 done, not blocked |
+| 4 | Støtte hjemmefra, Vg1 | combination of #2 and #3's VGO half — checked live 2026-12-06: `VGO_EUV_indikator`'s `EnhetID` hierarchy is also `["Nasjonalt","Fylke","EnhetNavn"]`, no kommune level | ✅ **drafted** — same plan as #2, [Q1] needs a human decision |
+| 5 | Fravær, videregående skole | `VGO_fravaer` has **no kommune-level resolution in Udir's API at all** (fylke/school-grain only, confirmed live in `PLAN-017-udir-fravar.md` Phase 1.3) | ✅ **drafted** — same plan as #2, [Q1] needs a human decision |
+| 6 | Avbrudd (VIGO), videregående skole | [Q40] `udir-sluttet-vgs` — the sibling investigation predicted it "will also hit the identical structural blocker [Q40]" as #5 — **confirmed live 2026-12-06, not just predicted**: the real report is `VGO_slutta` ("Sluttet i løpet av året"), `EnhetID` hierarchy `["Nasjonalt","Fylke","Enhet"]`, same shape | ✅ **drafted** — same plan as #2, [Q1] needs a human decision |
+| 7 | Demografi, aldersgruppe × husholdningstype × bosted, **whole population** | no existing investigation — [Q46]'s spec is scoped to persons 0–18 only | **new — see below** |
+| 8 | Innvandrere, innvandringsgrunn × kjønn | [Q42] `imdi-innvandringsgrunn-kjonn`, fully specified in [`INVESTIGATE-imdikator-api.md`](INVESTIGATE-imdikator-api.md) | **open, no code blocker — needs one headless-browser session against `arkiv.imdi.no/statistikk/`**, not yet done |
+| 9 | Røde Kors medlemmer, årsrapport | [Q47] `rk-internal-medlemmer-frivillige`, private data, scoped to [`INVESTIGATE-multi-ngo-supply-model-extensions.md`](INVESTIGATE-multi-ngo-supply-model-extensions.md) | **blocked on Røde Kors supplying it** — same shape as `PLAN-redcross-branches-private-input.md`, currently parked |
+| 10 | Røde Kors frivillige, årsrapport | same as #9 | **blocked on Røde Kors**, same ask |
+
+**Every one of the 10 already has a name and a next step.** Nine map directly onto work this
+investigation or its sibling already specified. ⚠️ **Corrected 2026-12-06 — #2 and #4 are not
+cheap, checked live.** The first pass through this table (written the same day, before checking)
+assumed `udir-elevundersokelsen-mobbing`'s client made all four Elevundersøkelsen items (#2–4)
+cheap reuses. Checking `EnhetID` hierarchies live found that is true for #3 only — #2 and #4 are
+VGO, and VGO has no kommune-level resolution anywhere in Udir's API (confirmed on two independent
+VGO reports), the same blocker #5/#6 already carry. **Four of the ten items, not two, are blocked
+on the one cross-cutting Udir-VGO grain decision.** #3 is drafted
+([`PLAN-udir-elevundersokelsen-stotte-hjemmefra.md`](PLAN-udir-elevundersokelsen-stotte-hjemmefra.md));
+#2/#4/#5/#6 are now all drafted together as one plan
+([`PLAN-udir-vgo-fylke-grain-decision.md`](PLAN-udir-vgo-fylke-grain-decision.md)), which confirms
+a fourth VGO report (`VGO_slutta`, the real target behind [Q40]/#6) live rather than leaving it a
+prediction, and surfaces that `dim_fylke`/`fylke_nr` already exist as a usable dimension — so the
+"fylke-grain" option is cheaper than `PLAN-017`'s own [Q4] implied. That plan does not implement
+anything yet; it needs a human decision ([Q1]) before Phase 2 can start.
+#8 (IMDikator's known backend host) is still a cheap, no-code-blocker reuse, unaffected by this
+correction. None of these needed a new idea, only a pointer to where the idea already lives — which
+is itself the finding this file's sibling already made about this exact backlog: **"a
+fully-specified plan rotting unexecuted is a different failure from a report never being filed at
+all, and arguably a more wasteful one."** ⚠️ **And a label written the same day as the measurement
+it describes can still be wrong — re-check before reusing a "cheap"/"blocked" claim from this file,
+the same discipline [Q6] already demands of a consumer's own claims.**
+
+**#7 is the one genuinely new question.** [Q46]'s SSB bespoke-extract specification is written for
+*children 0–18 only* — this item asks for the same cross-tabulation (age band × bosted ×
+household type) for the **whole population**. Not yet investigated whether Røde Kors's existing or
+re-placed SSB order (per [Q46]/[Q8]) could cover both populations in one request, or whether this
+needs a second, separate bespoke order. **Recommendation: fold this into the same conversation with
+Røde Kors/SSB as #1, as one order with two population scopes, rather than filing a second bespoke-
+extract process from scratch.**
+
+### [Q11] The 20 "one year only" statistics are NOT purely the missing time-series endpoint — several are a per-source ingest-scope gap, found live
+
+[Q1]'s diagnosis — "history exists, but only inside the 40 per-source relations […] no long-format
+endpoint" — assumed `raw` already holds the history and only the *published shape* hides it. Checked
+against four representative sources from this report's list, that assumption is **wrong for at
+least four of them**, and the real cause is more specific and cheaper to name:
+
+```
+indicators__ssb_08764   (child poverty, EU-skala60)   1 790 rows, ALL year=2024
+indicators__ssb_07459   (population by age × sex)                   same TOP(1) pattern in index.ts
+indicators__ssb_13995   (sosialhjelp family, 4 of the 20 items)      30 294 rows, ALL year=2025
+                                                                      — unchanged since the 2026-10-01
+                                                                      finding, two months on
+```
+
+`ssb-08764`'s own manifest records *why*: **"2005–2024 (20 years); default v2-beta response is
+latest year only"** — and its `index.ts` calls `fetchPxTableData({ tableId, lang })` with **no
+`Tid` selection at all**, so it gets SSB's bare default (latest year). `ssb-07459` and `ssb-13995`
+go further — their `index.ts` passes `Tid: "TOP(1)"` **explicitly**. Neither is a bug; both are a
+deliberate ingest-scope choice for an annual snapshot source, made before anything needed more
+than the latest year. `ssb-crime-tables` already proves the fix is cheap and known: its `index.ts`
+passes `Tid: "*"` and ingests full history today.
+
+🔴 **This resolves [Q9]'s "UNVERIFIED as of 2026-10-01" flag on `ssb-13995`, two months late and
+the other way than that note hoped.** It is not a stale dbt mart waiting on stopped Dagster
+schedules — `ssb_13995` is still exactly 2025-only, re-measured live 2026-12-06, because the
+ingest still asks for `TOP(1)`. The schedule question was a red herring; the cause was always the
+query, not the pipeline.
+
+`nav-helt-ledige` is a different shape of the same class of gap: its own manifest says **"v1
+tracks the live current-year file only; whether a historical archive exists for this specific
+[table] is not yet checked"** — an open upstream-research question, not a known one-line fix like
+the SSB family above.
+
+**What this changes about [Q1]:** shipping `indicator_values` (the long-format endpoint) is still
+necessary, but **it is not sufficient on its own** for most of this report's 20 items — if `raw`
+itself only ever held one year, a time-series endpoint over it still returns one point. 🔵
+**Recommendation: audit before building.** For each of the 20, check whether `raw` already carries
+more history than the published relation shows (then [Q1] alone unlocks it) or whether the ingest
+itself requests only the latest year/period (then the fix is source-specific — widen the `Tid`/
+period selection, same technique `ssb-crime-tables` already uses — *before* [Q1] has anything to
+expose). 🔵 **This is [SERVING-A-SOURCE.md](../../SERVING-A-SOURCE.md) trap 3, "the manifest
+advertises the upstream's coverage, not Atlas's" — the SSB shape of a defect that document already
+names for eleven FHI sources** (`fhi-depresjon` advertising 2012–2025 while the ingest requests
+`AAR=bottom(4)`). `ssb-08764`'s manifest naming "2005–2024 (20 years)" while its `index.ts` fetches
+none of them is the same claim-vs-ingest gap, on a different publisher. **Caught by nothing there
+either** — worth fixing as one class of defect across both publishers, not source by source.
+
+⚠️ **Not yet checked**, and worth doing before any of the above is treated as scoped: the remaining
+sources on the 20-item list not named above (kommunale fritidstilbud, tilskudd per lag, antall
+familier, utdanningsnivå, sykehjem/hjemmetjeneste beboere, Frivillighetsregisteret's own snapshot,
+lavinntekt/vedvarende-lavinntekt). "Organisasjoner registrert i Frivillighetsregisteret:
+**Gjeldende øyeblikksbilde**" may not even be a gap — a register's current state has no
+alternate historical shape unless Atlas starts snapshotting it periodically, which is a bigger,
+separate decision (does Atlas want to start dating register snapshots at all), not a one-line fix.
+
+### [Q12] The `fhi-innvandrere` landbakgrunn reference table — the cheapest item in this whole report
+
+Confirmed live, 2026-12-06: `indicators__fhi_innvandrere` carries a `country_background` column
+with values including `1`, `5`, `100` — matching the report's claim of codes `1, 2, 3, 4, 5, 6,
+456, 100` exactly. Confirmed live: **no `ref_fhi_landbak`-shaped relation exists** in `api_v1`
+today. Atlas already has the exact right precedent for this, serving next to it: `ref_fhi_innvkat`
+— a reference table for a *sibling* FHI table's own codes, in the same `ref_*` family as
+`ref_ssb_household_type`, `ref_ssb_family_type`, `ref_region_kind`.
+
+`meta_sources`' own record for `fhi-innvandrere` names the upstream table directly —
+`statistikk-data.fhi.no/api/open/v1/nokkel/table/175` — and its landing-page URL already encodes
+the LANDBAK values in use (`LANDBAK=100,1,2,3,456`). The code→label mapping almost certainly sits
+in that same table's metadata (the same `/metadata`-endpoint technique Atlas already uses for SSB
+tables), not yet fetched.
+
+**This is not a new design.** It is the `ref_fhi_innvkat` pattern, executed once more for a second
+FHI table's own dimension. Samfunnspuls's own stated workaround — code `100` = *"I alt"*, every
+other code shown as *"Landbakgrunn, kode N"* until a real table loads — is exactly the kind of
+caveat-in-the-data this file's own §"What already works" section already praised Atlas for making
+possible; shipping `ref_fhi_landbak` removes the need for it rather than only explaining it.
+
+### [Q13] What this changes about sequencing
+
+- **Parts of [Q10] need nothing new from Atlas** — #3 and #8 reuse clients Atlas has already
+  built and proved, and #3 is now drafted as a PLAN. ⚠️ **Corrected 2026-12-06**: #2 and #4 do
+  NOT belong in this "nothing new" group — checked live, both are VGO, and VGO has no
+  kommune-level resolution anywhere in Udir's API. #2, #4, #5 and #6 are all the **same** one real
+  decision (fylke-only grain vs. `dim_school` vs. don't-ship) blocking four items at once, open
+  since 2026-10-03/04 and a human's to make, not Atlas's; #1, #7, #9, #10 are blocked outside
+  Atlas, on Røde Kors and SSB.
+- **[Q12] is the single cheapest, highest-leverage item in this report** — no new infrastructure,
+  no decision pending, the pattern already exists twice in the schema.
+- **[Q11]'s real first step is the per-source audit, not building [Q1] blind.** Build [Q1] once the
+  audit says which sources already have the history waiting for it, and widen the rest's `Tid`/
+  period selection in the same pass — sequencing them together avoids shipping an endpoint with
+  nothing behind it for most of the 20.
+- 🔴 **The sharpest fact in this whole report is not any one gap — it's the 27/37.** This is the
+  first time Atlas has heard from the actual replacement product, with a precise completion
+  fraction tied to a real deadline rather than an estimate from a replica. It is the strongest
+  signal yet, after two already-ignored ones ([Q4] above; the sibling investigation's own
+  2026-10-01 header: *"a THIRD independent consumer re-asked almost every question this
+  investigation already answered in May […] It simply was never executed"*), that the already-
+  fully-specified, already-costed Tier-1 backlog — the IMDi reverse-engineering session, the
+  Elevundersøkelsen VGO/støtte-hjemmefra follow-ups, the VGO-grain decision — should be executed
+  next, not investigated a fourth time.

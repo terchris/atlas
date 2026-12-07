@@ -6,15 +6,15 @@ This section is for **anyone consuming Atlas's public PostgREST API** to build t
 
 <!-- BEGIN holdings (generated) -->
 
-**66 upstream sources** from **12 publishers**, served as **107 read-only relations**.
+**67 upstream sources** from **12 publishers**, served as **108 read-only relations**.
 
 | publisher | sources | broadly |
 |---|---|---|
 | Folkehelseinstituttet | 22 | public health, and the Ungdata youth surveys |
 | Statistisk sentralbyrå | 21 | population, income, families, housing, education, crime |
 | Brønnøysundregistrene | 5 | the company and voluntary-organisation registers |
+| Utdanningsdirektoratet | 5 | — |
 | Kartverket | 4 | — |
-| Utdanningsdirektoratet | 4 | — |
 | Arbeids- og velferdsdirektoratet | 3 | — |
 | Barne-, ungdoms- og familiedirektoratet | 2 | child poverty |
 | Posten Bring | 1 | — |
@@ -23,9 +23,9 @@ This section is for **anyone consuming Atlas's public PostgREST API** to build t
 | Lotteri- og stiftelsestilsynet | 1 | — |
 | Norges Røde Kors | 1 | local chapters and their activities |
 
-By EU data theme: **SOCI** 31 (society) · **GOVE** 13 (government) · **HEAL** 12 (health) · **EDUC** 9 (education) · **JUST** 1 (justice).
+By EU data theme: **SOCI** 31 (society) · **GOVE** 13 (government) · **HEAL** 12 (health) · **EDUC** 10 (education) · **JUST** 1 (justice).
 
-Licences: **NLOD** for 37 of 66 — Norwegian public data, free to reuse with attribution. The exceptions are `kartverket-fylke` (CC BY 4.0) and `kartverket-kommune` (CC BY 4.0) and `kartverket-matrikkel-adresse` (CC BY 4.0) and `kartverket-postnummeromrade` (CC BY 4.0) and `nav-aap` (CC BY 4.0) and `nav-helt-ledige` (CC BY 4.0) and `nav-uforetrygd` (CC BY 4.0) and `redcross-branches` (permissive) and `ssb-06083` (CC BY 4.0) and `ssb-06913` (CC BY 4.0) and `ssb-06944` (CC BY 4.0) and `ssb-06947` (CC BY 4.0) and `ssb-07459` (CC BY 4.0) and `ssb-08764` (CC BY 4.0) and `ssb-09429` (CC BY 4.0) and `ssb-10501` (CC BY 4.0) and `ssb-10826` (CC BY 4.0) and `ssb-12063` (CC BY 4.0) and `ssb-12131` (CC BY 4.0) and `ssb-12132` (CC BY 4.0) and `ssb-12292` (CC BY 4.0) and `ssb-12451` (CC BY 4.0) and `ssb-12891` (CC BY 4.0) and `ssb-12944` (CC BY 4.0) and `ssb-13995` (CC BY 4.0) and `ssb-crime-tables` (CC BY 4.0) and `ssb-klass-endring` (CC BY 4.0) and `ssb-klass-fylker` (CC BY 4.0) and `ssb-klass-kommuner` (CC BY 4.0) — Red Cross's own data rather than the state's.
+Licences: **NLOD** for 38 of 67 — Norwegian public data, free to reuse with attribution. The exceptions are `kartverket-fylke` (CC BY 4.0) and `kartverket-kommune` (CC BY 4.0) and `kartverket-matrikkel-adresse` (CC BY 4.0) and `kartverket-postnummeromrade` (CC BY 4.0) and `nav-aap` (CC BY 4.0) and `nav-helt-ledige` (CC BY 4.0) and `nav-uforetrygd` (CC BY 4.0) and `redcross-branches` (permissive) and `ssb-06083` (CC BY 4.0) and `ssb-06913` (CC BY 4.0) and `ssb-06944` (CC BY 4.0) and `ssb-06947` (CC BY 4.0) and `ssb-07459` (CC BY 4.0) and `ssb-08764` (CC BY 4.0) and `ssb-09429` (CC BY 4.0) and `ssb-10501` (CC BY 4.0) and `ssb-10826` (CC BY 4.0) and `ssb-12063` (CC BY 4.0) and `ssb-12131` (CC BY 4.0) and `ssb-12132` (CC BY 4.0) and `ssb-12292` (CC BY 4.0) and `ssb-12451` (CC BY 4.0) and `ssb-12891` (CC BY 4.0) and `ssb-12944` (CC BY 4.0) and `ssb-13995` (CC BY 4.0) and `ssb-crime-tables` (CC BY 4.0) and `ssb-klass-endring` (CC BY 4.0) and `ssb-klass-fylker` (CC BY 4.0) and `ssb-klass-kommuner` (CC BY 4.0) — Red Cross's own data rather than the state's.
 
 ### What you can query
 
@@ -101,6 +101,7 @@ Licences: **NLOD** for 37 of 66 — Norwegian public data, free to reuse with at
 | `indicators__ssb_12944` | Per-source indicator data for ssb-12944 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__ssb_13995` | Per-source indicator data for ssb-13995 (Statistisk sentralbyrå), at the publisher's own grain. |
 | `indicators__udir_elevundersokelsen_mobbing` | Per-source indicator data for udir-elevundersokelsen-mobbing (Utdanningsdirektoratet), at the publisher's own grain. |
+| `indicators__udir_elevundersokelsen_stotte_hjemmefra` | Per-source indicator data for Udir's "støtte hjemmefra" Elevundersøkelsen, at the publisher's own grain. |
 | `indicators__udir_fravar` | Per-source indicator data for udir-fravar (Utdanningsdirektoratet), at the publisher's own grain. |
 | `indicators__udir_gsi` | Per-source indicator data for udir-gsi (Utdanningsdirektoratet), at the publisher's own grain. |
 | `indicators__udir_nasjonale_prover` | Per-source indicator data for udir-nasjonale-prover (Utdanningsdirektoratet), at the publisher's own grain. |

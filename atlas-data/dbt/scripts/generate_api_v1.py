@@ -313,8 +313,9 @@ same source_id, and through the ref_* lists above where one exists.
     indicators__ssb_10826 indicators__ssb_12063 indicators__ssb_12131
     indicators__ssb_12132 indicators__ssb_12292 indicators__ssb_12451
     indicators__ssb_12891 indicators__ssb_12944 indicators__ssb_13995
-  udir (4):
-    indicators__udir_elevundersokelsen_mobbing indicators__udir_fravar
+  udir (5):
+    indicators__udir_elevundersokelsen_mobbing
+    indicators__udir_elevundersokelsen_stotte_hjemmefra indicators__udir_fravar
     indicators__udir_gsi indicators__udir_nasjonale_prover
 
 REFERENCE:

@@ -1,0 +1,319 @@
+# Plan: Ingest kommune-level Elevundersøkelsen "støtte hjemmefra" indicator
+
+Ingests Udir's Elevundersøkelsen "støtte hjemmefra til skolearbeidet" (support from home for
+schoolwork) indicator and its three underlying questions, per kommune per grade (7th and 10th)
+per school year, grunnskole only — Atlas's third Udir source, reusing the exact client
+`udir-elevundersokelsen-mobbing` already proved out.
+
+> **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
+> - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
+> - [PLANS.md](../../PLANS.md) - Plan structure and best practices
+
+## Status: Phase 1-3 done (verified 2026-12-06), ready for Phase 4 (deploy)
+
+**Goal**: Add `udir-elevundersokelsen-stotte-hjemmefra` as a served Atlas source — an annual,
+per-grade, kommune-resolved measure of pupil-reported support from home for schoolwork. Answers
+two of Samfunnspuls's named statistics: *"Støtte hjemmefra til skolearbeidet – grunnskolen"*
+directly, and names why *"– Vg1"* is **not** also answered here (see Scope, below).
+
+**Last Updated**: 2026-12-06
+
+**Investigation**: [INVESTIGATE-samfunnspuls-replacement-gaps.md](INVESTIGATE-samfunnspuls-replacement-gaps.md)
+§"A fourth report, from the real product" [Q10] items 3 and 4; follows directly from
+[PLAN-015-udir-elevundersokelsen-mobbing.md](../completed/PLAN-015-udir-elevundersokelsen-mobbing.md)'s
+own **[Q3]** ("a future `udir-elevundersokelsen-trivsel` or similar would reuse this exact
+client").
+
+**Prerequisites**: None. `udir` is already a valid `publishers.yaml` provider; `topics.yaml`
+already has `education` validated; this source reuses the exact
+`statistikkportalen.udir.no/api/rapportering` client `udir-elevundersokelsen-mobbing` proved
+out, pointed at a different report and a different row filter.
+
+---
+
+## Scope: grunnskole (GSK) only — Vg1 is a different, blocked, question
+
+PLAN-015's own **[Q4]** guessed VGO would be "a natural, cheap follow-up reusing this client." **That
+guess was wrong, checked live 2026-12-06, and the same error would have repeated here if not
+checked again before writing this plan.** See Phase 1.3 — VGO's Elevundersøkelsen reports have
+**no kommune-level resolution at all**, the identical structural blocker
+[PLAN-017-udir-fravar.md](../completed/PLAN-017-udir-fravar.md) already found for `VGO_fravaer`.
+This is not specific to fravær — it is a property of Udir's VGO API across every report checked.
+
+**This plan ships GSK (grunnskole) only.** Vg1 "støtte hjemmefra" (Samfunnspuls item 4) and Vg1
+"mobbing" (Samfunnspuls item 2) both need the same cross-cutting grain decision
+`PLAN-017-udir-fravar.md` already deferred for VGO fravær (publish at fylke grain, build a
+`dim_school` crosswalk, or don't ship VGO data at all) — that decision is not Atlas's alone to
+make and is tracked as its own plan, not duplicated here. 🔴 **Recommendation: when that
+decision is made, it resolves all four blocked items at once** (Vg1 mobbing, Vg1 støtte
+hjemmefra, VGO fravær, VIGO avbrudd) — sequence that plan, not four separate ones.
+
+---
+
+## Phase 1: Confirm the real shape — DONE (verified 2026-12-06)
+
+Checked live against `statistikkportalen.udir.no/api/rapportering` directly — the same real API
+`udir-elevundersokelsen-mobbing` already uses — rather than assuming this indicator's shape from
+the sibling source's README.
+
+### Tasks
+
+- [x] 1.1 Find the real report and confirm it is current, not retired. **Confirmed** — "støtte
+  hjemmefra" (`EUIndeks_1381`) lives inside `GSK_EUG_indikator` ("EUG - Indikator"), a *different*
+  Rapportside from `GSK_EUG_mobbing`, same `GSK/EUG` schema family, data endpoint
+  `rest/v1/Statistikk/GSK/EUG/1/7/data`. This report bundles **many** indicators (trivsel, støtte
+  fra lærer, støtte hjemmefra, vurdering for læring, læringskultur, mestring, motivasjon,
+  elevdemokrati, felles regler, utdannings- og yrkesveiledning, faglig utfordring — 12 indicator
+  groups, ~50 rows total when unfiltered) under one shared report, not a dedicated
+  single-indicator Rapportside the way mobbing has its own.
+- [x] 1.2 Confirm the indicator can be requested in isolation, not as a ~50-row pull. **Confirmed**
+  — `SpoersmaalID(-37)` (the indicator's own filter id) returns **exactly 4 rows**: the indicator
+  itself (`EUIndeks_1381`, "Støtte hjemmefra") plus its three underlying questions
+  (`EUSpoersmaal_Q6839`, `Q6840`, `Q6841`) — the identical "indicator + 3 questions" shape
+  `udir-elevundersokelsen-mobbing` already parses. ⚠️ **Comma-joined multi-value filters fail the
+  same way PLAN-015 found for `TrinnID`** (`SpoersmaalID(-37,443,444,445)` → 400 `"Ugyldige tegn i
+  filter"`) — passing the parent indicator id alone is sufficient and already returns its children;
+  no multi-value syntax is needed.
+- [x] 1.3 🔴 **Confirm kommune-level resolution exists for GSK — it does, unlike VGO.**
+  `rest/v1/Statistikk/GSK/EUG/1/7/filterSpec`'s `EnhetID.visningsNavn` is `["Nasjonalt", "Fylke",
+  "Kommune", "EnhetNavn"]` (4 levels — fylke and kommune are both present), and a live data call
+  with `EnhetID(-12)` (national) returns a `columns` metadata block whose levels include literally
+  `"Alle kommuner"` alongside `"Hele landet"` and `"Alle fylker"`. **Checked the VGO sibling
+  (`VGO_EUV_indikator`) for comparison, because PLAN-015's own [Q4] had assumed VGO would simply
+  work the same way**: its `EnhetID.visningsNavn` is `["Nasjonalt", "Fylke", "EnhetNavn"]` — **no
+  kommune level**, `feltnavnFilterKode: ["Nasjonaltkode", "Fylkekode", "Organisasjonsnummer"]`,
+  identical to `VGO_fravaer`'s own finding in PLAN-017. Also checked `VGO_EUV_mobbing` (the live
+  VGO sibling of the already-shipped GSK mobbing source) — same three-level hierarchy, same
+  missing kommune level. **This is a property of Udir's VGO reporting generally, confirmed on two
+  independent VGO reports, not a one-off.**
+- [x] 1.4 Confirm the per-kommune collapse technique still works, same as mobbing's own [Q1].
+  **Confirmed** — `EnhetID(-720)` (Arendal's known internal id, from
+  `udir-elevundersokelsen-mobbing`'s own fixtures) collapses the response to columns
+  `"Agder" → "Arendal" → "Alle skoler"`, same shape as mobbing. A real value came back:
+  `EUIndeks_1381` (Støtte hjemmefra), Arendal, 10th grade, 2025-26 = `"3,9"` (Norwegian decimal
+  comma, same `row.data: [...]` array shape mobbing's `parse.ts` already handles).
+- [x] 1.5 Confirm available years and grades. **Confirmed identical to mobbing**: `TidID`
+  `filterVerdier` returns the same five school years (`202512`…`202112`, i.e. 2025-26 through
+  2021-22); `TrinnID` returns the same grade range (`4`–`9`, i.e. 5th–10th grade) — `6`=7th,
+  `9`=10th, matching `fhi-mobbing`'s and `udir-elevundersokelsen-mobbing`'s own established
+  7th+10th axis.
+- [x] 1.6 Licence. **Not independently re-confirmed this round** — flagged as inherited from
+  `udir-elevundersokelsen-mobbing`/`udir-gsi` (NLOD, `udir.no/om-udir/data/`), same organisation,
+  same portal, same report family. Per this project's own discipline about not assuming licence
+  findings transfer silently between sibling sources (`udir-elevundersokelsen-mobbing`'s own Phase
+  1.8), re-check before shipping if this matters — low risk given it is the same Rapportside
+  system three sources deep now, but not re-fetched for this specific report.
+
+### Validation
+
+Confirmed 2026-12-06 with real API calls against `statistikkportalen.udir.no/api/rapportering` —
+the Rapportside definition, the `SpoersmaalID` filter scoping, a real per-kommune data call
+(Arendal, 10th grade, "Støtte hjemmefra" = 3,9), and the VGO-vs-GSK `EnhetID` hierarchy comparison
+that found Vg1 is blocked while grunnskole is not. Not inferred from the sibling source's README.
+
+---
+
+## Open Questions
+
+- **[Q1] Call volume and wall time — RESOLVED, measured on a real run 2026-12-06.** 702 calls
+  (351 region nodes × 2 grades, confirmed), **69.6 minutes wall time** (`duration_ms: 4176290`),
+  per-call latency 5.6-7.5s throughout — slightly slower than mobbing's own ~60-minute run, same
+  order of magnitude, no faster-than-sibling assumption held. Flag the deploy request with the
+  same "SLOW RUN, NOT STUCK" warning PLAN-015 used.
+- **[Q2] Historical backfill.** Following `udir-elevundersokelsen-mobbing`'s own [Q2] precedent:
+  latest year only for v1 (five years × ~702 calls would be ~3,510). Revisit if a real consumer
+  need for trend data emerges — the same decision [Q1] in the sibling source's own sequencing
+  (this file's section "What this changes about sequencing" in the parent investigation) already
+  flags as needing an ingest-scope audit before building any time-series feature, not assumed
+  automatic.
+- **[Q3] Grade scope — 7th+10th, same as mobbing, or something else?** Samfunnspuls's own ask
+  ("Elevundersøkelsen for grunnskolen med spørsmål om støtte hjemmefra") does not name a specific
+  grade. **Recommendation: keep 7th+10th**, matching the sibling source and avoiding a third
+  different "which grades" convention across two indicator families from the same survey —
+  flagging this as a choice, not a measured fact, since nothing in the upstream report forces it.
+- **[Q4] Source-folder naming and whether to ship as one source or fold into
+  `udir-elevundersokelsen-mobbing`.** **Recommendation: a new, separate source folder**
+  (`udir-elevundersokelsen-stotte-hjemmefra`), per `udir-elevundersokelsen-mobbing`'s own [Q3]
+  precedent — one source folder per indicator family, matching Bufdir's established convention,
+  not one mega-source per survey. The client code (HTTP, pacing, Postgres write, per-kommune
+  collapse) is close to identical to the sibling source's and should be adapted, not imported as a
+  shared library — this project has no shared-client abstraction across sources today and
+  inventing one is out of scope for this plan.
+
+---
+
+## Phase 2: Ingest module + raw table — DONE (verified 2026-12-06)
+
+### Tasks
+
+- [x] 2.1 Created `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/`:
+  `manifest.yml`, `index.ts`, `parse.ts`, `fetch_retry.ts` (copied from the sibling source),
+  `README.md`, `__tests__/` with real captured fixtures (not synthetic) covering: Arendal
+  (ordinary kommune, both grades), Bykle (one underlying question suppressed, a DIFFERENT
+  suppression pattern from the mobbing sibling's own Bykle fixture — there the composite
+  indicator itself was suppressed), Svalbard (`2100`, confirmed NOT suppressed in this report,
+  another difference from the mobbing sibling's fully-suppressed Svalbard fixture), `2599`
+  (`Utlandet, uspesifisert`), and Hægebostad (`4226`) 10th grade — confirmed genuinely empty,
+  **the SAME region/grade pair the mobbing sibling's own Phase 2 found empty**, settling that
+  question rather than leaving it open. 23 tests, all passing against real fixtures.
+- [x] 2.2 `index.ts`/`parse.ts` — adapted the sibling source's client: data endpoint
+  `rest/v1/Statistikk/GSK/EUG/1/7/data` (confirmed live, not `5/5`), filter adds
+  `SpoersmaalID(-37)` fixed, same per-region-per-grade call loop and pacing.
+- [x] 2.3 Migration `081_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` —
+  `raw.udir_elevundersokelsen_stotte_hjemmefra(region_code, grade, year, measure, measure_label,
+  value, loaded_at)`, PK `(region_code, grade, year, measure)`. Applied against a local Postgres
+  (no cluster access from this agent; `initdb`-provisioned locally for real dbt/ingest evidence).
+- [ ] 2.4 Dagster registration — **not done**. This agent has no cluster access; registration in
+  `raw_other.py`/`schedules.py` is drafted below but needs the agent that applies infra changes.
+  Flag the same "SLOW RUN, NOT STUCK" note in the asset docstring — confirmed comparable wall
+  time to the mobbing sibling (see [Q1]).
+- [x] 2.5 Added `ingest:udir-elevundersokelsen-stotte-hjemmefra` npm script FIRST, verified via
+  `check-every-source-has-an-ingest-script.sh` (✓ all 67 ingest source directories matched,
+  checked against a known-bad probe) and a real `npm run` invocation.
+
+### Validation
+
+✅ **Real run against the live API, 2026-12-06 — not a dry run, not a sample.** 702 calls, 2804
+rows written, zero silently dropped. Accounting: 351 regions × 2 grades × 4 measures = 2808
+expected; actual 2804 = 2808 minus the 4 rows (one region/grade pair) for Hægebostad's empty
+10th grade — reconciles exactly, confirmed via direct SQL against the loaded table, not assumed
+from the ingest log alone.
+
+---
+
+## Phase 3: dbt staging and marts — DONE (verified 2026-12-06)
+
+### Tasks
+
+- [x] 3.1 Added `raw.udir_elevundersokelsen_stotte_hjemmefra` to `models/indicators/sources.yml`.
+- [x] 3.2 `indicators__udir_elevundersokelsen_stotte_hjemmefra.sql` — `kommune_nr`/`region_kind`
+  via `region_code_to_kommune_nr`/`classify_region_code`. Confirmed against real loaded data via
+  direct SQL, not assumed: `2100` → `region_kind=svalbard`, `kommune_nr=NULL`, 8 rows; `2599` →
+  `region_kind=unspecified_within_fylke`, `kommune_nr=NULL`, 8 rows; `4203` (Arendal) →
+  `region_kind=kommune`, `kommune_nr=4203`, 8 rows. 349 of 351 regions classify as `kommune`
+  (2788 rows — 349×8 minus Hægebostad's missing 4), matching the 351-node/2-sentinel count
+  found live in Phase 1.
+- [x] 3.3 Documented columns in `schema.yml`;
+  `mart_indicators__udir_elevundersokelsen_stotte_hjemmefra.sql` api passthrough +
+  `marts/api/schema.yml` entry — both added.
+- [x] 3.4 `dbt build --select indicators__udir_elevundersokelsen_stotte_hjemmefra
+  mart_indicators__udir_elevundersokelsen_stotte_hjemmefra --exclude-resource-type test`:
+  `SELECT 2804` / `CREATE VIEW`, both clean, against real loaded data in a local Postgres.
+
+### Validation
+
+✅ Real local Postgres (not an empty schema), real loaded data (2804 rows). `dbt test` run: 13 of
+14 data tests pass. The one failure
+(`relationships_indicators__udir_elevundersokelsen_stotte_hjemmefra_kommune_nr...dim_kommune`,
+2788 violations) is **a local-sandbox gap, not a model defect** — this sandbox never ran the
+SSB Klass 131 ingest, so `dim_kommune` is empty locally (confirmed: `SELECT 0`). ⚠️ Confirmed
+this isn't a false green on the other side either: running the identical test against the
+already-shipped `indicators__udir_elevundersokelsen_mobbing` (also empty locally — its own
+ingest wasn't run in this sandbox) PASSES trivially on zero rows, the exact
+"a check can pass by finding nothing to check" trap. My model's FAIL is the more honest result:
+it has real data, and the real reference table it's checked against genuinely isn't present
+here. The underlying resolution logic (3.2, above) is independently confirmed correct via direct
+inspection of the real values, not trusted on this test's word alone. This FK test should pass
+unmodified once the real pipeline runs against the actual warehouse (where `dim_kommune` is
+populated) — no code change implied.
+
+---
+
+## Phase 4: Deploy and verify arrival (ready — not started, needs an agent with cluster access)
+
+Same shape as every prior Udir source's Phase 4. **Only predict
+`indicators__udir_elevundersokelsen_stotte_hjemmefra` as a served relation** — per
+`PLAN-014-nav-helt-ledige.md`'s closing lesson (`[[mart-prefix-is-never-a-served-endpoint]]`),
+already applied correctly by the sibling source. **[Q1] is now resolved — the real run took 69.6
+minutes**, carry the "SLOW RUN, NOT STUCK" warning into the deploy request as a confirmed fact,
+not a prediction. Independently re-verify against the live public API before closing the deploy
+task — do not accept a deploy report on its own word, same discipline every prior source's Phase
+4 in this investigation has followed.
+
+🔴 **This agent has no cluster access — it declares, another agent applies, a third verifies.**
+Phase 2/3 are done and verified against a real local Postgres (`initdb`-provisioned, no Docker
+available on this machine) with real data from a live run against the real upstream API — but
+nothing has been migrated, deployed, or registered on the actual k3s clusters or Dagster
+instance. Everything below is drafted and ready to hand off, not yet sent:
+- Migration `081_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` needs to run against the real
+  warehouse (test first, then prod per this repo's own `.com`=test/`.no`=prod convention, itself
+  still being reconciled with code as of 2026-12-06 — see `fix-prod-test-host-docs` PR #584).
+- Dagster registration (`raw_other.py`/`schedules.py`) — drafted in this plan's Files to Modify,
+  not yet applied to the real repo state the cluster runs.
+- The real ingest run (2804 rows, 69.6 min) happened against a throwaway local database for
+  verification only — it must be re-run for real against the production ingest pipeline; this
+  local run does not itself deliver data to any served relation.
+- Expected after a real deploy: `indicators__udir_elevundersokelsen_stotte_hjemmefra` serving
+  **2804 rows** (351 regions × 2 grades × 4 measures, minus Hægebostad's empty 10th grade —
+  confirmed exact accounting in Phase 2/3 above). Re-verify this exact count live after deploy,
+  not just that the relation exists.
+
+---
+
+## Acceptance Criteria
+
+- [x] **The mechanism is verified live** — `GSK_EUG_indikator` via
+  `statistikkportalen.udir.no/api/rapportering`, confirmed by direct API calls, not assumed from
+  the sibling source's shape.
+- [x] **The VGO blocker is checked, not assumed** — Vg1's identical structural gap (no
+  kommune-level resolution) is confirmed live on two independent VGO reports, not inferred from
+  `PLAN-017-udir-fravar.md`'s finding on a different report.
+- [x] `udir-elevundersokelsen-stotte-hjemmefra` ingests cleanly with zero rows silently dropped —
+  2804 rows written against 702 real calls, both sentinels present, Bykle's suppressed row
+  confirmed, 2026-12-06.
+- [x] `indicators__udir_elevundersokelsen_stotte_hjemmefra` and its mart build and test clean
+  against real loaded data (2804 rows) — 13/14 data tests pass; the 1 failure is a local-sandbox
+  gap (empty `dim_kommune`, not shipped by this ingest), explained in Phase 3.
+- [ ] `udir-elevundersokelsen-stotte-hjemmefra` appears in `meta_sources.served_as` after a real
+  deploy, independently verified via live `curl` — **not done, needs the agent that applies
+  cluster changes; this agent has no cluster access.**
+- [x] Golden-file tests cover an ordinary kommune (Arendal), both sentinels (`2100`, `2599`), a
+  suppressed row (Bykle), and the genuinely-empty region/grade pair (Hægebostad 10th grade,
+  confirmed the SAME pair the mobbing sibling found).
+- [ ] `INVESTIGATE-samfunnspuls-replacement-gaps.md` is updated to mark Samfunnspuls item 3
+  ("Støtte hjemmefra til skolearbeidet – grunnskolen") shipped, and item 4 ("– Vg1") explicitly
+  still blocked on the cross-cutting VGO grain decision, not silently closed alongside item 3.
+  **Deferred until after a real deploy** — not marking "shipped" before data has actually
+  arrived through a published relation, per this repo's own rule.
+
+---
+
+## Implementation Notes
+
+- **This is the third source built on the `statistikkportalen.udir.no` client, and the second to
+  reuse `udir-elevundersokelsen-mobbing`'s specific report family.** Do not generalise a shared
+  library across the three sources as part of this plan — out of scope, and the project has no
+  such abstraction today.
+- **`SpoersmaalID`, not `radSti`, is the right way to scope to one indicator.** Mobbing's own
+  client used `radSti: "*.*"` because its report has only one indicator; this report bundles ~12,
+  so the filter (not the row path) is what keeps the pull small.
+- **VGO is blocked, confirmed on two reports, not one.** Any future temptation to "just try VGO
+  too" for a different Elevundersøkelsen indicator should check `filterSpec`'s own `EnhetID`
+  levels first — this plan's Phase 1.3 is the reusable check.
+
+---
+
+## Files to Modify
+
+- `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/manifest.yml` (new)
+- `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/index.ts` (new)
+- `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/parse.ts` (new)
+- `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/fetch_retry.ts` (new,
+  copied)
+- `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/README.md` (new)
+- `atlas-data/ingest/src/sources/udir-elevundersokelsen-stotte-hjemmefra/__tests__/` (new)
+- `atlas-data/ingest/package.json` (`ingest:udir-elevundersokelsen-stotte-hjemmefra` script — add
+  FIRST)
+- `atlas-data/migrations/<next>_raw_udir_elevundersokelsen_stotte_hjemmefra.sql` (new)
+- `atlas-data/dagster/atlas_data/assets/raw_other.py`, `schedules.py` (registration — join the
+  existing weekly-polled annual-source group)
+- `atlas-data/dbt/models/indicators/sources.yml`,
+  `indicators__udir_elevundersokelsen_stotte_hjemmefra.sql` (new), `schema.yml`
+- `atlas-data/dbt/models/marts/api/mart_indicators__udir_elevundersokelsen_stotte_hjemmefra.sql`
+  (new), `schema.yml`
+- `atlas-data/dbt/models/marts/api/mart_atlas_inventory.sql` (depends_on + counted list)
+- `atlas-data/dbt/scripts/generate_api_v1.py` (`SCHEMA_COMMENT`'s `udir` listing — bump the count)
+- `atlas-data/template-info.yaml`, `website/docs/developers/index.md` (regenerated counts)
+- `website/docs/ai-developer/plans/backlog/INVESTIGATE-samfunnspuls-replacement-gaps.md` (mark
+  item 3 shipped, item 4 still blocked)
+- `website/docs/ai-developer/plans/backlog/1PRIORITY.md` (add/mark)
