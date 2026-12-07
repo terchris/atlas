@@ -110,6 +110,7 @@ indicators__ssb_12891,ssb-12891
 indicators__ssb_12944,ssb-12944
 indicators__ssb_13995,ssb-13995
 indicators__udir_elevundersokelsen_mobbing,udir-elevundersokelsen-mobbing
+indicators__udir_elevundersokelsen_stotte_hjemmefra,udir-elevundersokelsen-stotte-hjemmefra
 indicators__udir_fravar,udir-fravar
 indicators__udir_gsi,udir-gsi
 indicators__udir_nasjonale_prover,udir-nasjonale-prover
@@ -183,6 +184,7 @@ mart_atlas_inventory,ssb-klass-endring
 mart_atlas_inventory,ssb-klass-fylker
 mart_atlas_inventory,ssb-klass-kommuner
 mart_atlas_inventory,udir-elevundersokelsen-mobbing
+mart_atlas_inventory,udir-elevundersokelsen-stotte-hjemmefra
 mart_atlas_inventory,udir-fravar
 mart_atlas_inventory,udir-gsi
 mart_atlas_inventory,udir-nasjonale-prover
@@ -400,6 +402,7 @@ mart_indicators__ssb_12891,ssb-12891
 mart_indicators__ssb_12944,ssb-12944
 mart_indicators__ssb_13995,ssb-13995
 mart_indicators__udir_elevundersokelsen_mobbing,udir-elevundersokelsen-mobbing
+mart_indicators__udir_elevundersokelsen_stotte_hjemmefra,udir-elevundersokelsen-stotte-hjemmefra
 mart_indicators__udir_fravar,udir-fravar
 mart_indicators__udir_gsi,udir-gsi
 mart_indicators__udir_nasjonale_prover,udir-nasjonale-prover

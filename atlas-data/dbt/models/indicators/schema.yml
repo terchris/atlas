@@ -2849,9 +2849,10 @@ models:
 
   - name: indicators__udir_elevundersokelsen_stotte_hjemmefra
     description: |-
-      Per-source passthrough for Udir's Elevundersøkelsen "støtte hjemmefra til skolearbeidet"
-      indicator and its three underlying questions. One row per (region_code, grade, year,
-      measure). Atlas's third Udir source.
+      Per-source passthrough for Udir's "støtte hjemmefra" Elevundersøkelsen indicator.
+
+      Covers the indicator and its three underlying questions. One row per
+      (region_code, grade, year, measure). Atlas's third Udir source.
     columns:
       - name: source_id
         description: Atlas catalogue id for this ingest — always udir-elevundersokelsen-stotte-hjemmefra.

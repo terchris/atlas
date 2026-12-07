@@ -3951,7 +3951,7 @@ category_format joined with `__`, so each measure is filter-stable in the catalo
       title: "Elevundersøkelsen — støtte hjemmefra"
       stability: source
     description: |
-      Per-source indicator data for udir-elevundersokelsen-stotte-hjemmefra (Utdanningsdirektoratet), at the publisher's own grain.
+      Per-source indicator data for Udir's "støtte hjemmefra" Elevundersøkelsen, at the publisher's own grain.
 
       Per-source indicator relation for `udir-elevundersokelsen-stotte-hjemmefra` (Utdanningsdirektoratet), published at the grain
       the publisher actually uses rather than flattened into the cross-source views. One row per

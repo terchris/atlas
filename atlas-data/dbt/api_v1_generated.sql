@@ -192,8 +192,9 @@ same source_id, and through the ref_* lists above where one exists.
     indicators__ssb_10826 indicators__ssb_12063 indicators__ssb_12131
     indicators__ssb_12132 indicators__ssb_12292 indicators__ssb_12451
     indicators__ssb_12891 indicators__ssb_12944 indicators__ssb_13995
-  udir (4):
-    indicators__udir_elevundersokelsen_mobbing indicators__udir_fravar
+  udir (5):
+    indicators__udir_elevundersokelsen_mobbing
+    indicators__udir_elevundersokelsen_stotte_hjemmefra indicators__udir_fravar
     indicators__udir_gsi indicators__udir_nasjonale_prover
 
 REFERENCE:
@@ -2742,6 +2743,29 @@ COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.contents_cod
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.contents_label IS 'The real Norwegian survey question or indicator text, verbatim from the API.';
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.value IS 'Percentage of surveyed pupils for this slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
+
+-- indicators__udir_elevundersokelsen_stotte_hjemmefra  ←  marts.mart_indicators__udir_elevundersokelsen_stotte_hjemmefra
+CREATE OR REPLACE VIEW api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra AS SELECT * FROM marts.mart_indicators__udir_elevundersokelsen_stotte_hjemmefra;
+COMMENT ON VIEW api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra IS 'Per-source indicator data for Udir''s "støtte hjemmefra" Elevundersøkelsen, at the publisher''s own grain.
+
+Per-source indicator relation for `udir-elevundersokelsen-stotte-hjemmefra` (Utdanningsdirektoratet), published at the grain
+the publisher actually uses rather than flattened into the cross-source views. One row per
+(region_code, grade, year, measure). Atlas''s third Udir source.
+🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. If the
+publisher adds, renames or drops a dimension, this relation changes with it. That is
+the deliberate trade for getting the real grain; prefer a stability:curated relation
+if you need a shape Atlas promises to hold still. Decode codes through
+meta_dimensions filtered to source_id=udir-elevundersokelsen-stotte-hjemmefra.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.source_id IS 'Atlas catalogue id for this ingest — always udir-elevundersokelsen-stotte-hjemmefra.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.region_code IS 'Udir''s own region code, verbatim from the EnhetID hierarchy. May not be a kommune — region_kind says which (Svalbard and "Utlandet, uspesifisert" both report at the same tree depth as genuine kommuner).';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.kommune_nr IS 'Four-digit kommune code, derived through region_code_to_kommune_nr. NULL for Svalbard, "Utlandet, uspesifisert", and any other non-kommune region_code.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.region_kind IS 'What region_code is, from classify_region_code: kommune, svalbard or unspecified_within_fylke for this source.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.grade IS 'The real grade number, 7 or 10 — matching udir_elevundersokelsen_mobbing''s own established axis.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.year IS 'School year code from Udir''s own TidID dimension (e.g. 202512 = 2025-26). v1 ingests the latest available year only.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.contents_code IS 'Atlas-normalised variable code: fixed prefix `udir_elevundersokelsen_stotte_hjemmefra__` joined with Udir''s own stable measure code (e.g. EUIndeks_1381, EUSpoersmaal_Q6839).';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.contents_label IS 'The real Norwegian survey question or indicator text, verbatim from the API.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.value IS 'Percentage of surveyed pupils for this slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
 
 -- indicators__udir_fravar  ←  marts.mart_indicators__udir_fravar
 CREATE OR REPLACE VIEW api_v1.indicators__udir_fravar AS SELECT * FROM marts.mart_indicators__udir_fravar;
