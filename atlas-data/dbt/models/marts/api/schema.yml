@@ -3266,6 +3266,38 @@ models:
           these lists do not sort into their intended sequence alphabetically.
         data_tests: [not_null]
 
+  - name: mart_ref_fhi_landbak
+    meta:
+      stability: source
+      title: "FHI country/world-region background (table 175)"
+    description: |
+      Decoder for FHI's LANDBAK dimension on table 175 (fhi-innvandrere), published as
+      indicators__fhi_innvandrere.country_background.
+
+      Confirmed live 2026-12-21 against table 175's own json-stat2 response: 8 codes.
+      🔴 '456' IS A SUM, NOT A LEAF — it is '4' (Nord-Amerika) + '5' (Sør- og Mellom-Amerika)
+      + '6' (Oseania) combined. Summing '456' alongside any of those three over-counts.
+      '100' is "totalt", the national total across every background, not a region.
+    columns:
+      - name: code
+        description: >-
+          FHI's LANDBAK code from table 175.
+        data_tests: [not_null, unique]
+      - name: label_no
+        description: >-
+          The Norwegian label, as its publisher writes it. Atlas does not translate or
+          normalise upstream label text.
+        data_tests: [not_null]
+      - name: label_en
+        description: >-
+          The English label where the publisher provides one.
+          ⚠️ Empty: FHI publishes this label in Norwegian only.
+      - name: sort_order
+        description: >-
+          The publisher's own display order. ⚠️ Sort by this, not by `code` — these lists
+          do not sort into their intended sequence alphabetically.
+        data_tests: [not_null]
+
   - name: mart_dim_fylke
     meta:
       stability: curated
@@ -4649,7 +4681,7 @@ category_format joined with `__`, so each measure is filter-stable in the catalo
       - name: age_band
         description: "FHI ALDER, a \"min_max\" band string. Bands OVERLAP — 0_120 is everyone, so summing bands double-counts."
       - name: country_background
-        description: "FHI LANDBAK origin-region code. Not human-readable; verify against FHI dimension reference."
+        description: "FHI LANDBAK origin-region code. Not human-readable — decode via ref_fhi_landbak. ⚠️ '456' there is a sum of '4'+'5'+'6', not a leaf; '100' is the national total, not a region."
       - name: contents_code
         description: "TELLER, RATE, SMR or MEIS — which exist varies by table."
       - name: contents_label

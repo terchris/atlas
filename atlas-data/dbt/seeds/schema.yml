@@ -132,6 +132,29 @@ seeds:
           - unique
           - dbt_utils.accepted_range: {min_value: 1, max_value: 4}
 
+  - name: ref_fhi_landbak
+    description: >-
+      FHI LANDBAK (country/world-region background) labels for table 175 (fhi-innvandrere),
+      published on indicators__fhi_innvandrere.country_background. Read from table 175's live
+      json-stat2 response 2026-12-21 — not translated or paraphrased. '456' is a SUM of codes
+      '4', '5' and '6' (Nord-, Sør- og Mellom-Amerika og Oseania); summing it alongside any of
+      those three over-counts. '100' is "totalt", the national total across every background.
+    columns:
+      - name: code
+        data_tests: [not_null, unique]
+      - name: label_no
+        data_tests: [not_null]
+      - name: label_en
+        description: |
+          English label. NULL in this seed — FHI does not publish
+          English labels for LANDBAK. The column is kept for shape
+          parity with the other ref_* seeds.
+      - name: sort_order
+        data_tests:
+          - not_null
+          - unique
+          - dbt_utils.accepted_range: {min_value: 1, max_value: 8}
+
   - name: ref_un_sdg
     description: >-
       The 17 UN Sustainable Development Goals. Hand-curated; pin once. The 169 sub-targets are deferred
