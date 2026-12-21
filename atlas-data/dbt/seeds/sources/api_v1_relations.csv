@@ -93,6 +93,7 @@ ref_activity_family,mart_ref_activity_family,false,curated
 ref_atlas_service_category,mart_ref_atlas_service_category,false,curated
 ref_brreg_icnpo,mart_ref_brreg_icnpo,false,source
 ref_fhi_innvkat,mart_ref_fhi_innvkat,false,source
+ref_fhi_landbak,mart_ref_fhi_landbak,false,source
 ref_fhi_utdann,mart_ref_fhi_utdann,false,source
 ref_region_kind,mart_ref_region_kind,false,curated
 ref_ssb_family_type,mart_ref_ssb_family_type,false,source

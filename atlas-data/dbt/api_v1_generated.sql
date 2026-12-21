@@ -329,6 +329,11 @@ Every one is small, stable, and safe to cache locally:
                                relation (table 932: ''2'', ''3'', ''23''). For
                                those, read
                                /meta_dimensions?source_id=eq.fhi-innvkat
+  ref_fhi_landbak               FHI country/world-region background codes
+                               (table 175, indicators__fhi_innvandrere.
+                               country_background). ⚠️ ''456'' is a SUM of
+                               ''4''+''5''+''6'', not a leaf — do not add it
+                               alongside any of those three.
   ref_atlas_service_category   ⚠️ ATLAS''S OWN vocabulary, not an upstream
                                standard — the only list here that is Atlas''s
                                editorial judgement. Weigh it accordingly.
@@ -1687,7 +1692,7 @@ COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.period IS 'FHI AAR verbatim
 COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.period_start_year IS 'Parsed first year of the period.';
 COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.period_end_year IS 'Parsed last year of the period.';
 COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.age_band IS 'FHI ALDER, a "min_max" band string. Bands OVERLAP — 0_120 is everyone, so summing bands double-counts.';
-COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.country_background IS 'FHI LANDBAK origin-region code. Not human-readable; verify against FHI dimension reference.';
+COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.country_background IS 'FHI LANDBAK origin-region code. Not human-readable — decode via ref_fhi_landbak. ⚠️ ''456'' there is a sum of ''4''+''5''+''6'', not a leaf; ''100'' is the national total, not a region.';
 COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.contents_code IS 'TELLER, RATE, SMR or MEIS — which exist varies by table.';
 COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.contents_label IS 'Human-readable gloss for contents_code.';
 COMMENT ON COLUMN api_v1.indicators__fhi_innvandrere.value IS 'The measured value. NULL where FHI suppressed the cell.';
@@ -3677,6 +3682,20 @@ COMMENT ON COLUMN api_v1.ref_fhi_innvkat.code IS 'FHI''s INNVKAT code — ''0'' 
 COMMENT ON COLUMN api_v1.ref_fhi_innvkat.label_no IS 'The Norwegian label, as its publisher writes it. Atlas does not translate or normalise upstream label text.';
 COMMENT ON COLUMN api_v1.ref_fhi_innvkat.label_en IS 'The English label where the publisher provides one. ⚠️ Empty: FHI publishes this label in Norwegian only.';
 COMMENT ON COLUMN api_v1.ref_fhi_innvkat.sort_order IS 'The publisher''s own display order. ⚠️ Sort by this, not by `code` — several of these lists do not sort into their intended sequence alphabetically.';
+
+-- ref_fhi_landbak  ←  marts.mart_ref_fhi_landbak
+CREATE OR REPLACE VIEW api_v1.ref_fhi_landbak AS SELECT * FROM marts.mart_ref_fhi_landbak;
+COMMENT ON VIEW api_v1.ref_fhi_landbak IS 'Decoder for FHI''s LANDBAK dimension on table 175 (fhi-innvandrere), published as
+indicators__fhi_innvandrere.country_background.
+
+Confirmed live 2026-12-21 against table 175''s own json-stat2 response: 8 codes.
+🔴 ''456'' IS A SUM, NOT A LEAF — it is ''4'' (Nord-Amerika) + ''5'' (Sør- og Mellom-Amerika)
++ ''6'' (Oseania) combined. Summing ''456'' alongside any of those three over-counts.
+''100'' is "totalt", the national total across every background, not a region.';
+COMMENT ON COLUMN api_v1.ref_fhi_landbak.code IS 'FHI''s LANDBAK code from table 175.';
+COMMENT ON COLUMN api_v1.ref_fhi_landbak.label_no IS 'The Norwegian label, as its publisher writes it. Atlas does not translate or normalise upstream label text.';
+COMMENT ON COLUMN api_v1.ref_fhi_landbak.label_en IS 'The English label where the publisher provides one. ⚠️ Empty: FHI publishes this label in Norwegian only.';
+COMMENT ON COLUMN api_v1.ref_fhi_landbak.sort_order IS 'The publisher''s own display order. ⚠️ Sort by this, not by `code` — these lists do not sort into their intended sequence alphabetically.';
 
 -- ref_fhi_utdann  ←  marts.mart_ref_fhi_utdann
 CREATE OR REPLACE VIEW api_v1.ref_fhi_utdann AS SELECT * FROM marts.mart_ref_fhi_utdann;

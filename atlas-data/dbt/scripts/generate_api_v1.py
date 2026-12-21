@@ -450,6 +450,11 @@ Every one is small, stable, and safe to cache locally:
                                relation (table 932: '2', '3', '23'). For
                                those, read
                                /meta_dimensions?source_id=eq.fhi-innvkat
+  ref_fhi_landbak               FHI country/world-region background codes
+                               (table 175, indicators__fhi_innvandrere.
+                               country_background). ⚠️ '456' is a SUM of
+                               '4'+'5'+'6', not a leaf — do not add it
+                               alongside any of those three.
   ref_atlas_service_category   ⚠️ ATLAS'S OWN vocabulary, not an upstream
                                standard — the only list here that is Atlas's
                                editorial judgement. Weigh it accordingly.
