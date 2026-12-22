@@ -3330,6 +3330,88 @@ models:
             - region_code
             - year
 
+  - name: indicators__udir_fravar_vgo
+    description: |-
+      Per-source passthrough for Udir's "Fravær i videregående skole" documented-absence
+      statistics, FYLKE grain. One row per (region_code, year, fravaerstype, measure). Fourth
+      and last of the four Samfunnspuls VGO fylke-grain items Terje's decision unblocks
+      (urb-agents #2819). See PLAN-udir-vgo-fylke-grain-decision.md.
+
+      Long shape (contents_code/contents_label/value), like the EUV-family VGO siblings and the
+      kommune-grain sibling indicators__udir_fravar — this source packs two independent
+      dimensions (fravaerstype, measure) per raw row, which contents_code folds into one slug.
+    columns:
+      - name: source_id
+        description: Atlas catalogue id for this ingest — always udir-fravar-vgo.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [udir-fravar-vgo]
+        data_type: text
+      - name: region_code
+        description: >-
+          Udir's own 2-digit fylke code, or "25" for "Utlandet" (schools abroad), which — unlike
+          the EUV-family siblings' Utlandet sentinel — carries real, non-suppressed data here.
+        data_tests:
+          - not_null
+        data_type: text
+      - name: fylke_nr
+        description: >-
+          Two-digit fylke code, resolved via an is_active=true join against dim_fylke. NULL for
+          "Utlandet" (region_code "25") — that code does not match any fylke_nr in dim_fylke
+          today; the row (and its real value) is still kept, just with no resolvable fylke name.
+        data_tests:
+          - relationships:
+              to: ref('dim_fylke')
+              field: fylke_nr
+        data_type: text
+      - name: region_name
+        description: >-
+          Fylke name from dim_fylke, same is_active join as fylke_nr — NULL exactly when
+          fylke_nr is NULL.
+        data_type: text
+      - name: year
+        description: School year code from Udir's own TidID dimension (e.g. 202606 = 2025-26).
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 200000
+              max_value: 210000
+        data_type: integer
+      - name: contents_code
+        description: |
+          Atlas-normalised variable code: fixed prefix `udir_fravar_vgo__` joined with a
+          fraværstype slug (vitnemal/totalt) and a measure slug (median_dager/median_timer/
+          snitt_dager/snitt_timer/antall_elever) — the same measure vocabulary as the
+          kommune-grain sibling indicators__udir_fravar.
+        data_tests:
+          - not_null
+        data_type: text
+      - name: contents_label
+        description: >-
+          Human-readable "<fraværstype>: <measure>" label, built from the API's own verbatim
+          text for both dimensions.
+        data_tests:
+          - not_null
+        data_type: text
+      - name: value
+        description: >-
+          The measure's value for this fylke/year/fravaerstype/measure slice. NULL when Udir
+          itself suppressed the cell (its own marker, the literal character "*").
+        data_type: numeric
+      - name: updated_at
+        description: Timestamp when the row was last written by ingest (from raw.loaded_at).
+        data_tests:
+          - not_null
+        data_type: timestamp with time zone
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - source_id
+            - region_code
+            - year
+            - contents_code
+
   - name: indicators__lottstift_momskompensasjon
     description: |-
       Per-source passthrough for Lottstift's momskompensasjon (annual VAT-compensation

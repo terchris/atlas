@@ -4169,6 +4169,42 @@ category_format joined with `__`, so each measure is filter-stable in the catalo
       - name: updated_at
         description: "Timestamp when the row was last written by ingest (from raw.loaded_at)."
 
+  - name: mart_indicators__udir_fravar_vgo
+    meta:
+      title: "Fravær i videregående skole (VGO, fylke)"
+      stability: source
+    description: |
+      Per-source indicator data for Udir's "Fravær i videregående skole" documented-absence
+      statistics, FYLKE grain — at the publisher's own grain.
+
+      🔴 FYLKE GRAIN, NOT KOMMUNE — fourth and last of the four Samfunnspuls VGO fylke-grain
+      items Terje's decision unblocks (urb-agents #2819, 2026-12-21). See
+      PLAN-udir-vgo-fylke-grain-decision.md.
+      Per-source indicator relation for `udir-fravar-vgo` (Utdanningsdirektoratet). One row per
+      (region_code, year, fravaerstype, measure) — two independent dimensions folded into
+      contents_code, like the long shape its kommune-grain sibling udir-fravar already uses.
+      🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. Decode
+      codes through meta_dimensions filtered to source_id=udir-fravar-vgo.
+    columns:
+      - name: source_id
+        description: "Atlas catalogue id for this ingest — always udir-fravar-vgo."
+      - name: region_code
+        description: "Udir's own 2-digit fylke code, or \"25\" for \"Utlandet\" (schools abroad), which — unlike the EUV-family siblings' Utlandet sentinel — carries real, non-suppressed data here."
+      - name: fylke_nr
+        description: "Two-digit fylke code, resolved via an is_active=true join against dim_fylke. NULL for \"Utlandet\" (region_code \"25\")."
+      - name: region_name
+        description: "Fylke name from dim_fylke, same is_active join as fylke_nr — NULL exactly when fylke_nr is NULL."
+      - name: year
+        description: "School year code from Udir's own TidID dimension (e.g. 202606 = 2025-26). Full available history is ingested (13 years), not latest-year-only."
+      - name: contents_code
+        description: "Atlas-normalised variable code: fixed prefix `udir_fravar_vgo__` joined with a fraværstype slug (vitnemal/totalt) and a measure slug (median_dager/median_timer/snitt_dager/snitt_timer/antall_elever) — the same measure vocabulary as the kommune-grain sibling udir-fravar."
+      - name: contents_label
+        description: "Human-readable \"<fraværstype>: <measure>\" label, built from the API's own verbatim text for both dimensions."
+      - name: value
+        description: "The measure's value for this fylke/year/fravaerstype/measure slice. NULL when Udir suppressed the cell (its own marker, the literal character \"*\")."
+      - name: updated_at
+        description: "Timestamp when the row was last written by ingest (from raw.loaded_at)."
+
   - name: mart_indicators__lottstift_momskompensasjon
     meta:
       title: "Momskompensasjon for frivillige organisasjoner"

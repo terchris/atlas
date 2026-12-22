@@ -192,12 +192,13 @@ same source_id, and through the ref_* lists above where one exists.
     indicators__ssb_10826 indicators__ssb_12063 indicators__ssb_12131
     indicators__ssb_12132 indicators__ssb_12292 indicators__ssb_12451
     indicators__ssb_12891 indicators__ssb_12944 indicators__ssb_13995
-  udir (8):
+  udir (9):
     indicators__udir_elevundersokelsen_mobbing
     indicators__udir_elevundersokelsen_mobbing_vgo
     indicators__udir_elevundersokelsen_stotte_hjemmefra
     indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo indicators__udir_fravar
-    indicators__udir_gsi indicators__udir_nasjonale_prover indicators__udir_sluttet_vgs
+    indicators__udir_fravar_vgo indicators__udir_gsi indicators__udir_nasjonale_prover
+    indicators__udir_sluttet_vgs
 
 REFERENCE:
   dim_kommune                  the municipality dimension. Keeps SSB''s 9999
@@ -2839,6 +2840,29 @@ COMMENT ON COLUMN api_v1.indicators__udir_fravar.contents_code IS 'Atlas-normali
 COMMENT ON COLUMN api_v1.indicators__udir_fravar.contents_label IS 'The real measure label, verbatim from the API (Median dager/Median timer/Snitt dager/Snitt timer/Antall elever).';
 COMMENT ON COLUMN api_v1.indicators__udir_fravar.value IS 'The measure''s value for this region/year slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
 COMMENT ON COLUMN api_v1.indicators__udir_fravar.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
+
+-- indicators__udir_fravar_vgo  ←  marts.mart_indicators__udir_fravar_vgo
+CREATE OR REPLACE VIEW api_v1.indicators__udir_fravar_vgo AS SELECT * FROM marts.mart_indicators__udir_fravar_vgo;
+COMMENT ON VIEW api_v1.indicators__udir_fravar_vgo IS 'Per-source indicator data for Udir''s "Fravær i videregående skole" documented-absence
+statistics, FYLKE grain — at the publisher''s own grain.
+
+🔴 FYLKE GRAIN, NOT KOMMUNE — fourth and last of the four Samfunnspuls VGO fylke-grain
+items Terje''s decision unblocks (urb-agents #2819, 2026-12-21). See
+PLAN-udir-vgo-fylke-grain-decision.md.
+Per-source indicator relation for `udir-fravar-vgo` (Utdanningsdirektoratet). One row per
+(region_code, year, fravaerstype, measure) — two independent dimensions folded into
+contents_code, like the long shape its kommune-grain sibling udir-fravar already uses.
+🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. Decode
+codes through meta_dimensions filtered to source_id=udir-fravar-vgo.';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.source_id IS 'Atlas catalogue id for this ingest — always udir-fravar-vgo.';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.region_code IS 'Udir''s own 2-digit fylke code, or "25" for "Utlandet" (schools abroad), which — unlike the EUV-family siblings'' Utlandet sentinel — carries real, non-suppressed data here.';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.fylke_nr IS 'Two-digit fylke code, resolved via an is_active=true join against dim_fylke. NULL for "Utlandet" (region_code "25").';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.region_name IS 'Fylke name from dim_fylke, same is_active join as fylke_nr — NULL exactly when fylke_nr is NULL.';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.year IS 'School year code from Udir''s own TidID dimension (e.g. 202606 = 2025-26). Full available history is ingested (13 years), not latest-year-only.';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.contents_code IS 'Atlas-normalised variable code: fixed prefix `udir_fravar_vgo__` joined with a fraværstype slug (vitnemal/totalt) and a measure slug (median_dager/median_timer/snitt_dager/snitt_timer/antall_elever) — the same measure vocabulary as the kommune-grain sibling udir-fravar.';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.contents_label IS 'Human-readable "<fraværstype>: <measure>" label, built from the API''s own verbatim text for both dimensions.';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.value IS 'The measure''s value for this fylke/year/fravaerstype/measure slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
+COMMENT ON COLUMN api_v1.indicators__udir_fravar_vgo.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
 
 -- indicators__udir_gsi  ←  marts.mart_indicators__udir_gsi
 CREATE OR REPLACE VIEW api_v1.indicators__udir_gsi AS SELECT * FROM marts.mart_indicators__udir_gsi;

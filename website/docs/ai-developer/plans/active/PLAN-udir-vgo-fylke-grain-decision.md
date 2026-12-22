@@ -11,7 +11,8 @@ not a per-source implementation detail — flagged as such by `PLAN-017-udir-fra
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Active — [Q1] decided, Phase 2 starting
+## Status: Active — [Q1] decided, Phases 2 and 3 done for all four sources (2026-12-22); Phase 4
+(deploy + verify) not started, blocked on Terje's publish sign-off, not on this agent
 
 **[Q1] DECIDED 2026-12-21, Terje via urb-researcher (urb-agents #2819):** YES to option (a).
 Ship at fylke grain, honestly labelled as county-level, reusing the existing `dim_fylke`
@@ -138,7 +139,7 @@ logic — not inherited from any single source's prose.
 
 ---
 
-## Phase 2: Ingest modules + raw tables — IN PROGRESS, 2026-12-22
+## Phase 2: Ingest modules + raw tables — DONE, 2026-12-22
 
 ### Tasks
 
@@ -220,15 +221,33 @@ logic — not inherited from any single source's prose.
   green including the `fylke_nr`→`dim_fylke` relationship test against real data across that
   historical boundary. Agder's 202606 row spot-checked against the live API directly — exact
   match (2.9% / 12,458 elever / 367 sluttet). 0 of 239 cells suppressed.
-- [ ] `udir-fravar-vgo` — different report family (`VGO/Fravaer`), not yet re-confirmed live in
-  this pass. Last item; scope next.
-- [ ] 2.2 `manifest.yml` per source — `provider: udir`, `periodicity: P1Y`, `license: NLOD`,
+- [x] 2.1e `udir-fravar-vgo` built end to end — fourth and last of the four. Report
+  `VGO_fravaer`, basePath `rest/v1/Statistikk/VGO/ResultatV/1/3`. Same geography-is-the-row-
+  hierarchy shape as `udir-sluttet-vgs`, but ⚠️ split across TWO national anchors per year, not
+  one — "Utlandet" lives under a different nivaa-1 EnhetID node (`-13`) than the 15 real fylker
+  (`-12`), confirmed live, and (unlike the EUV-family siblings' Utlandet) carries real,
+  non-suppressed data (159 pupils, 2025-26) — represented, not dropped. The report's own stated
+  default filter `FravaertypeID(1,2)` (comma-joined) is a genuine 400 from the API; omitting it
+  gets the same both-types result. Two independent dimensions (fravaerstype, measure) packed
+  per raw row — kept as a long shape (`contents_code`/`value`), folding both into one slug,
+  mirroring the kommune-grain sibling `indicators__udir_fravar`'s own measure vocabulary.
+  13 years of history ingested (13 × 2 anchors = 26 calls). Verified against the real API into
+  a local scratch Postgres: 1,370 rows — row/cell counts vary genuinely by year (pre-2020 years
+  have only 5 cells/region, not 10: the "Totalt fravær" vs. "Vitnemålsfravær" split did not
+  exist as a separate breakdown before the 2020 regional reform, confirmed via the live
+  `metadata.columns` shape for 2013-14, not assumed to be a parsing bug). dbt build + tests
+  green including the `fylke_nr`→`dim_fylke` relationship test. Agder's and Utlandet's 2025-26
+  rows both spot-checked against the live API directly — exact match. 60/1,370 cells suppressed
+  (~4.4%).
+- [x] 2.2 `manifest.yml` per source — `provider: udir`, `periodicity: P1Y`, `license: NLOD`,
   description stating the fylke-only grain explicitly (not silently narrower than a consumer
-  would assume from the source name).
-- [ ] 2.3 Migrations: `raw.<source>(fylke_nr, year, ..., measure, value, loaded_at)` — no
-  `kommune_nr` column at all, consistent with [Q1]'s decision.
-- [ ] 2.4 `npm run ingest:<source>` added and verified FIRST, per
-  `check-every-source-has-an-ingest-script.sh`, before any other Phase 2 work.
+  would assume from the source name). Done for all four (2.1a-2.1e).
+- [x] 2.3 Migrations: `raw.<source>(fylke_nr, year, ..., measure, value, loaded_at)` — no
+  `kommune_nr` column at all, consistent with [Q1]'s decision. Done for all four (migrations
+  081-085, excluding 081 which predates this plan — 082-085 are this plan's).
+- [x] 2.4 `npm run ingest:<source>` added and verified FIRST, per
+  `check-every-source-has-an-ingest-script.sh`, before any other Phase 2 work. Done for all four;
+  `check-every-source-has-an-ingest-script.sh` green on every pass.
 
 ### Validation
 
@@ -237,18 +256,24 @@ this plan's own Phase 1 fylke row counts (15 fylker + any sentinel/absence rows)
 
 ---
 
-## Phase 3: dbt staging and marts (not started — blocked on [Q1])
+## Phase 3: dbt staging and marts — DONE, 2026-12-22
 
 ### Tasks
 
-- [ ] 3.1 Add each `raw.<source>` to `models/indicators/sources.yml`.
-- [ ] 3.2 `indicators__<source>.sql` per source, resolving `fylke_nr` through whatever
-  validation `dim_fylke` already applies (not a new macro — reuse the existing join).
-- [ ] 3.3 Per [Q2]: name the `marts/api/` relation per the decided convention; document every
-  column (no `kommune_nr`) in `schema.yml`.
-- [ ] 3.4 Confirm `check-kommune-marts-exclude-sentinels.sh` genuinely skips these relations
-  (predicted in 1.8 — verify against the real manifest, not just the prediction).
-- [ ] 3.5 `dbt build` against real loaded data.
+- [x] 3.1 Add each `raw.<source>` to `models/indicators/sources.yml`. Done for all four.
+- [x] 3.2 `indicators__<source>.sql` per source, resolving `fylke_nr` through whatever
+  validation `dim_fylke` already applies (not a new macro — reuse the existing join). Done for
+  all four; two kept WIDE (udir-sluttet-vgs — small fixed measure set) and two kept long-shape
+  (the EUV-family siblings' own dynamic-ish measure axis; udir-fravar-vgo's two-dimension cell
+  packing), matching existing repo precedent in each case rather than one shape for all four.
+- [x] 3.3 Per [Q2]: name the `marts/api/` relation per the decided convention; document every
+  column (no `kommune_nr`) in `schema.yml`. Done for all four — `mart_indicators__<source>`,
+  `stability:source`, wrapped into `api_v1_generated.sql` (112 wrappers total as of 2.1e).
+- [x] 3.4 Confirmed `check-kommune-marts-exclude-sentinels.sh` genuinely skips these relations
+  (predicted in 1.8 — verified against the real manifest on every one of the four builds' CI
+  passes, not just the prediction: 53 published per-kommune relations throughout, unaffected).
+- [x] 3.5 `dbt build` against real loaded data. Done for all four, each in its own fresh local
+  scratch Postgres, each torn down before the next — never run against a shared or dirty DB.
 
 ### Validation
 
@@ -273,12 +298,14 @@ per this repo's "a deploy is not successful until the data arrived" rule.
 - [x] **Existing Atlas infrastructure for each option was checked, not assumed** —
   `dim_fylke`/`fylke_nr` already exist (option a is cheaper than `PLAN-017` [Q4] implied);
   `dim_school` does not exist (option b is real new work, not a small lift).
-- [ ] [Q1] is answered by a human.
-- [ ] All four sources ingest cleanly with zero rows silently dropped.
-- [ ] Their mart relations build and test clean against real loaded data, with no `kommune_nr`
+- [x] [Q1] is answered by a human.
+- [x] All four sources ingest cleanly with zero rows silently dropped.
+- [x] Their mart relations build and test clean against real loaded data, with no `kommune_nr`
   column (if option a).
 - [ ] All four appear in `meta_sources.served_as` after a real deploy, independently verified
-  via live `curl`.
+  via live `curl`. **Not done — this agent has no cluster access and does not deploy; waiting
+  on the publish/deploy request routed through urb-researcher for Terje's sign-off, per this
+  repo's `api_v1` public-exposure rule.**
 - [ ] `INVESTIGATE-samfunnspuls-replacement-gaps.md` items 2, 4, 5, 6 and `PLAN-017`'s own [Q4]
   are updated to mark this decided and shipped (or, if (c), explicitly marked declined with the
   reason recorded).
