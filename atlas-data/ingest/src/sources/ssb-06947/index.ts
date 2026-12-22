@@ -51,10 +51,13 @@ export async function run(): Promise<Ssb06947Summary> {
     const started = Date.now();
 
     // ContentsCode and Tid marked elimination=false — explicit filters required.
+    // 🔵 Tid:"*" — full history. 20 years x 1036 regions x 5 ContentsCode =
+    // ~104k cells, under PxWebAPI v2's ~800k/request budget. Same technique
+    // as ssb-crime-tables. urb-agents #2818.
     const resp = await fetchPxTableData({
       tableId: TABLE_ID,
       lang: "no",
-      filters: { Tid: "TOP(1)", ContentsCode: "*", Region: "*" },
+      filters: { Tid: "*", ContentsCode: "*", Region: "*" },
     });
 
     const pxRows = parseJsonStat2(resp);

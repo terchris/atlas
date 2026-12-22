@@ -59,7 +59,18 @@ export async function run(): Promise<Ssb12944Summary> {
     logger.info("source.start", { source_id: SOURCE_ID, table_id: TABLE_ID });
     const started = Date.now();
 
-    const resp = await fetchPxTableData({ tableId: TABLE_ID, lang: "no" });
+    // 🔵 Tid:"*" — full history. Omitting Tid entirely (as this used to) is
+    // NOT equivalent to Tid:"*" for this table: measured live 2026-12-22,
+    // SSB still defaults an omitted Tid to one period here, unlike the
+    // "complete cartesian product" default this file's own docstring
+    // describes for dimensions generally. Must be explicit. 12 periods x
+    // 1036 regions x 6 Alder x 2 ContentsCode = ~149k cells, under PxWebAPI
+    // v2's ~800k/request budget. urb-agents #2818.
+    const resp = await fetchPxTableData({
+      tableId: TABLE_ID,
+      lang: "no",
+      filters: { Tid: "*", Region: "*", Alder: "*", ContentsCode: "*" },
+    });
     const pxRows = parseJsonStat2(resp);
     const rows = pxRows.map(toRow);
 
