@@ -9,8 +9,18 @@ mdx:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Active, started 2026-11-08. R1 merged (#569); deploy requested (urb-agents #2102), not
-yet verified by imac. R2–R6 not started.
+## Status: Active, started 2026-11-08. Checked live 2026-12-22, prompted by starting R2 — this
+whole status line was stale: **all six phases merged and were verified live on #2102/#2113's
+chain back on 2026-11-08** (R1 #569, R2 #575, R3 #576, R4 #577, R5 #578, R6 #580). Re-verified
+row counts today: R2 5,112, R3 3,382, R4 357/15, R5 2,605,555 — all healthy.
+
+⚠️ **R1 has regressed since**: `brreg_enhet` AND `brreg_underenhet` both answer `count=exact` as
+**0 rows** right now, along with three downstream NGO models (`kommune_ngo_summary`,
+`kommune_ngo_totals`, `ngo_chapter_registry_match`). `brreg_enhet` was confirmed populated as
+recently as the 2026-11-08 verification on #2102. Everything else checked in the same pass is
+healthy, so this isn't a general outage — it's scoped to the Brreg pipeline. No cluster access
+to find root cause from here; escalated as **urb-agents #2837**, addressed to ops-dev. This plan
+cannot move to `completed/` until that's resolved and reverified.
 
 **Goal**: `atlas-scraper` (`terchris/atlas-scraper`, building API v2 for the new rodekors.no)
 currently fetches six datasets directly from their upstreams instead of through Atlas, because
@@ -100,20 +110,29 @@ the scope correction posted to #2099, 2026-11-08). Only 1.4–1.8 were real work
       (`check-kommune-marts-exclude-sentinels.sh`, `check-inventory-depends-on.sh`,
       `check-lineage-is-current.sh`/catalogue drift) and were fixed, not worked around.
 - [x] 1.8 PR #569 merged. Deploy requested: urb-agents #2102, naming `api_v1.brreg_underenhet` and
-      an expected ~867,024 rows. **Not yet verified by imac** — this phase isn't done until that
-      comes back.
+      an expected ~867,024 rows. Verified live by imac on #2102, 2026-11-08 (real row returned,
+      organisasjonsnummer 936815898).
+- [ ] 1.9 **Regressed, found 2026-12-22**: `brreg_underenhet` now answers 0 rows, along with its
+      sibling `brreg_enhet` and three downstream NGO models — see this plan's Status line and
+      urb-agents #2837 (open, addressed to ops-dev). R1 — and this whole plan — can't move to
+      `completed/` until #2837 resolves and the live count is reverified.
 
-## Phase R2: Posten Bring's postcode register with categories (`bring_postnummer`)
+## Phase R2: Posten Bring's postcode register with categories (`bring_postnummer`) — DONE
 
 **Upstream**: Posten Bring `postnummerregister-ansi.txt`. **Licence**: NLOD 2.0.
 
-- [ ] 2.1 Resolve the postcode-count mismatch question with Terje before or alongside building (not
-      a hard blocker — can serve both `dim_postnummer` and the new table and let the mismatch be
-      visible, then correct whichever is wrong once he answers).
-- [ ] 2.2 Ingest source, raw table, dagster asset, dbt model, `api_v1` relation, `meta_sources`
-      entry — same shape as Phase R1's tasks 1.1–1.6, fields: `postnummer`, `poststed`,
-      `kommune_nr`, `kommune_navn`, `kategori` (G/P/B/S/F), file date.
-- [ ] 2.3 Tests + PR + deploy + verify + report, same as R1.
+- [x] 2.1 Resolved — see `atlas-data/migrations/075_raw_bring_postnummer.sql`'s header: the 13/3
+      mismatch is ordinary seed-vs-live drift (checked by name: MESNALI, LALM, NYKIRKE, STORFOSNA
+      and others are real, plausible rural postnummer), not a data defect in either source. Served
+      separately from `dim_postnummer` rather than replacing it, per the plan's own reasoning.
+- [x] 2.2 Ingest source (`bring-postnummer`), raw table, dagster asset, dbt model
+      (`dim_bring_postnummer`), `api_v1` relation (`mart_bring_postnummer`), `meta_sources` entry —
+      all shipped.
+- [x] 2.3 PR #575, merged 2026-11-08. Verified live 2026-12-22 (re-confirmed, not assumed from the
+      merge alone): `GET /bring_postnummer` returns 200, 5,112 rows; `meta_sources` row shows 7
+      successful runs, `last_ingested_at` 2026-12-20, `served_as: ["bring_postnummer"]`,
+      `downstream_model_count: 3`. This phase is complete — the "R2–R6 not started" status line
+      above was stale.
 
 ## Phase R3: Postcode areas (`kartverket_postnummeromrade`)
 
