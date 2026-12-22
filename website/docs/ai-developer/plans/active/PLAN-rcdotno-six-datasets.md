@@ -10,7 +10,10 @@ mdx:
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
 ## Status: Active, started 2026-11-08. R1 merged (#569); deploy requested (urb-agents #2102), not
-yet verified by imac. R2–R6 not started.
+yet verified by imac. **R2 merged (#575) and live** — this line was stale, found while checking
+whether to start R2 (2026-12-22): `api_v1.bring_postnummer` already answers 200 with 5,112 rows,
+`meta_sources` shows 7 successful runs, last ingest 2026-12-20, `served_as: ["bring_postnummer"]`.
+R3–R6 not started.
 
 **Goal**: `atlas-scraper` (`terchris/atlas-scraper`, building API v2 for the new rodekors.no)
 currently fetches six datasets directly from their upstreams instead of through Atlas, because
@@ -103,17 +106,22 @@ the scope correction posted to #2099, 2026-11-08). Only 1.4–1.8 were real work
       an expected ~867,024 rows. **Not yet verified by imac** — this phase isn't done until that
       comes back.
 
-## Phase R2: Posten Bring's postcode register with categories (`bring_postnummer`)
+## Phase R2: Posten Bring's postcode register with categories (`bring_postnummer`) — DONE
 
 **Upstream**: Posten Bring `postnummerregister-ansi.txt`. **Licence**: NLOD 2.0.
 
-- [ ] 2.1 Resolve the postcode-count mismatch question with Terje before or alongside building (not
-      a hard blocker — can serve both `dim_postnummer` and the new table and let the mismatch be
-      visible, then correct whichever is wrong once he answers).
-- [ ] 2.2 Ingest source, raw table, dagster asset, dbt model, `api_v1` relation, `meta_sources`
-      entry — same shape as Phase R1's tasks 1.1–1.6, fields: `postnummer`, `poststed`,
-      `kommune_nr`, `kommune_navn`, `kategori` (G/P/B/S/F), file date.
-- [ ] 2.3 Tests + PR + deploy + verify + report, same as R1.
+- [x] 2.1 Resolved — see `atlas-data/migrations/075_raw_bring_postnummer.sql`'s header: the 13/3
+      mismatch is ordinary seed-vs-live drift (checked by name: MESNALI, LALM, NYKIRKE, STORFOSNA
+      and others are real, plausible rural postnummer), not a data defect in either source. Served
+      separately from `dim_postnummer` rather than replacing it, per the plan's own reasoning.
+- [x] 2.2 Ingest source (`bring-postnummer`), raw table, dagster asset, dbt model
+      (`dim_bring_postnummer`), `api_v1` relation (`mart_bring_postnummer`), `meta_sources` entry —
+      all shipped.
+- [x] 2.3 PR #575, merged 2026-11-08. Verified live 2026-12-22 (re-confirmed, not assumed from the
+      merge alone): `GET /bring_postnummer` returns 200, 5,112 rows; `meta_sources` row shows 7
+      successful runs, `last_ingested_at` 2026-12-20, `served_as: ["bring_postnummer"]`,
+      `downstream_model_count: 3`. This phase is complete — the "R2–R6 not started" status line
+      above was stale.
 
 ## Phase R3: Postcode areas (`kartverket_postnummeromrade`)
 
