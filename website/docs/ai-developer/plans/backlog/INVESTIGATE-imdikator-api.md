@@ -76,6 +76,34 @@ IMDi indicators as missing, counting "IMDi (2)" among 15 ungraphed Samfunnspuls 
 `arkiv.imdi.no/statistikk/`, driven its UI, and captured the actual XHR/fetch calls it makes. That
 is the next concrete step, not more static analysis.
 
+**2026-12-22, attempted with a real headless browser (Playwright/Chromium) — blocked before any
+JS runs.** `arkiv.imdi.no` now returns **403 on every path, including `/`**, with a static
+58-byte IIS body: `"You do not have permission to view this directory or page."` — not a
+Cloudflare bot challenge (`cf-cache-status: DYNAMIC`, the request reached origin; the body is a
+plain short string, not the multi-KB JS challenge page Cloudflare serves when it blocks a client).
+Measured from this machine:
+
+- `curl` with no UA, `curl` with a real Chrome UA, and Playwright/Chromium with a real browser
+  engine all get the identical 403 — ruling out simple UA-based bot detection.
+- `www.imdi.no` (the main site, different host) answers 200 from the same network at the same
+  time — ruling out a general network/outbound/geo problem with this machine.
+- The backend API host itself, `app-simapi-prod.azurewebsites.net`, answers **404** (not 403, not
+  a connection failure) at `/` and `/swagger/index.html` — the API host is alive and reachable;
+  only the `arkiv.imdi.no` frontend rejects the request, and it rejects it identically at the
+  root, before any app code or IIS directory listing is in play.
+- The response carries Azure App Service routing cookies (`x-ms-routing-name`, `ARRAffinity`),
+  consistent with an Azure App Service **IP/network access restriction** (IIS 403.6-shaped
+  response) rather than an application-level permission check.
+
+This is a change from this file's 2026-10-01 note that the page was "currently updated — data as
+recent as January 2025 was seen on the page" — something tightened access to this host between
+then and now. ⚠️ **[Q2]'s headless-browser step is blocked on network access, not tooling** —
+Playwright works, chromium is installed, and nothing short of being on an allowlisted network (or
+IMDi relaxing the restriction) will get a response to inspect. This re-scopes the investigation:
+it is no longer "drive the UI and capture the traffic", it is "find out whether `arkiv.imdi.no` is
+meant to be public at all anymore, and if so, from where" — a question for IMDi, not something
+this agent can resolve by trying harder with the same tool.
+
 ---
 
 ## Options
