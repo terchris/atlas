@@ -1,0 +1,102 @@
+# Hand-authored catalogue metadata for Udir's Elevundersøkelsen "mobbing"
+# (bullying) indicator, videregående skole (VGO) Vg1.
+# Ingest runs do not modify this file.
+
+source_id: udir-elevundersokelsen-mobbing-vgo
+upstream_id: VGO_EUV_mobbing
+upstream_url: https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/
+upstream_landing_page: https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/
+upstream_title: "Elevundersøkelsen - mobbing, videregående (EUV)"
+description: |
+  Udir (Utdanningsdirektoratet) runs Elevundersøkelsen, an annual nationwide pupil survey on the
+  school learning environment. Atlas ingests its "mobbing" (bullying) indicator and the three
+  underlying survey questions, for Vg1 (videregående trinn 1) pupils only, PER FYLKE, per school
+  year.
+
+  🔴 FYLKE GRAIN, NOT KOMMUNE — same reason and same decision as the sibling source
+  `udir-elevundersokelsen-stotte-hjemmefra-vgo`: Udir's own VGO EnhetID hierarchy resolves no
+  lower than fylke (Nasjonalt → Fylke → Enhet/school), because videregående skoler are organised
+  and owned by fylkeskommune in Norway. Decided by Terje, urb-agents #2819, 2026-12-21. See
+  `PLAN-udir-vgo-fylke-grain-decision.md`.
+
+  Reached via the same real, Swagger-documented "USS — Udirs StatistikkSystem" API
+  (`statistikkportalen.udir.no/api/rapportering`) the grunnskole sibling
+  (`udir-elevundersokelsen-mobbing`) uses, a different report (`VGO_EUV_mobbing` instead of
+  `GSK_EUG_mobbing`) in the same indicator family. This report has no `SpoersmaalID` filter at
+  all — the indicator plus its 3 questions all arrive in a single call's row hierarchy, unlike
+  the støtte-hjemmefra sibling which must pin one `SpoersmaalID`. v1 scope is Vg1 only (no grade
+  axis, unlike the grunnskole sibling's 7th/10th pair) — matching exactly what the Samfunnspuls
+  gap list asks for.
+
+  ⚠️ Found while building this source: `radSti` never expands geography in this API — it only
+  expands the indicator/question row hierarchy. An anchored radSti against a pinned fylke's own
+  EnhetID returns zero rows; the correct value is always the literal `*.*`. Confirmed against a
+  known-good control (the already-shipped kommune-grain `udir-elevundersokelsen-mobbing`, which
+  also returned zero rows with an anchored radSti) before concluding this report's own data was
+  fine.
+publisher: Utdanningsdirektoratet
+license: NLOD
+license_url: https://data.norge.no/nlod/no/2.0
+periodicity: P1Y
+eu_theme: EDUC
+attribution: "Kilde: Utdanningsdirektoratet, Elevundersøkelsen"
+
+tags:
+  provider: udir
+  topic: education
+  geo: fylke
+  cadence: annual
+
+dimensions:
+  - code: region_code
+    meaning: Udir's own EnhetID.kode for a fylke-level node (nivaa 2)
+    value_format: "2-digit fylke code, e.g. \"42\" (Agder); one value, \"25\" (\"Utlandet\"), is a geography sentinel, not a real fylke"
+    notes: >
+      Confirmed live 2026-12-22: 16 nivaa-2 nodes, 15 real fylker plus "Utlandet" (this report's
+      own internal EnhetID for it is -34; ids are per-report, not reused across reports). Checked
+      against the real dim_fylke contents: "25" does not match any fylke_nr there today, active
+      or historical (that range is 01-20/30/38/54) — no actual collision. The indicators model
+      still resolves fylke_nr via an is_active=true join as a defensive habit, so "Utlandet"
+      correctly resolves to a null fylke_nr rather than ever risking a dead fylke's figures if a
+      future report reuses a legacy code. See the raw migration's header comment.
+  - code: year
+    meaning: School year code from Udir's own TidID dimension, discovered dynamically
+    value_format: "6-digit integer, e.g. 202612 = school year 2026-27"
+    notes: Full available history ingested (6 years confirmed live), not latest-year-only.
+  - code: measure
+    meaning: Stable identifier for the indicator or survey question this row's value answers
+    value_format: "Udir's own code, e.g. EUIndeks_1398 (the composite 'Mobbing på skolen' indicator) or EUSpoersmaal_Q11811/Q11824/Q11816 (the three underlying questions)"
+    notes: Same convention as every other Elevundersøkelsen source here — a stable API-provided code, not a constructed string.
+  - code: measure_label
+    meaning: The real Norwegian survey question or indicator text, verbatim from the API
+    value_format: free text
+    notes: Kept alongside measure because the literal question wording carries real meaning here.
+  - code: value
+    meaning: Percentage of Vg1 pupils reporting bullying, for this fylke/year/measure slice
+    value_format: "Percentage (Udir's own response labels this column \"Andel mobbet\" — percentage bullied), Norwegian decimal comma in the raw API text, parsed to a plain number"
+    notes: >
+      NULL when Udir itself suppressed the cell (its own marker, the literal character '*').
+      Same unit as the grunnskole sibling (`udir-elevundersokelsen-mobbing`) — unlike the
+      støtte-hjemmefra VGO sibling, which is a 1-5 average, not a percentage. Checked per-source
+      rather than assumed.
+
+lifecycle: stable
+time_coverage:
+  start: null
+  end: null
+keywords:
+  - elevundersokelsen
+  - mobbing
+  - bullying
+  - school-environment
+  - videregaende
+  - vgo
+  - fylke
+suggested_joins: []
+methodology_notes: |
+  Elevundersøkelsen is Udir's annual nationwide survey of pupils' school and learning environment.
+  This source covers the "mobbing" (bullying) indicator family for Vg1 pupils, fylke grain — the
+  VGO counterpart to `udir-elevundersokelsen-mobbing` (grunnskole, kommune grain). Small-cell
+  suppression applies (Udir's own marker, the literal character *). Fylke-level figures are far
+  less small-cell-prone than kommune-level (15 fylker, each a large population) — not flagged
+  `sensitive` unless real suppression rates say otherwise.

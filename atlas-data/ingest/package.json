@@ -84,6 +84,7 @@
     "ingest:ssb-klass-fylker": "tsx --env-file-if-exists=.env src/sources/ssb-klass-fylker/index.ts",
     "ingest:ssb-klass-kommuner": "tsx --env-file-if-exists=.env src/sources/ssb-klass-kommuner/index.ts",
     "ingest:udir-elevundersokelsen-mobbing": "tsx --env-file-if-exists=.env src/sources/udir-elevundersokelsen-mobbing/index.ts",
+    "ingest:udir-elevundersokelsen-mobbing-vgo": "tsx --env-file-if-exists=.env src/sources/udir-elevundersokelsen-mobbing-vgo/index.ts",
     "ingest:udir-elevundersokelsen-stotte-hjemmefra": "tsx --env-file-if-exists=.env src/sources/udir-elevundersokelsen-stotte-hjemmefra/index.ts",
     "ingest:udir-elevundersokelsen-stotte-hjemmefra-vgo": "tsx --env-file-if-exists=.env src/sources/udir-elevundersokelsen-stotte-hjemmefra-vgo/index.ts",
     "ingest:udir-fravar": "tsx --env-file-if-exists=.env src/sources/udir-fravar/index.ts",

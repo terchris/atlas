@@ -192,8 +192,9 @@ same source_id, and through the ref_* lists above where one exists.
     indicators__ssb_10826 indicators__ssb_12063 indicators__ssb_12131
     indicators__ssb_12132 indicators__ssb_12292 indicators__ssb_12451
     indicators__ssb_12891 indicators__ssb_12944 indicators__ssb_13995
-  udir (6):
+  udir (7):
     indicators__udir_elevundersokelsen_mobbing
+    indicators__udir_elevundersokelsen_mobbing_vgo
     indicators__udir_elevundersokelsen_stotte_hjemmefra
     indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo indicators__udir_fravar
     indicators__udir_gsi indicators__udir_nasjonale_prover
@@ -2744,6 +2745,29 @@ COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.contents_cod
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.contents_label IS 'The real Norwegian survey question or indicator text, verbatim from the API.';
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.value IS 'Percentage of surveyed pupils for this slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
+
+-- indicators__udir_elevundersokelsen_mobbing_vgo  ←  marts.mart_indicators__udir_elevundersokelsen_mobbing_vgo
+CREATE OR REPLACE VIEW api_v1.indicators__udir_elevundersokelsen_mobbing_vgo AS SELECT * FROM marts.mart_indicators__udir_elevundersokelsen_mobbing_vgo;
+COMMENT ON VIEW api_v1.indicators__udir_elevundersokelsen_mobbing_vgo IS 'Per-source indicator data for Udir''s "mobbing" Elevundersøkelsen, videregående skole (VGO)
+Vg1, FYLKE grain — at the publisher''s own grain.
+
+🔴 FYLKE GRAIN, NOT KOMMUNE — same reason as the støtte-hjemmefra VGO sibling. No
+kommune_nr column at all. Decided by Terje, urb-agents #2819, 2026-12-21. See
+PLAN-udir-vgo-fylke-grain-decision.md.
+Per-source indicator relation for `udir-elevundersokelsen-mobbing-vgo`
+(Utdanningsdirektoratet), published at the grain the publisher actually uses rather than
+flattened into the cross-source views. One row per (region_code, year, measure).
+🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. Decode
+codes through meta_dimensions filtered to source_id=udir-elevundersokelsen-mobbing-vgo.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.source_id IS 'Atlas catalogue id for this ingest — always udir-elevundersokelsen-mobbing-vgo.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.region_code IS 'Udir''s own EnhetID.kode for a fylke-level node, verbatim. One value, "25", is the "Utlandet" sentinel, not a real fylke.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.fylke_nr IS 'Two-digit fylke code, resolved via an is_active=true join against dim_fylke. NULL for "Utlandet" (region_code "25") — that code does not match any fylke_nr in dim_fylke today, active or historical; the is_active filter is a defensive habit, not a fix for a collision here.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.region_name IS 'Fylke name from dim_fylke, same is_active join as fylke_nr — NULL exactly when fylke_nr is NULL.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.year IS 'School year code from Udir''s own TidID dimension (e.g. 202612 = 2026-27). Full available history is ingested, not latest-year-only.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.contents_code IS 'Atlas-normalised variable code: fixed prefix `udir_elevundersokelsen_mobbing_vgo__` joined with Udir''s own stable measure code (e.g. EUIndeks_1398, EUSpoersmaal_Q11811).';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.contents_label IS 'The real Norwegian survey question or indicator text, verbatim from the API.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.value IS 'Percentage of Vg1 pupils reporting bullying ("Andel mobbet") for this slice. NULL when Udir suppressed the cell (its own marker, the literal character "*"). Same unit as the grunnskole sibling, unlike the støtte-hjemmefra VGO sibling''s 1-5 average.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_mobbing_vgo.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
 
 -- indicators__udir_elevundersokelsen_stotte_hjemmefra  ←  marts.mart_indicators__udir_elevundersokelsen_stotte_hjemmefra
 CREATE OR REPLACE VIEW api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra AS SELECT * FROM marts.mart_indicators__udir_elevundersokelsen_stotte_hjemmefra;

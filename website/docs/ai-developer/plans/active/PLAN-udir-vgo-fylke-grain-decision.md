@@ -181,7 +181,28 @@ logic — not inherited from any single source's prose.
   passed trivially without proving anything).
   **[Q4] (presentation sensitivity) answered**: 0 of 384 cells suppressed — confirms fylke
   grain is not small-cell-prone, as predicted.
-- [ ] `udir-elevundersokelsen-mobbing-vgo` — same shape as 2.1b, not yet built.
+- [x] 2.1c `udir-elevundersokelsen-mobbing-vgo` built end to end, same shape as 2.1b
+  (`VGO_EUV_mobbing`, basePath `rest/v1/Statistikk/VGO/EUV/5/5`). One real difference worth
+  recording: this report has no `SpoersmaalID` filter at all — the indicator plus its 3
+  questions arrive together from the row hierarchy, no per-question pinning needed. Its value
+  column is "Andel mobbet" (a real percentage), NOT "Snitt" like the støtte-hjemmefra VGO
+  sibling — different indicators in the same EUV family can carry different units; checked, not
+  assumed to transfer.
+  ⚠️ **Mechanical correction found while building this one**: `radSti` never expands geography
+  in this API at all — it only expands the row hierarchy (`Indikator`/`Spørsmål`). An anchored
+  radSti (e.g. `-41.*` against a pinned fylke) returns **zero rows**; the correct value is
+  always the literal `*.*`. Caught this by running a known-good control (the already-shipped
+  kommune-grain `udir-elevundersokelsen-mobbing`) with the same wrong anchored radSti — it also
+  returned zero, proving the problem was in the call, not VGO_EUV_mobbing's data. The 2.1a
+  finding above ("geography is NOT radSti-expandable... one call per fylke") is still the right
+  operational conclusion, just for this more general reason — and the already-shipped 2.1b
+  `index.ts` already used the correct `"*.*"`, so no fix needed there.
+  Verified against the real API into a local scratch Postgres: 384 rows (16 fylke nodes × 6
+  years × 4 measures), dbt build + tests green including the `fylke_nr`→`dim_fylke`
+  relationship test against real `dim_fylke` data. Agder's 202612 values spot-checked against
+  the live API directly (5.5/3.7/2.7/2.2) — exact match. 19 of 384 cells suppressed (more than
+  2.1b's 0/384 — plausible for a bullying-prevalence indicator with smaller sub-question
+  counts; not investigated further, not a blocker).
 - [ ] `udir-fravar-vgo` and `udir-sluttet-vgs` (`VGO_slutta`) — different report family
   (`VGO/Fravaer`, `VGO/SluttaV`), radSti-expandable per 1.4's finding; endpoints not yet
   re-confirmed live in this pass. Scope next.
