@@ -1,0 +1,95 @@
+# Hand-authored catalogue metadata for Udir's Elevundersøkelsen "støtte
+# hjemmefra til skolearbeidet" indicator, videregående skole (VGO) Vg1.
+# Ingest runs do not modify this file.
+
+source_id: udir-elevundersokelsen-stotte-hjemmefra-vgo
+upstream_id: VGO_EUV_indikator
+upstream_url: https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/
+upstream_landing_page: https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/
+upstream_title: "Elevundersøkelsen - indikatorer, videregående (EUV)"
+description: |
+  Udir (Utdanningsdirektoratet) runs Elevundersøkelsen, an annual nationwide pupil survey on the
+  school learning environment. Atlas ingests its "støtte hjemmefra til skolearbeidet" (support
+  from home for schoolwork) indicator and the three underlying survey questions, for Vg1
+  (videregående trinn 1) pupils only, PER FYLKE, per school year.
+
+  🔴 FYLKE GRAIN, NOT KOMMUNE. Udir's own VGO EnhetID hierarchy resolves no lower than fylke
+  (Nasjonalt → Fylke → Enhet/school) — the next tier down is individual schools, not kommuner,
+  because videregående skoler are organised and owned by fylkeskommune in Norway. Decided by
+  Terje, urb-agents #2819, 2026-12-21: ship at fylke grain rather than build a dim_school/
+  kommune crosswalk. See `PLAN-udir-vgo-fylke-grain-decision.md`. This is Atlas's first
+  fylke-primary-grain indicator relation — every other `indicators__*` relation today is keyed
+  by kommune_nr.
+
+  Reached via the same real, Swagger-documented "USS — Udirs StatistikkSystem" API
+  (`statistikkportalen.udir.no/api/rapportering`) the grunnskole sibling
+  (`udir-elevundersokelsen-stotte-hjemmefra`) uses, a different report (`VGO_EUV_indikator`
+  instead of `GSK_EUG_indikator`) in the same indicator family — same `SpoersmaalID` filter value
+  scopes the call to this one indicator plus its three questions. v1 scope is Vg1 only (no grade
+  axis, unlike the grunnskole sibling's 7th/10th pair) — matching exactly what the Samfunnspuls
+  gap list asks for.
+publisher: Utdanningsdirektoratet
+license: NLOD
+license_url: https://data.norge.no/nlod/no/2.0
+periodicity: P1Y
+eu_theme: EDUC
+attribution: "Kilde: Utdanningsdirektoratet, Elevundersøkelsen"
+
+tags:
+  provider: udir
+  topic: education
+  geo: fylke
+  cadence: annual
+
+dimensions:
+  - code: region_code
+    meaning: Udir's own EnhetID.kode for a fylke-level node (nivaa 2)
+    value_format: "2-digit fylke code, e.g. \"42\" (Agder); one value, \"25\" (\"Utlandet\"), is a geography sentinel, not a real fylke"
+    notes: >
+      Confirmed live 2026-12-22: 16 nivaa-2 nodes, 15 real fylker plus "Utlandet". Checked
+      against the real dim_fylke contents: "25" does not match any fylke_nr there today, active
+      or historical (that range is 01-20/30/38/54) — no actual collision. The indicators model
+      still resolves fylke_nr via an is_active=true join as a defensive habit, so "Utlandet"
+      correctly resolves to a null fylke_nr rather than ever risking a dead fylke's figures if a
+      future report reuses a legacy code. See the raw migration's header comment.
+  - code: year
+    meaning: School year code from Udir's own TidID dimension, discovered dynamically
+    value_format: "6-digit integer, e.g. 202612 = school year 2026-27"
+    notes: Full available history ingested (6 years confirmed live), not latest-year-only.
+  - code: measure
+    meaning: Stable identifier for the indicator or survey question this row's value answers
+    value_format: "Udir's own code, e.g. EUIndeks_1381 (the composite 'Støtte hjemmefra' indicator) or EUSpoersmaal_Q6839/Q6840/Q6841 (the three underlying questions) — same codes as the grunnskole sibling"
+    notes: Same convention as the grunnskole sibling — a stable API-provided code, not a constructed string.
+  - code: measure_label
+    meaning: The real Norwegian survey question or indicator text, verbatim from the API
+    value_format: free text
+    notes: Kept alongside measure because the literal question wording carries real meaning here.
+  - code: value
+    meaning: Average score for this fylke/year/measure slice, Vg1 pupils
+    value_format: "1-5 scale (Udir's own response confirms this column as \"Snitt\" — average — not a percentage), Norwegian decimal comma in the raw API text, parsed to a plain number"
+    notes: >
+      NULL when Udir itself suppressed the cell (its own marker, the literal character '*').
+      ⚠️ Different presentation from the grunnskole sibling's own manifest, which describes its
+      value as a percentage — confirmed live this VGO report's response explicitly labels its
+      value column "Snitt" (average). Do not assume the two are on the same scale.
+
+lifecycle: stable
+time_coverage:
+  start: null
+  end: null
+keywords:
+  - elevundersokelsen
+  - stotte-hjemmefra
+  - school-environment
+  - home-support
+  - videregaende
+  - vgo
+  - fylke
+suggested_joins: []
+methodology_notes: |
+  Elevundersøkelsen is Udir's annual nationwide survey of pupils' school and learning environment.
+  This source covers the "støtte hjemmefra til skolearbeidet" indicator family for Vg1 pupils,
+  fylke grain — the VGO counterpart to `udir-elevundersokelsen-stotte-hjemmefra` (grunnskole,
+  kommune grain). Small-cell suppression applies (Udir's own marker, the literal character *).
+  Fylke-level figures are far less small-cell-prone than kommune-level (15 fylker, each a large
+  population) — not flagged `sensitive` unless real suppression rates say otherwise.
