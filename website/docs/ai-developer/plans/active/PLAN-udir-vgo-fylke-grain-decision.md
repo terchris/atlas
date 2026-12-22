@@ -11,7 +11,14 @@ not a per-source implementation detail — flagged as such by `PLAN-017-udir-fra
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — Phase 1 complete, [Q1] needs a human decision before Phase 2 can start
+## Status: Active — [Q1] decided, Phase 2 starting
+
+**[Q1] DECIDED 2026-12-21, Terje via urb-researcher (urb-agents #2819):** YES to option (a).
+Ship at fylke grain, honestly labelled as county-level, reusing the existing `dim_fylke`
+infrastructure. Do NOT build `dim_school`/the school→kommune crosswalk for v1. Note attached to
+the decision: this settles the grain and authorises the build — the actual `api_v1` publication
+is still public exposure and needs Terje's deploy sign-off (routed through urb-researcher) once
+the four relations are built and tested.
 
 **Goal**: Decide how Atlas handles indicator data that Udir's own API only resolves to fylke
 (county), not kommune — then ship the four Samfunnspuls "Mangler i Atlas" items blocked on
@@ -131,16 +138,53 @@ logic — not inherited from any single source's prose.
 
 ---
 
-## Phase 2: Ingest modules + raw tables (not started — blocked on [Q1])
+## Phase 2: Ingest modules + raw tables — IN PROGRESS, 2026-12-22
 
-### Tasks (sketched now, scoped precisely once [Q1]/[Q2] are answered)
+### Tasks
 
-- [ ] 2.1 If (a): one new source folder per report (`udir-fravar-vgo`, `udir-elevundersokelsen-mobbing-vgo`,
-  `udir-elevundersokelsen-stotte-hjemmefra-vgo`, `udir-sluttet-vgs`), each reusing the existing
-  `statistikkportalen.udir.no` client pattern (`fetch_retry.ts` copied, same `index.ts` shape as
-  `udir-fravar`/`udir-elevundersokelsen-mobbing`). Call volume per report is cheap — 15 fylke
-  rows per year, same shape as `VGO_slutta`'s own confirmed response (1.4) — no per-school call
-  explosion the way option (b) would need.
+- [x] 2.1 Confirmed live, 2026-12-22, the exact shape for the two EUV (Elevundersøkelsen VGO)
+  reports before writing any code:
+  - `VGO_EUV_indikator` (støtte hjemmefra) → basePath `rest/v1/Statistikk/VGO/EUV/1/7`.
+    `SpoersmaalID(-37)` ("Støtte hjemmefra", `EUIndeks_1381`) is the SAME id as the GSK sibling
+    uses — scopes the call to 4 rows (indicator + 3 questions), confirmed live.
+  - `VGO_EUV_mobbing` → basePath `rest/v1/Statistikk/VGO/EUV/5/5`.
+  - Both default `TrinnID: 10` ("Videregående trinn 1" = Vg1) — exactly the grade Samfunnspuls
+    asks for; v1 scope is Vg1 only, no grade column (unlike the GSK siblings' 7th/10th pair).
+  - ⚠️ **Geography is NOT radSti-expandable on these two reports** — confirmed live:
+    `EnhetID(-12)` (the "Hele landet" node) with `radSti=-12.*` returns **zero rows**, not 15
+    fylke rows. Unlike `VGO_slutta` (1.4), these reports need `EnhetID` **pinned to one real
+    fylke id per call**, same one-call-per-region shape the GSK kommune siblings already use —
+    just 15 fylke calls instead of ~350 kommune calls. Confirmed live against Agder (`EnhetID(-41)`):
+    returns exactly the 4 expected rows, columns metadata echoing "Agder".
+  - The 15 real fylke `EnhetID` nodes are `filterVerdier.EnhetID` entries with `nivaa === 2` —
+    confirmed live, 16 such nodes, not 15: the 16th is `kode: "25"`, `navn: "Utlandet"`, a
+    geography sentinel at the same tree depth as the real fylker, not a 16th fylke.
+  - ⚠️ **Checked, not just suspected, for a collision between `"25"` and a historical
+    `fylke_nr`** — the first draft of this note guessed `dim_fylke` might carry 25 as an old
+    pre-2020 code and recommended an `is_active=true` join as the fix. Queried the REAL
+    `dim_fylke` contents (not assumed): its historical range is `01-20/30/38/54`; `25` matches
+    nothing there, active or historical. **No actual collision today.** The indicators model
+    still joins `dim_fylke` with `is_active = true` — kept as a defensive habit against some
+    future report reusing a legacy code that genuinely does collide, not because this one needs
+    it. Either way "Utlandet" resolves to a `null` fylke_nr (no match at all, not an excluded
+    match) — the row is still kept, region_code `"25"` and its real value intact (represent,
+    don't cover). Do **not** silently drop the Utlandet rows.
+  - 6 years of `TidID` available (`202112`–`202612`); ingesting full history (15 fylker × 6
+    years = 90 calls) from day one, not latest-year-only — see urb-agents #2818's own
+    Tid-widening audit for why starting single-period is a mistake worth not repeating.
+- [x] 2.1b `udir-elevundersokelsen-stotte-hjemmefra-vgo` built end to end: migration, ingest
+  module, indicators + api wrapper models, schema docs, `api_v1` regenerated (109 wrappers).
+  Verified against the real API into a local scratch Postgres — 384 rows (16 fylke nodes × 6
+  years × 4 measures), dbt build + tests all green, including the `fylke_nr`→`dim_fylke`
+  relationship test run against REAL `dim_fylke` data (ingested `ssb-klass-fylker` into the
+  scratch DB first — an earlier pass of this check against an empty `dim_fylke` would have
+  passed trivially without proving anything).
+  **[Q4] (presentation sensitivity) answered**: 0 of 384 cells suppressed — confirms fylke
+  grain is not small-cell-prone, as predicted.
+- [ ] `udir-elevundersokelsen-mobbing-vgo` — same shape as 2.1b, not yet built.
+- [ ] `udir-fravar-vgo` and `udir-sluttet-vgs` (`VGO_slutta`) — different report family
+  (`VGO/Fravaer`, `VGO/SluttaV`), radSti-expandable per 1.4's finding; endpoints not yet
+  re-confirmed live in this pass. Scope next.
 - [ ] 2.2 `manifest.yml` per source — `provider: udir`, `periodicity: P1Y`, `license: NLOD`,
   description stating the fylke-only grain explicitly (not silently narrower than a consumer
   would assume from the source name).

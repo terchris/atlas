@@ -192,9 +192,10 @@ same source_id, and through the ref_* lists above where one exists.
     indicators__ssb_10826 indicators__ssb_12063 indicators__ssb_12131
     indicators__ssb_12132 indicators__ssb_12292 indicators__ssb_12451
     indicators__ssb_12891 indicators__ssb_12944 indicators__ssb_13995
-  udir (5):
+  udir (6):
     indicators__udir_elevundersokelsen_mobbing
-    indicators__udir_elevundersokelsen_stotte_hjemmefra indicators__udir_fravar
+    indicators__udir_elevundersokelsen_stotte_hjemmefra
+    indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo indicators__udir_fravar
     indicators__udir_gsi indicators__udir_nasjonale_prover
 
 REFERENCE:
@@ -2766,6 +2767,31 @@ COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.con
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.contents_label IS 'The real Norwegian survey question or indicator text, verbatim from the API.';
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.value IS 'Percentage of surveyed pupils for this slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
 COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
+
+-- indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo  ←  marts.mart_indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo
+CREATE OR REPLACE VIEW api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo AS SELECT * FROM marts.mart_indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo;
+COMMENT ON VIEW api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo IS 'Per-source indicator data for Udir''s "støtte hjemmefra" Elevundersøkelsen, videregående
+skole (VGO) Vg1, FYLKE grain — at the publisher''s own grain.
+
+🔴 FYLKE GRAIN, NOT KOMMUNE. Atlas''s first fylke-primary-grain indicator relation — no
+kommune_nr column at all. Udir''s own VGO EnhetID hierarchy resolves no lower than fylke;
+decided by Terje, urb-agents #2819, 2026-12-21, to ship at this grain rather than build a
+dim_school/kommune crosswalk. See PLAN-udir-vgo-fylke-grain-decision.md.
+Per-source indicator relation for `udir-elevundersokelsen-stotte-hjemmefra-vgo`
+(Utdanningsdirektoratet), published at the grain the publisher actually uses rather than
+flattened into the cross-source views. One row per (region_code, year, measure).
+🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. Decode
+codes through meta_dimensions filtered to
+source_id=udir-elevundersokelsen-stotte-hjemmefra-vgo.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.source_id IS 'Atlas catalogue id for this ingest — always udir-elevundersokelsen-stotte-hjemmefra-vgo.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.region_code IS 'Udir''s own EnhetID.kode for a fylke-level node, verbatim. One value, "25", is the "Utlandet" sentinel, not a real fylke.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.fylke_nr IS 'Two-digit fylke code, resolved via an is_active=true join against dim_fylke. NULL for "Utlandet" (region_code "25") — that code does not match any fylke_nr in dim_fylke today, active or historical; the is_active filter is a defensive habit, not a fix for a collision here.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.region_name IS 'Fylke name from dim_fylke, same is_active join as fylke_nr — NULL exactly when fylke_nr is NULL.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.year IS 'School year code from Udir''s own TidID dimension (e.g. 202612 = 2026-27). Full available history is ingested, not latest-year-only.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.contents_code IS 'Atlas-normalised variable code: fixed prefix `udir_elevundersokelsen_stotte_hjemmefra_vgo__` joined with Udir''s own stable measure code (e.g. EUIndeks_1381, EUSpoersmaal_Q6839) — same codes as the grunnskole sibling.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.contents_label IS 'The real Norwegian survey question or indicator text, verbatim from the API.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.value IS 'Average score (1-5 scale, "Snitt") for this slice, Vg1 pupils. NULL when Udir suppressed the cell (its own marker, the literal character "*"). Different scale from the grunnskole sibling''s own percentage presentation — do not assume they transfer.';
+COMMENT ON COLUMN api_v1.indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
 
 -- indicators__udir_fravar  ←  marts.mart_indicators__udir_fravar
 CREATE OR REPLACE VIEW api_v1.indicators__udir_fravar AS SELECT * FROM marts.mart_indicators__udir_fravar;
