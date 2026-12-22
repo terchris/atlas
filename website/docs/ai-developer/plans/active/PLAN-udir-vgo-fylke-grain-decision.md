@@ -203,9 +203,25 @@ logic — not inherited from any single source's prose.
   the live API directly (5.5/3.7/2.7/2.2) — exact match. 19 of 384 cells suppressed (more than
   2.1b's 0/384 — plausible for a bullying-prevalence indicator with smaller sub-question
   counts; not investigated further, not a blocker).
-- [ ] `udir-fravar-vgo` and `udir-sluttet-vgs` (`VGO_slutta`) — different report family
-  (`VGO/Fravaer`, `VGO/SluttaV`), radSti-expandable per 1.4's finding; endpoints not yet
-  re-confirmed live in this pass. Scope next.
+- [x] 2.1d `udir-sluttet-vgs` built end to end (`VGO_slutta`, basePath
+  `rest/v1/Statistikk/VGO/SluttaV/1/2`). Re-confirmed live, not just inherited from 1.4: this
+  report's own row hierarchy IS geography (`["Nasjonalt","Fylke","Enhet"]`), so one call per
+  school year with `EnhetID` pinned to the national anchor and `radSti=-12.*` returns all 15
+  fylke rows at once — the opposite call shape from the EUV-family siblings (2.1b/2.1c), whose
+  row hierarchy is Indikator/Spørsmål instead. Kept WIDE (andel_sluttet/antall_elever/
+  antall_sluttet as separate columns), not the EUV siblings' long contents_code/value shape —
+  a small fixed measure set fits the repo's own `indicators__ssb_06083`-style convention
+  better. No "Utlandet" sentinel on this report (checked, not assumed) — pinned both
+  `VisAntallPersoner`/`VisAntallPersonerSlutta` filters on so every row carries real counts, not
+  just the percentage, per urb-agents #2100's own "count, not a rate" preference. 15 years of
+  history available (longest of any VGO source here) — ingested all of it (15 calls total).
+  Verified against the real API into a local scratch Postgres: 239 rows (varies by year — fylke
+  count itself changed across the 2020/2024 regional reforms, not a bug), dbt build + tests
+  green including the `fylke_nr`→`dim_fylke` relationship test against real data across that
+  historical boundary. Agder's 202606 row spot-checked against the live API directly — exact
+  match (2.9% / 12,458 elever / 367 sluttet). 0 of 239 cells suppressed.
+- [ ] `udir-fravar-vgo` — different report family (`VGO/Fravaer`), not yet re-confirmed live in
+  this pass. Last item; scope next.
 - [ ] 2.2 `manifest.yml` per source — `provider: udir`, `periodicity: P1Y`, `license: NLOD`,
   description stating the fylke-only grain explicitly (not silently narrower than a consumer
   would assume from the source name).
