@@ -9,11 +9,18 @@ mdx:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Active, started 2026-11-08. R1 merged (#569); deploy requested (urb-agents #2102), not
-yet verified by imac. **R2 merged (#575) and live** — this line was stale, found while checking
-whether to start R2 (2026-12-22): `api_v1.bring_postnummer` already answers 200 with 5,112 rows,
-`meta_sources` shows 7 successful runs, last ingest 2026-12-20, `served_as: ["bring_postnummer"]`.
-R3–R6 not started.
+## Status: Active, started 2026-11-08. Checked live 2026-12-22, prompted by starting R2 — this
+whole status line was stale: **all six phases merged and were verified live on #2102/#2113's
+chain back on 2026-11-08** (R1 #569, R2 #575, R3 #576, R4 #577, R5 #578, R6 #580). Re-verified
+row counts today: R2 5,112, R3 3,382, R4 357/15, R5 2,605,555 — all healthy.
+
+⚠️ **R1 has regressed since**: `brreg_enhet` AND `brreg_underenhet` both answer `count=exact` as
+**0 rows** right now, along with three downstream NGO models (`kommune_ngo_summary`,
+`kommune_ngo_totals`, `ngo_chapter_registry_match`). `brreg_enhet` was confirmed populated as
+recently as the 2026-11-08 verification on #2102. Everything else checked in the same pass is
+healthy, so this isn't a general outage — it's scoped to the Brreg pipeline. No cluster access
+to find root cause from here; escalated as **urb-agents #2837**, addressed to ops-dev. This plan
+cannot move to `completed/` until that's resolved and reverified.
 
 **Goal**: `atlas-scraper` (`terchris/atlas-scraper`, building API v2 for the new rodekors.no)
 currently fetches six datasets directly from their upstreams instead of through Atlas, because
@@ -103,8 +110,12 @@ the scope correction posted to #2099, 2026-11-08). Only 1.4–1.8 were real work
       (`check-kommune-marts-exclude-sentinels.sh`, `check-inventory-depends-on.sh`,
       `check-lineage-is-current.sh`/catalogue drift) and were fixed, not worked around.
 - [x] 1.8 PR #569 merged. Deploy requested: urb-agents #2102, naming `api_v1.brreg_underenhet` and
-      an expected ~867,024 rows. **Not yet verified by imac** — this phase isn't done until that
-      comes back.
+      an expected ~867,024 rows. Verified live by imac on #2102, 2026-11-08 (real row returned,
+      organisasjonsnummer 936815898).
+- [ ] 1.9 **Regressed, found 2026-12-22**: `brreg_underenhet` now answers 0 rows, along with its
+      sibling `brreg_enhet` and three downstream NGO models — see this plan's Status line and
+      urb-agents #2837 (open, addressed to ops-dev). R1 — and this whole plan — can't move to
+      `completed/` until #2837 resolves and the live count is reverified.
 
 ## Phase R2: Posten Bring's postcode register with categories (`bring_postnummer`) — DONE
 
