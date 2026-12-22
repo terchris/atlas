@@ -36,7 +36,10 @@ export async function run() {
     const started = Date.now();
     const resp = await fetchPxTableData({
       tableId: TABLE_ID, lang: "no",
-      filters: { Tid: "TOP(1)", ContentsCode: "*", KOKkommuneregion0000: "*" },
+      // 🔵 Tid:"*" — full history, not just the latest year. 11 years x 891
+      // regions x 49 ContentsCode = ~480k cells, under PxWebAPI v2's ~800k/
+      // request budget. Same technique as ssb-crime-tables. urb-agents #2818.
+      filters: { Tid: "*", ContentsCode: "*", KOKkommuneregion0000: "*" },
     });
     const rows = parseJsonStat2(resp).map(toRow);
     await writeNdjson(OUTPUT_PATH, rows);
