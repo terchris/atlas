@@ -116,6 +116,8 @@ indicators__udir_elevundersokelsen_stotte_hjemmefra,udir-elevundersokelsen-stott
 indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo,ssb-klass-fylker
 indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo,udir-elevundersokelsen-stotte-hjemmefra-vgo
 indicators__udir_fravar,udir-fravar
+indicators__udir_fravar_vgo,ssb-klass-fylker
+indicators__udir_fravar_vgo,udir-fravar-vgo
 indicators__udir_gsi,udir-gsi
 indicators__udir_nasjonale_prover,udir-nasjonale-prover
 indicators__udir_sluttet_vgs,ssb-klass-fylker
@@ -414,6 +416,8 @@ mart_indicators__udir_elevundersokelsen_stotte_hjemmefra,udir-elevundersokelsen-
 mart_indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo,ssb-klass-fylker
 mart_indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo,udir-elevundersokelsen-stotte-hjemmefra-vgo
 mart_indicators__udir_fravar,udir-fravar
+mart_indicators__udir_fravar_vgo,ssb-klass-fylker
+mart_indicators__udir_fravar_vgo,udir-fravar-vgo
 mart_indicators__udir_gsi,udir-gsi
 mart_indicators__udir_nasjonale_prover,udir-nasjonale-prover
 mart_indicators__udir_sluttet_vgs,ssb-klass-fylker

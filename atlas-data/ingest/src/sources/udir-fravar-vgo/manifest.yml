@@ -1,0 +1,96 @@
+# Hand-authored catalogue metadata for Udir's "Fravær i videregående
+# skole" report, per fylke, split by fraværstype.
+# Ingest runs do not modify this file.
+
+source_id: udir-fravar-vgo
+upstream_id: VGO_fravaer
+upstream_url: https://www.udir.no/tall-og-forskning/statistikk/statistikk-videregaende-skole/
+upstream_landing_page: https://www.udir.no/tall-og-forskning/statistikk/statistikk-videregaende-skole/
+upstream_title: "Fravær i videregående skole"
+description: |
+  Udir's own documented-absence statistics for videregående skole pupils — median and average
+  days/hours of absence, plus enrolled pupil count, per fylke, split by fraværstype
+  (Vitnemålsfravær/certificate-recorded absence vs. Totalt fravær/total absence). Fourth and
+  last of the four Samfunnspuls VGO fylke-grain items Terje's decision unblocks (urb-agents
+  #2819, 2026-12-21). See PLAN-udir-vgo-fylke-grain-decision.md.
+
+  🔴 FYLKE GRAIN, NOT KOMMUNE — same reason as the other three items in this group. Same
+  geography-is-the-row-hierarchy shape as `udir-sluttet-vgs`: one call per year, per national
+  anchor, bulk-fetches fylke rows via `radSti`.
+
+  ⚠️ TWO SEPARATE NATIONAL ANCHORS, not one. `EnhetID(-12)` reaches only the 15 real fylker;
+  "Utlandet" (schools abroad) lives under a different nivaa-1 node, `EnhetID(-13)`, and needs
+  its own call — same two-branch tree shape the kommune-grain sibling `udir-fravar` already
+  documented for a different report. Confirmed live: Utlandet carries real, non-suppressed data
+  (159 pupils, 2025-26) — represented here, not dropped for being awkward to reach.
+
+  ⚠️ The report's own stated default filter, `FravaertypeID(1,2)` (comma-joined), is a genuine
+  400 from the API ("Ugyldige tegn i filter") — the comma is rejected inside the filter string.
+  Omitting the filter entirely gets the same both-types result, confirmed live; this source
+  never sets it explicitly.
+
+  Requests both VisAntallPersoner and VisMaaltall on, matching the kommune-grain sibling's own
+  5-measure vocabulary (Median dager/Median timer/Snitt dager/Snitt timer/Antall elever) exactly
+  — per the standing preference for counts over rates wherever the upstream offers them
+  (urb-agents #2100), and for reusing an existing measure vocabulary over inventing a new one.
+
+  13 school years available (2014-15 through 2025-26); ingesting all of it, not a shorter
+  window, per urb-agents #2818's own Tid-widening audit.
+publisher: Utdanningsdirektoratet
+license: NLOD
+license_url: https://data.norge.no/nlod/no/2.0
+periodicity: P1Y
+eu_theme: EDUC
+attribution: "Kilde: Utdanningsdirektoratet"
+
+tags:
+  provider: udir
+  topic: education
+  geo: fylke
+  cadence: annual
+
+dimensions:
+  - code: region_code
+    meaning: Udir's own fylke code, or "25" for the "Utlandet" (schools abroad) sentinel
+    value_format: "2-digit fylke code, e.g. \"42\" (Agder); \"25\" is \"Utlandet\", not a real fylke"
+    notes: >
+      Confirmed live 2026-12-22: reached via two separate national EnhetID anchors (-12 for the
+      15 real fylker, -13 for "Utlandet" specifically) — not one call, unlike udir-sluttet-vgs.
+      Utlandet carries real, non-suppressed data every year checked.
+  - code: year
+    meaning: School year code from Udir's own TidID dimension, discovered dynamically
+    value_format: "6-digit integer, e.g. 202606 = school year 2025-26"
+    notes: Full available history ingested (13 years confirmed live), not latest-year-only.
+  - code: fravaerstype
+    meaning: Which absence definition this row's measure answers
+    value_format: "\"Vitnemålsfravær\" (certificate-recorded) or \"Totalt fravær\" (total), verbatim from the API"
+    notes: >
+      No stable upstream code for this dimension — read positionally from metadata.columns, same
+      technique the kommune-grain sibling uses for its own measure dimension, extended one level.
+  - code: measure
+    meaning: Which absence metric this row's value reports
+    value_format: "Median dager, Median timer, Snitt dager, Snitt timer, or Antall elever — same 5-measure vocabulary as the kommune-grain sibling udir-fravar"
+    notes: No stable measure code is exposed at this level, same as the kommune-grain sibling.
+  - code: value
+    meaning: The measure's value for this fylke/year/fravaerstype/measure slice
+    value_format: "Norwegian decimal comma in the raw API text, parsed to a plain number"
+    notes: NULL when Udir itself suppressed the cell (its own marker, the literal character '*').
+
+lifecycle: stable
+time_coverage:
+  start: null
+  end: null
+keywords:
+  - fravaer
+  - absence
+  - videregaende
+  - vgo
+  - fylke
+suggested_joins: []
+methodology_notes: |
+  Fravær i videregående skole is Udir's own documented-absence statistic, split by fraværstype
+  (certificate-recorded vs. total) and reported at median and average. Fylke grain — the VGO
+  counterpart to the kommune-grain `udir-fravar` (10th-grade grunnskole only; this report covers
+  all VGO trinn together). Small-cell suppression applies (Udir's own marker, the literal
+  character *), though fylke-level figures are large enough that it is expected to be rare — not
+  flagged `sensitive` unless real suppression rates say otherwise.

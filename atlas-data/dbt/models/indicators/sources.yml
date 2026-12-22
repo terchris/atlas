@@ -2256,6 +2256,61 @@ sources:
             data_type: numeric
           - name: loaded_at
             data_type: timestamp with time zone
+      - name: udir_fravar_vgo
+        description: |
+          Udir "Fravær i videregående skole" — documented-absence statistics (median/average
+          days and hours, plus participant count), per FYLKE, split by fraværstype, per school
+          year. Fourth and last of the four Samfunnspuls VGO fylke-grain items Terje's decision
+          unblocks (urb-agents #2819, 2026-12-21). See PLAN-udir-vgo-fylke-grain-decision.md.
+          ⚠️ Same geography-is-the-row-hierarchy call shape as udir_sluttet_vgs, but split across
+          TWO national anchors per year, not one — "Utlandet" (schools abroad) lives under a
+          different nivaa-1 EnhetID node than the 15 real fylker, confirmed live, and carries
+          real non-suppressed data (159 pupils, school year 2025-26) — represented here, not
+          dropped.
+          Two independent dimensions (fravaerstype, measure) packed per raw row — contents_code
+          folds both into one slug, mirroring indicators__udir_fravar's own measure vocabulary.
+          Populated by atlas-data/ingest/src/sources/udir-fravar-vgo.
+        loaded_at_field: loaded_at
+        meta:
+          ingest_cadence: weekly
+        freshness:
+          warn_after: {count: 400, period: day}
+          error_after: {count: 800, period: day}
+        columns:
+          - name: region_code
+            description: >-
+              Udir's own 2-digit fylke code, or "25" for "Utlandet" (schools abroad), which
+              carries real, non-suppressed data here — unlike the EUV-family siblings' Utlandet
+              sentinel. Checked directly for this report, not assumed from either sibling.
+            data_tests:
+              - not_null
+          - name: year
+            description: >-
+              School year code from Udir's own TidID dimension. Full available history is
+              ingested (13 years confirmed live), not latest-year-only.
+            data_tests:
+              - not_null
+          - name: fravaerstype
+            description: >-
+              Which absence definition this row answers: "Vitnemålsfravær" (certificate-recorded)
+              or "Totalt fravær" (total), verbatim from the API. No stable upstream code for this
+              dimension.
+            data_tests:
+              - not_null
+          - name: measure
+            description: >-
+              Which absence metric this row answers: Median dager, Median timer, Snitt dager,
+              Snitt timer, or Antall elever — same 5-measure vocabulary as the kommune-grain
+              sibling udir_fravar.
+            data_tests:
+              - not_null
+          - name: value
+            description: >-
+              The measure's value for this fylke/year/fravaerstype/measure slice. NULL when Udir
+              itself suppressed the cell (its own marker, the literal character "*").
+            data_type: numeric
+          - name: loaded_at
+            data_type: timestamp with time zone
       - name: lottstift_momskompensasjon
         description: |
           Lottstift momskompensasjon — annual VAT-compensation allocations to voluntary
