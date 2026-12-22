@@ -1,0 +1,95 @@
+# Hand-authored catalogue metadata for Udir's "Sluttet i løpet av året"
+# (dropped out during the school year) report, videregående skole (VGO).
+# Ingest runs do not modify this file.
+
+source_id: udir-sluttet-vgs
+upstream_id: VGO_slutta
+upstream_url: https://www.udir.no/tall-og-forskning/statistikk/statistikk-videregaende-skole/
+upstream_landing_page: https://www.udir.no/tall-og-forskning/statistikk/statistikk-videregaende-skole/
+upstream_title: "Sluttet i løpet av året, videregående"
+description: |
+  Udir's own count of videregående skole pupils who dropped out ("sluttet") during the school
+  year, per fylke, per year — the avbrudd/dropout half of the Samfunnspuls gap list. Third of
+  the four VGO fylke-grain items Terje's decision unblocks (urb-agents #2819, 2026-12-21). See
+  PLAN-udir-vgo-fylke-grain-decision.md.
+
+  🔴 FYLKE GRAIN, NOT KOMMUNE — same reason as the other three items in this group: Udir's own
+  VGO EnhetID hierarchy resolves no lower than fylke, because videregående skoler are organised
+  and owned by fylkeskommune.
+
+  ⚠️ DIFFERENT CALL SHAPE FROM THE EUV-FAMILY VGO SIBLINGS. This report's own row hierarchy
+  (`metadata.rowHierarchy`) is `["Nasjonalt","Fylke","Enhet"]` — geography itself, not an
+  indicator/question axis. So a single call per school year, with `EnhetID` pinned to the
+  national anchor and `radSti` expanding its children, returns all 15 fylke rows at once —
+  confirmed live, not assumed to transfer from the EUV reports' very different shape (which
+  need one call per fylke because THEIR row hierarchy is Indikator/Spørsmål instead).
+
+  Reports the real counts, not just the percentage: Udir's `VisAntallPersoner` and
+  `VisAntallPersonerSlutta` filters are both pinned on, so every row carries "Antall elever"
+  (enrolled count) and "Antall sluttet" (dropout count) alongside "Andel sluttet" (percentage) —
+  per the standing preference for counts over rates wherever the upstream offers them
+  (urb-agents #2100).
+
+  15 school years are available (2012-13 through 2025-26) — the longest history of any VGO
+  source here; ingesting all of it, not a shorter window, per urb-agents #2818's own
+  Tid-widening audit.
+publisher: Utdanningsdirektoratet
+license: NLOD
+license_url: https://data.norge.no/nlod/no/2.0
+periodicity: P1Y
+eu_theme: EDUC
+attribution: "Kilde: Utdanningsdirektoratet"
+
+tags:
+  provider: udir
+  topic: education
+  geo: fylke
+  cadence: annual
+
+dimensions:
+  - code: region_code
+    meaning: Udir's own fylke code for this report's Fylke-level row
+    value_format: "2-digit fylke code, e.g. \"42\" (Agder)"
+    notes: >
+      Confirmed live 2026-12-22: the national-anchor radSti expansion returns exactly the 15
+      real fylker, no "Utlandet" row — unlike the EUV-family VGO siblings, which carry an
+      "Utlandet" sentinel at the same tree depth as the real fylker. Not assumed to mirror that
+      shape; checked directly. Makes sense here: "sluttet" counts pupils enrolled in a Norwegian
+      fylkeskommune VGO, so there is no "dropped out of a VGO you were never enrolled in
+      domestically" category.
+  - code: year
+    meaning: School year code from Udir's own TidID dimension, discovered dynamically
+    value_format: "6-digit integer, e.g. 202606 = school year 2025-26"
+    notes: Full available history ingested (15 years confirmed live), not latest-year-only.
+  - code: andel_sluttet
+    meaning: Percentage of VGO pupils in this fylke/year who dropped out during the year
+    value_format: "Percentage, Norwegian decimal comma in the raw API text, parsed to a plain number"
+    notes: NULL when Udir itself suppressed the cell (its own marker, the literal character '*').
+  - code: antall_elever
+    meaning: Total enrolled VGO pupil count for this fylke/year (the denominator)
+    value_format: "Integer count. The raw API text uses a plain space as a thousands separator (confirmed by inspecting the raw bytes), stripped before parsing."
+    notes: Requested via Udir's VisAntallPersoner filter — not shown by default.
+  - code: antall_sluttet
+    meaning: Count of VGO pupils in this fylke/year who dropped out during the year (the numerator)
+    value_format: "Integer count, same thousands-separator handling as antall_elever."
+    notes: Requested via Udir's VisAntallPersonerSlutta filter — not shown by default.
+
+lifecycle: stable
+time_coverage:
+  start: null
+  end: null
+keywords:
+  - sluttet
+  - avbrudd
+  - dropout
+  - videregaende
+  - vgo
+  - fylke
+suggested_joins: []
+methodology_notes: |
+  "Sluttet i løpet av året" is Udir's own administrative count of pupils who stopped attending
+  videregående skole during the school year, distinct from completion/gjennomføring statistics
+  measured over a multi-year cohort. Fylke grain — the VGO counterpart gap item in the
+  Samfunnspuls avbrudd/dropout family. Small-cell suppression applies (Udir's own marker, the
+  literal character *), though fylke-level counts are large enough that it is expected to be
+  rare — not flagged `sensitive` unless real suppression rates say otherwise.

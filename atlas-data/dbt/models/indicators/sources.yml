@@ -2208,6 +2208,54 @@ sources:
             data_type: numeric
           - name: loaded_at
             data_type: timestamp with time zone
+      - name: udir_sluttet_vgs
+        description: |
+          Udir "Sluttet i løpet av året" — pupils who dropped out of videregående skole during
+          the school year, per FYLKE, per school year. Third of the four Samfunnspuls VGO
+          fylke-grain items Terje's decision unblocks (urb-agents #2819, 2026-12-21). See
+          PLAN-udir-vgo-fylke-grain-decision.md.
+          ⚠️ Different call shape from the EUV-family VGO siblings: this report's own row
+          hierarchy IS geography (Nasjonalt -> Fylke -> Enhet), so one call per school year,
+          with EnhetID pinned to the national anchor and radSti expanding its children, returns
+          all 15 fylke rows at once — confirmed live, not assumed to transfer from the EUV
+          reports' very different shape.
+          Carries real counts (antall_elever, antall_sluttet), not just the percentage
+          (andel_sluttet) — per the standing preference for counts over rates wherever the
+          upstream offers them (urb-agents #2100).
+          Populated by atlas-data/ingest/src/sources/udir-sluttet-vgs.
+        loaded_at_field: loaded_at
+        meta:
+          ingest_cadence: weekly
+        freshness:
+          warn_after: {count: 400, period: day}
+          error_after: {count: 800, period: day}
+        columns:
+          - name: region_code
+            description: >-
+              Udir's own 2-digit fylke code, e.g. "42" (Agder). Exactly the 15 real fylker — no
+              geography sentinel on this report, unlike its EUV-family siblings (confirmed
+              live, not assumed).
+            data_tests:
+              - not_null
+          - name: year
+            description: >-
+              School year code from Udir's own TidID dimension. Full available history is
+              ingested (15 years confirmed live), not latest-year-only.
+            data_tests:
+              - not_null
+          - name: andel_sluttet
+            description: >-
+              Percentage of VGO pupils in this fylke/year who dropped out during the year. NULL
+              when Udir itself suppressed the cell (its own marker, the literal character "*").
+            data_type: numeric
+          - name: antall_elever
+            description: Total enrolled VGO pupil count for this fylke/year (the denominator).
+            data_type: numeric
+          - name: antall_sluttet
+            description: Count of VGO pupils in this fylke/year who dropped out (the numerator).
+            data_type: numeric
+          - name: loaded_at
+            data_type: timestamp with time zone
       - name: lottstift_momskompensasjon
         description: |
           Lottstift momskompensasjon — annual VAT-compensation allocations to voluntary

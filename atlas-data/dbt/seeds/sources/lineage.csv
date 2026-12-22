@@ -118,6 +118,8 @@ indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo,udir-elevundersokelsen-s
 indicators__udir_fravar,udir-fravar
 indicators__udir_gsi,udir-gsi
 indicators__udir_nasjonale_prover,udir-nasjonale-prover
+indicators__udir_sluttet_vgs,ssb-klass-fylker
+indicators__udir_sluttet_vgs,udir-sluttet-vgs
 int_ngo_chapter_registry_match,brreg-enheter-alle
 int_ngo_chapter_registry_match,brreg-frivillige
 int_ngo_chapter_registry_match,brreg-oppdateringer
@@ -414,6 +416,8 @@ mart_indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo,udir-elevundersokel
 mart_indicators__udir_fravar,udir-fravar
 mart_indicators__udir_gsi,udir-gsi
 mart_indicators__udir_nasjonale_prover,udir-nasjonale-prover
+mart_indicators__udir_sluttet_vgs,ssb-klass-fylker
+mart_indicators__udir_sluttet_vgs,udir-sluttet-vgs
 mart_kartverket_fylke,kartverket-fylke
 mart_kartverket_kommune,kartverket-kommune
 mart_kartverket_postnummeromrade,kartverket-postnummeromrade

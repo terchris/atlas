@@ -192,12 +192,12 @@ same source_id, and through the ref_* lists above where one exists.
     indicators__ssb_10826 indicators__ssb_12063 indicators__ssb_12131
     indicators__ssb_12132 indicators__ssb_12292 indicators__ssb_12451
     indicators__ssb_12891 indicators__ssb_12944 indicators__ssb_13995
-  udir (7):
+  udir (8):
     indicators__udir_elevundersokelsen_mobbing
     indicators__udir_elevundersokelsen_mobbing_vgo
     indicators__udir_elevundersokelsen_stotte_hjemmefra
     indicators__udir_elevundersokelsen_stotte_hjemmefra_vgo indicators__udir_fravar
-    indicators__udir_gsi indicators__udir_nasjonale_prover
+    indicators__udir_gsi indicators__udir_nasjonale_prover indicators__udir_sluttet_vgs
 
 REFERENCE:
   dim_kommune                  the municipality dimension. Keeps SSB''s 9999
@@ -2887,6 +2887,29 @@ COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.contents_code IS 'Atl
 COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.contents_label IS 'The real measure label, verbatim from the API (Skalapoeng/Usikkerhet/Antall elever deltatt).';
 COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.value IS 'The measure''s value for this region/grade/subject/year slice. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
 COMMENT ON COLUMN api_v1.indicators__udir_nasjonale_prover.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
+
+-- indicators__udir_sluttet_vgs  ←  marts.mart_indicators__udir_sluttet_vgs
+CREATE OR REPLACE VIEW api_v1.indicators__udir_sluttet_vgs AS SELECT * FROM marts.mart_indicators__udir_sluttet_vgs;
+COMMENT ON VIEW api_v1.indicators__udir_sluttet_vgs IS 'Per-source indicator data for Udir''s "Sluttet i løpet av året" (VGO dropout) count, FYLKE
+grain — at the publisher''s own grain.
+
+🔴 FYLKE GRAIN, NOT KOMMUNE — third of the four Samfunnspuls VGO fylke-grain items Terje''s
+decision unblocks (urb-agents #2819, 2026-12-21). See PLAN-udir-vgo-fylke-grain-decision.md.
+Per-source indicator relation for `udir-sluttet-vgs` (Utdanningsdirektoratet). One row per
+(region_code, year). Kept WIDE (andel_sluttet/antall_elever/antall_sluttet as separate
+columns) rather than the long contents_code/value shape its EUV-family VGO siblings use —
+this report has a small, fixed set of named measures.
+🔴 stability:source — the column set here follows Utdanningsdirektoratet, not Atlas. Decode
+codes through meta_dimensions filtered to source_id=udir-sluttet-vgs.';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.source_id IS 'Atlas catalogue id for this ingest — always udir-sluttet-vgs.';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.region_code IS 'Udir''s own 2-digit fylke code, verbatim. No geography sentinel on this report, unlike its EUV-family siblings.';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.fylke_nr IS 'Two-digit fylke code, resolved via an is_active=true join against dim_fylke.';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.region_name IS 'Fylke name from dim_fylke, same is_active join as fylke_nr.';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.year IS 'School year code from Udir''s own TidID dimension (e.g. 202606 = 2025-26). Full available history is ingested (15 years), not latest-year-only.';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.andel_sluttet IS 'Percentage of VGO pupils in this fylke/year who dropped out during the year. NULL when Udir suppressed the cell (its own marker, the literal character "*").';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.antall_elever IS 'Total enrolled VGO pupil count for this fylke/year (the denominator).';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.antall_sluttet IS 'Count of VGO pupils in this fylke/year who dropped out (the numerator).';
+COMMENT ON COLUMN api_v1.indicators__udir_sluttet_vgs.updated_at IS 'Timestamp when the row was last written by ingest (from raw.loaded_at).';
 
 -- ingest_health  ←  marts.mart_ingest_health
 CREATE OR REPLACE VIEW api_v1.ingest_health AS SELECT * FROM marts.mart_ingest_health;
