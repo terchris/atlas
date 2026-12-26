@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: "010-indicator-catalogue-data-quality"
+status: backlog
+owner: atlas
+---
+
 # Plan 010: the indicator-catalogue fixes that need no decision
 
 The four items from the Samfunnspuls gap report that are unambiguous — a missing fylke key, an indicator with no values, a hidden classification hierarchy, and a population table absent from the catalogue.
@@ -5,8 +13,6 @@ The four items from the Samfunnspuls gap report that are unambiguous — a missi
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Depends on**: nothing. Deliberately carved out of
 [INVESTIGATE-samfunnspuls-replacement-gaps](INVESTIGATE-samfunnspuls-replacement-gaps.md) so it is

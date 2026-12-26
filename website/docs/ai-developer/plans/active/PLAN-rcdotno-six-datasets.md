@@ -1,6 +1,11 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: plan
+ref: rcdotno-six-datasets
+status: active
+owner: atlas
 ---
 
 # Plan: six datasets atlas-scraper needs, served from Atlas
@@ -9,7 +14,7 @@ mdx:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Active, started 2026-11-08. R1 merged (#569); deploy requested (urb-agents #2102), not
+*Status note:* started 2026-11-08. R1 merged (#569); deploy requested (urb-agents #2102), not
 yet verified by imac. R2–R6 not started.
 
 **Goal**: `atlas-scraper` (`terchris/atlas-scraper`, building API v2 for the new rodekors.no)

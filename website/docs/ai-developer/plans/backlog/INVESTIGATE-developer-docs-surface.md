@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: developer-docs-surface
+status: backlog
+owner: atlas
+---
+
 # Investigate: Developer docs surface — what `developer-atlas.helpers.no` actually serves
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide the structure, content scope, and tooling for `website/docs/developers/` — the docs surface for **external developers consuming Atlas's PostgREST API** to build their own apps (frontends, CLIs, agent integrations, mobile apps, scripts). Output is a content outline + tooling decisions (especially: how the API reference is rendered) + a versioning/deprecation policy. Not the actual content writing — that follows in a PLAN once decisions are settled.
 

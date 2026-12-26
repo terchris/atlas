@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: region-code-classification
+status: backlog
+owner: atlas
+---
+
 # PLAN: Classify SSB region codes against KLASS, instead of failing an FK against them
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — **do not write the filter before Phase 1 is measured per dataset**
+*Status note:* **do not write the filter before Phase 1 is measured per dataset**
 
 **Goal**: The 17 standing `relationships_indicators__ssb_*` warnings go to zero *honestly* — every
 region code either resolves to a municipality, or is excluded for a documented reason keyed on a

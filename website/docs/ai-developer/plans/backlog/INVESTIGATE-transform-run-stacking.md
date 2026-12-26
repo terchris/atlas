@@ -1,6 +1,11 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: investigation
+ref: transform-run-stacking
+status: blocked
+owner: atlas
 ---
 
 # INVESTIGATE: a slow run stacks rather than skips, and two runs then race on one table

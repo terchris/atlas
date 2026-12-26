@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: indicators-schema-coverage
+status: backlog
+owner: atlas
+---
+
 # Investigate: closing the schema.yml description gap on `indicators__*` models
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide a sustainable shape for column-level descriptions across the 23 `models/indicators/indicators__<source>.sql` per-source pass-through models — currently 25 % covered (72 of 288 columns documented), hard to fill by hand, repetitive across sources, but increasingly load-bearing now that `+persist_docs` (PR #89) pushes schema.yml descriptions into `pg_description` and PostgREST → MCP agents see them.
 

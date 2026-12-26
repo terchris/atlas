@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: ssb-pseudo-regions
+status: backlog
+owner: atlas
+---
+
 # INVESTIGATE: SSB's non-kommune regions — 17 permanent referential WARNs
 
 > **IMPLEMENTATION RULES:** Before implementing, read and follow:
@@ -44,8 +52,6 @@ Those are two different questions with potentially different answers:
 applying the answer to all 47 codes would be a fair reading of how this file was previously written,
 and it would be wrong.
 
-
-## Status: Backlog
 
 **Goal**: Get Atlas to **zero permanent WARNs**, by deciding what Svalbard, Jan Mayen, the continental shelf and "unspecified" *are* in the Atlas data model.
 

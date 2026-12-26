@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: ingest-retry-budget
+status: backlog
+owner: atlas
+---
+
 # PLAN: Give the ingest clients a real retry budget — and one implementation instead of three
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: A brief upstream throttle should cost seconds, not a week of data. Today a 429 with a
 short `Retry-After` collapses the whole retry budget to ~4 seconds, and two of our three HTTP

@@ -1,6 +1,11 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: investigation
+ref: brreg-bulk-download-reliability
+status: blocked
+owner: atlas
 ---
 
 # INVESTIGATE: repeated Brreg bulk downloads get less far, not further

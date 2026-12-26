@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: ngo-events-and-minisites
+status: backlog
+owner: atlas
+---
+
 # Investigate: NGO chapter-page events and minisites
 
 > **IMPLEMENTATION RULES:** Before implementing any plan from this investigation, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
 > - [PLANS.md](../../PLANS.md) — Plan structure and best practices
 
-## Status: Backlog (parking lot — not yet investigated)
+*Status note:* (parking lot — not yet investigated)
 
 **Goal**: Decide how, and whether, to enrich Atlas's `dim_chapter` / `dim_activity` model with sub-activity data from NGO websites that go deeper than the per-chapter page — events listings (`localBranchEvents`), minisites for specific programmes (`minisites/*`), and per-activity instructor / capacity / schedule data.
 

@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: supply-frontend-display
+status: backlog
+owner: atlas
+---
+
 # Investigate: Frontend display of NGO supply data
 
 > **IMPLEMENTATION RULES:** Before implementing any plan from this investigation, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
 > - [PLANS.md](../../PLANS.md) — Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide how Atlas's Next.js frontend should surface NGO supply data — chapters, activities, service categories — both as an immediate sanity check that the Red Cross ingest worked, and as the foundation for organisation-neutral views the public personas (Kari, Amira, Lars, Tone, Jonas, Ola) and internal personas (Inger, Arne) will use as more NGOs land.
 

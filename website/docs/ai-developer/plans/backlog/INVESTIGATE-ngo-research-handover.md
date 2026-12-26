@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: ngo-research-handover
+status: backlog
+owner: atlas
+---
+
 # Investigate: Ingesting the NGOs' chapters and activities, using the atlas-research method
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — validated and accepted 2026-10-04 (atlas, urb-agents #1844); PR 2
+*Status note:* validated and accepted 2026-10-04 (atlas, urb-agents #1844); PR 2
 (taxonomy) merged as #555. Q7–Q12 and P1–P13 answered below. No child PLAN drafted yet —
 see Next Steps.
 

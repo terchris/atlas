@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: cloud-agent-source-onboarding
+status: backlog
+owner: atlas
+---
+
 # Investigate: Cloud agents that onboard new ingest sources autonomously
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Set up an asynchronous cloud-agent pipeline that picks one candidate from [`INVESTIGATE-new-norwegian-public-sources.md`](./INVESTIGATE-new-norwegian-public-sources.md), runs the source-onboarding workflow documented in [`website/docs/contributors/ingest-modules.md`](../../../contributors/ingest-modules.md), and opens a PR — all without a human at the keyboard. **Single agent at a time** to keep the design simple: only one Cursor Background Agent runs at a time, eliminating concurrent-pick coordination from scope.
 

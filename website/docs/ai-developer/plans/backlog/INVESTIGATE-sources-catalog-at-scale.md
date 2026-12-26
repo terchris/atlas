@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: sources-catalog-at-scale
+status: backlog
+owner: atlas
+---
+
 # Investigate: A sources catalog surface for `atlas.sovereignsky.no` that holds up at 200 datasets
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide the architecture for a public-facing dataset catalog on the Atlas docs site (`atlas.sovereignsky.no/sources`) whose source of truth is the per-source `manifest.yml` files, and which remains usable when Atlas grows from today's 41 sources to a target of 200+. Inspired structurally by [`tmp.sovereignsky.no`](https://tmp.sovereignsky.no/) ([dev-templates](https://github.com/helpers-no/dev-templates)) but corrected for the higher cardinality, the heterogeneous publisher mix, and the multi-axis filtering that statistical datasets need.
 

@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: zero-touch-ingest-automation
+status: backlog
+owner: atlas
+---
+
 # Plan: zero-touch ingest — nothing should need a human to notice and trigger it
 
 Terje's standing requirement after a cluster reset exposed five manual steps in one night: install or reset Atlas and it must ingest fully automatically, with zero commands typed by a person or an agent.
@@ -6,7 +14,7 @@ Terje's standing requirement after a cluster reset exposed five manual steps in 
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog (phase 1 done, awaiting deploy + verification)
+*Status note:* (phase 1 done, awaiting deploy + verification)
 
 **Last Updated**: 2026-10-01
 

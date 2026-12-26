@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: redcross-branches-private-input
+status: parked
+owner: atlas
+---
+
 # PLAN: decide what `redcross-branches` does when its private input is absent
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: **PARKED** (Terje, 2026-08-25) — decision and design stand; only the data delivery is deferred
+*Status note:* (Terje, 2026-08-25) — decision and design stand; only the data delivery is deferred
 
 **Goal**: Stop `redcross-branches` hard-failing in the cluster, without silently publishing three permanently empty API views.
 

@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: agent-onboarding-friction
+status: backlog
+owner: atlas
+---
+
 # Investigate: what an AI agent hits in its first ten minutes on Atlas, from a report by one that had never seen it
 
 What stops a capable outside consumer — specifically an AI coding agent with no prior knowledge — from going from the API root to working output, and which of the nine findings it filed are real, already solved, or wrong.
@@ -5,8 +13,6 @@ What stops a capable outside consumer — specifically an AI coding agent with n
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Active
 
 **Goal**: Turn a single outside consumer's onboarding report into verified findings, shipped fixes and named open decisions — so the parts that were not shipped immediately do not survive only in a chat log.
 

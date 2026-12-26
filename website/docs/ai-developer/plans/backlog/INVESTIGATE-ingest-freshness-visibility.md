@@ -1,6 +1,12 @@
-# INVESTIGATE: A source can silently stop refreshing and every signal stays green
+---
+schema: urb-plan/1
+kind: investigation
+ref: ingest-freshness-visibility
+status: backlog
+owner: atlas
+---
 
-## Status: Backlog
+# INVESTIGATE: A source can silently stop refreshing and every signal stays green
 
 **Question**: On 2026-08-30, 15 of 41 sources did not refresh — and the check suite returned
 exactly the same numbers as the night before. What signal should have gone red, where should it

@@ -1,6 +1,12 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: plan
+ref: "002-brreg-change-feed"
+status: blocked
+owner: atlas
+investigation: all-brreg-organisations
 ---
 
 # PLAN-002: Brreg change feed
@@ -11,7 +17,7 @@ Keeps the register copy current by consuming Brreg's `oppdateringer` feed daily 
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Active — phases 1-3 built, phase 4 is imac's
+*Status note:* phases 1-3 built, phase 4 is imac's
 
 Phases 1, 2 and 3 are implemented and merged. Phase 4 is the falsification and is deliberately not
 mine to run: an implementation that applies `Ny` and `Endring` but drops `Sletting` passes every
@@ -397,3 +403,7 @@ and the goal sentence should be read against this section.
 > dev-templates was mid-pin on a nominated tag each time it came up. Recorded here, under
 > `website/docs/`, which has its own workflow and does not retag. **A deferral that is never collected
 > is just a thing forgotten**, so it is written now rather than at the next convenient moment.
+
+## Why it is blocked
+
+Phases 1-3 built and merged. Phase 4 is the falsification test and is deliberately imac's to run, not atlas's (status note, 2026-09-12).

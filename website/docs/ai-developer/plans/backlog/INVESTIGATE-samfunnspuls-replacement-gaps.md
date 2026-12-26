@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: samfunnspuls-replacement-gaps
+status: backlog
+owner: atlas
+---
+
 # Investigate: what Atlas is missing before it can replace Samfunnspuls
 
 What a consumer needs from Atlas's DATA and API — not its documentation — to rebuild samfunnspuls.rodekors.no from Atlas alone, established by an outside agent that got 8 minutes from a standing start to a working prototype and then listed what stopped it going further.
@@ -5,8 +13,6 @@ What a consumer needs from Atlas's DATA and API — not its documentation — to
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Turn the second outside-consumer report into verified gaps, sized decisions and a sequence — separating what Atlas can decide alone from what needs Terje, and what is blocked on data that has not arrived.
 

@@ -1,3 +1,12 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: "018-helfo-fastlegestatistikk"
+status: parked
+owner: atlas
+investigation: new-norwegian-public-sources
+---
+
 # Plan: Helfo Fastlegestatistikk — kommune-level GP list coverage
 
 **Phase 1 conclusion: do not proceed to Phase 2.** The investigation's assumed path — a
@@ -10,7 +19,7 @@ scope decision Atlas can resolve on its own.
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — Phase 1 complete. NOT ready to move to `active/`; recommend deferring pending
+*Status note:* Phase 1 complete. NOT ready to move to `active/`; recommend deferring pending
 outreach or an official data-access channel.
 
 **Goal** (as originally framed): add kommune-level GP-list-coverage data — does the kommune have
@@ -143,3 +152,7 @@ candidate formally:
   recommendation" section's Phase 2 list.
 - `website/docs/ai-developer/plans/backlog/1PRIORITY.md` — mark this candidate's row accordingly
   rather than "drafted, ready for Phase 2."
+
+## Why it is parked
+
+Phase 1 found no real backend to trace: no Helsedirektoratet dev-portal API, no raw-file fallback. Set aside pending outreach or an official data-access channel, not a data-design question (status note, 2026-10-03).

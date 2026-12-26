@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: multi-ngo-supply-model-extensions
+status: backlog
+owner: atlas
+---
+
 # Investigate: Multi-NGO supply data-model extensions
 
 > **IMPLEMENTATION RULES:** Before implementing any plan from this investigation, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
 > - [PLANS.md](../../PLANS.md) — Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Capture three data-model extensions that surfaced during the Folkehjelp investigation but are multi-NGO concerns — `dim_chapter.source_url`, `dim_chapter.chapter_subtype`, and the `chapter_kommune_coverage` link table that lets `chapter_level='regional'` rows declare which kommuner they serve. All three apply to every NGO Atlas ingests, not only Folkehjelp.
 

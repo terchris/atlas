@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: data-discovery-surface
+status: backlog
+owner: atlas
+---
+
 # Investigate: Data discovery & innovation surface — what should innovators (humans + LLMs) actually use to find, understand, and query Atlas data
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide the surface stack — **discovery** (browse / search / lineage), **query / semantic** (typed joins, measures, programmatic access), and **governance** (auth, rate-limit, audit) — that exposes Atlas's `marts.*` data to innovators (developers, developers paired with LLMs, researchers). Output is a per-surface decision plus a map of which UIS-stack services play which role, and which surfaces are deferred. Not the implementation — that follows in one or more PLANs once decisions land.
 

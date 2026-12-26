@@ -1,10 +1,17 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: indicators-schema-generator
+status: backlog
+owner: atlas
+investigation: indicators-schema-coverage
+---
+
 # PLAN: Generate `indicators__*` schema.yml from manifest dimensions
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Replace hand-edited `models/indicators/schema.yml` (currently 25 % column coverage) with a generated artefact derived from each source's `manifest.yml` dimensions + a shared conformed-columns dict + period-pattern templates. After this PLAN ships, adding a new ingest source means authoring `dimensions:` in `manifest.yml` once — every column description in marts/api_v1/PostgREST/dbt-docs/MCP is filled automatically.
 

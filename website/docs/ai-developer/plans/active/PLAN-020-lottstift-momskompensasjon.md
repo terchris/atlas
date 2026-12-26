@@ -1,3 +1,12 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: "020-lottstift-momskompensasjon"
+status: blocked
+owner: atlas
+investigation: new-norwegian-public-sources
+---
+
 # Plan: Lottstift momskompensasjon — VAT compensation to voluntary organisations
 
 Ingests Lotteri- og stiftelsestilsynet's (Lottstift) annual VAT-compensation allocations to
@@ -11,7 +20,7 @@ Phase 1.1).
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Active — Phases 1-3 DONE, Phase 4 (deploy) submitted, awaiting imac + ops-dev
+*Status note:* Phases 1-3 DONE, Phase 4 (deploy) submitted, awaiting imac + ops-dev
 
 **Goal**: Add `lottstift-momskompensasjon` as a served Atlas source — per-kommune, per-year state
 grant totals to voluntary organisations, completing the "Norwegian NGO sector at organisational +
@@ -294,3 +303,7 @@ organisation regardless of which year's file is being read.
 - `website/docs/ai-developer/plans/backlog/INVESTIGATE-new-norwegian-public-sources.md` (mark
   both halves of §9 shipped)
 - `website/docs/ai-developer/plans/backlog/1PRIORITY.md` (mark shipped)
+
+## Why it is blocked
+
+Phases 1-3 done, Phase 4 (deploy) submitted 2026-10-04 and awaiting imac + ops-dev.

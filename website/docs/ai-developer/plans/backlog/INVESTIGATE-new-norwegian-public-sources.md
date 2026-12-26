@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: new-norwegian-public-sources
+status: backlog
+owner: atlas
+---
+
 # Investigate: New Norwegian public-data sources to ingest
 
 > **IMPLEMENTATION RULES:** Before implementing any plan from this investigation, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
 > - [PLANS.md](../../PLANS.md) — Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Pick the next batch of Norwegian public-data sources Atlas should ingest. Atlas's catalogue currently has 38 implemented sources (mostly SSB + FHI, all kommune-resolved). The companion investigation [`INVESTIGATE-reports-and-indicators-from-catalogue.md`](./INVESTIGATE-reports-and-indicators-from-catalogue.md) has scoped 10 reports those 38 sources can support — several of which have *named per-column gaps* (no NAV welfare-claim signal in Report 4, no IMDi integration data in Report 8, no crime axis at all, etc.). This file picks which gap-filling sources to onboard, in what order, with the source-specific quirks already worked out so each one becomes a thin PLAN-*.md afterwards.
 
@@ -421,7 +427,7 @@ described was not found and may not exist in this form.
 ### 11. Valgresultat API
 
 ✅ **Phase 1 checked live 2026-10-04 — real, reachable, genuinely different mechanism and
-coverage than this row describes. Drafted as [`PLAN-021-valgresultat-kommunestyrevalg.md`](./PLAN-021-valgresultat-kommunestyrevalg.md).**
+coverage than this row describes. Drafted as [`PLAN-021-valgresultat-kommunestyrevalg.md`](../active/PLAN-021-valgresultat-kommunestyrevalg.md).**
 The URL below is a press/info page, not the API — the real base is `https://valgresultat.no/api/`,
 a real anonymous HAL+JSON REST API confirmed live. Coverage starts **2009**, not 1999 (the API's
 own root listing has nothing earlier). Hierarchy is `land → fylke → kommune`, one HTTP call per

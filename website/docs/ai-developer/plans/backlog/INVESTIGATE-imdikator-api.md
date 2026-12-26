@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: imdikator-api
+status: backlog
+owner: atlas
+---
+
 # Investigate: IMDikator's API, for the two IMDi indicators bosettingstall doesn't cover
 
 Whether IMDikator's backend can be reverse-engineered to serve `imdi-innvandringsgrunn-kjonn`
@@ -8,8 +16,6 @@ cover.
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Determine whether IMDikator's API can be reverse-engineered well enough to ingest
 `imdi-innvandringsgrunn-kjonn` and `imdi-landbakgrunn` — or whether a different source needs to be

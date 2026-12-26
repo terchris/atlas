@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: data-freshness-surface
+status: backlog
+owner: atlas
+---
+
 # Investigate: Data freshness surface
 
 > **IMPLEMENTATION RULES:** Before implementing any plan from this investigation, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
 > - [PLANS.md](../../PLANS.md) — Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Define how Atlas surfaces data-freshness signals to personas (journalists, kommune case workers, policy analysts) so they can judge whether what they see is timely enough to act on — without overwhelming the page with per-source timestamps.
 

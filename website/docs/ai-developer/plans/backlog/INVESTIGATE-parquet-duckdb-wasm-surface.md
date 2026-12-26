@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: parquet-duckdb-wasm-surface
+status: backlog
+owner: atlas
+---
+
 # Investigate: Parquet + DuckDB-WASM as the analytical surface
 
 Whether Atlas should publish its large tables as Parquet snapshots that consumers query in the browser with DuckDB-WASM, instead of serving every analytical query from PostgREST.
@@ -5,8 +13,6 @@ Whether Atlas should publish its large tables as Parquet snapshots that consumer
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide whether a published-file analytical surface (Parquet + client-side DuckDB) should sit beside PostgREST, and if so what it contains, where it is hosted, and how it is produced.
 

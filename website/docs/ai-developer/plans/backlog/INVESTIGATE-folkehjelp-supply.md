@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: folkehjelp-supply
+status: backlog
+owner: atlas
+---
+
 # Investigate: Norsk Folkehjelp supply ingest
 
 > **IMPLEMENTATION RULES:** Before implementing any plan from this investigation, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
 > - [PLANS.md](../../PLANS.md) — Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: Decide how to ingest Norsk Folkehjelp's lokallag and per-chapter activities into Atlas. Unlike Red Cross, NF exposes no public API — sources are server-rendered HTML at `folkehjelp.no/lokallag/{slug}` plus the Brreg open Enhetsregister. Settle the NF-specific source surface, chapter-identity model (web vs Brreg), and the activity → service_category mapping for NF's 6-bin taxonomy.
 

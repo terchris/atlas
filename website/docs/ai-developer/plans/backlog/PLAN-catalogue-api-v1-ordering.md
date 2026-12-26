@@ -1,10 +1,16 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: catalogue-api-v1-ordering
+status: backlog
+owner: atlas
+---
+
 # PLAN: The catalogue cannot see `api_v1` views added in the same cycle
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
-
-## Status: Backlog
 
 **Goal**: `/data` lists every queryable endpoint. Today it lists every `api_v1` view **except the
 ones added most recently**, and nobody would notice unless they counted.

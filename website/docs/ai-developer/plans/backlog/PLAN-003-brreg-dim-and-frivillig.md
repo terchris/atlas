@@ -1,6 +1,12 @@
 ---
 mdx:
   format: md
+schema: urb-plan/1
+kind: plan
+ref: "003-brreg-dim-and-frivillig"
+status: parked
+owner: atlas
+investigation: all-brreg-organisations
 ---
 
 # PLAN-003: Brreg dimension and Frivillighetsregisteret enrichment
@@ -11,7 +17,7 @@ Turns the raw register and its change feed into a current-state marts dimension,
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Active — phases 1-3 built, 4.1 and 4.3 closed as already-satisfied, 4.5 outstanding
+*Status note:* phases 1-3 built, 4.1 and 4.3 closed as already-satisfied, 4.5 outstanding
 
 Phases 1, 2 and 3 are implemented and running on the half-hourly cadence. Phase 4 is **deliberately
 incomplete**, and on re-reading the code against this plan on 2026-09-13, **not for the reason it
@@ -36,7 +42,7 @@ curated, and the curated/derived boundary legible in the schema.
 
 **Last Updated**: 2026-09-13
 
-**Investigation**: [INVESTIGATE-all-brreg-organisations](../backlog/INVESTIGATE-all-brreg-organisations.md)
+**Investigation**: [INVESTIGATE-all-brreg-organisations](INVESTIGATE-all-brreg-organisations.md)
 **Prerequisites**: PLAN-001 and PLAN-002 — there is nothing to reconcile without a snapshot and a feed
 **Priority**: High
 
@@ -65,7 +71,7 @@ GET /frivillighetsregisteret/api/frivillige-organisasjoner
 🟢 **`icnpoKategorier` arrives natively** — `{"icnpoNummer": "9100", "kategori":
 "ICNPOKategori.internasjonaleOrganisasjoner"}`. Enhetsregisteret does not carry it. This is
 **candidate #9** of
-[INVESTIGATE-new-norwegian-public-sources](../backlog/INVESTIGATE-new-norwegian-public-sources.md),
+[INVESTIGATE-new-norwegian-public-sources](INVESTIGATE-new-norwegian-public-sources.md),
 which is not superseded by Terje's decision — it is the enrichment half of it.
 
 ⚠️ `registrert_i_frivillighetsregisteret` in Enhetsregisteret says **which** organisations are
@@ -184,7 +190,7 @@ voluntary. Only the dedicated register says **what they do**. The flag is not a 
       **Pricing, since it is mine to set:** the debug-log method on a clean host, **whenever a clean
       host exists for another reason.** A clean host today means a fresh install plus a bootstrap, and
       a bootstrap is the one thing currently under a do-not-retry hold
-      ([INVESTIGATE-brreg-bulk-download-reliability](../backlog/INVESTIGATE-brreg-bulk-download-reliability.md)).
+      ([INVESTIGATE-brreg-bulk-download-reliability](INVESTIGATE-brreg-bulk-download-reliability.md)).
       **Spending a bulk download to price a CTE is the wrong trade.**
 
       ⚠️ **What the number can and cannot do, so whoever prices it later is not misled by this task's
@@ -221,7 +227,7 @@ comparison is imac's, and is named as the thing that could reverse it.
       will fail otherwise.
 - [x] 2.5 Join `forretningsadresse.kommunenummer` to `dim_kommune`. ⚠️ Expect misses: this is the same
       family as the 47 non-kommune codes in
-      [INVESTIGATE-ssb-pseudo-regions](../backlog/INVESTIGATE-ssb-pseudo-regions.md) — configure
+      [INVESTIGATE-ssb-pseudo-regions](INVESTIGATE-ssb-pseudo-regions.md) — configure
       `severity: warn`, do not fail the build, and do not invent an answer to a question that is open
       with Terje (#700).
 
@@ -327,7 +333,7 @@ The published view carries `navn`, `kommune_nr`, `naeringskode1_kode`, `is_activ
 `registrert_i_frivillighetsregisteret`, `icnpo_nummer` and `icnpo_kategori` across all ~1.17M
 organisations. *"Which voluntary organisations in ICNPO category X are active in kommune Y"* is one
 filtered request against an endpoint that exists today. So the opening question of
-[INVESTIGATE-all-brreg-organisations](../backlog/INVESTIGATE-all-brreg-organisations.md) — how Atlas
+[INVESTIGATE-all-brreg-organisations](INVESTIGATE-all-brreg-organisations.md) — how Atlas
 could hold every organisation in Brønnøysundregistrene — **is answered by what has already shipped.**
 
 ⚠️ I told ops-dev on urb-agents #805 that we had *"built the foundation for the question and not yet
@@ -473,7 +479,7 @@ editorial (what `api_v1.ngo_index` is *for*), so it belongs to ops-dev or Terje,
 
       🔵 **One thing the publication triggered rather than deferred:** NLOD 2.0 requires attribution to
       accompany redistributed data. It had been parked in
-      [INVESTIGATE-nlod-attribution](../backlog/INVESTIGATE-nlod-attribution.md) as a repo-wide gap,
+      [INVESTIGATE-nlod-attribution](INVESTIGATE-nlod-attribution.md) as a repo-wide gap,
       and parking it stopped being an option the moment Atlas republished Brreg openly. The attribution
       now rides in the view's own `COMMENT ON VIEW`, where PostgREST surfaces it in the OpenAPI output
       — a consumer querying the endpoint has no reason to go and find `meta_sources`, and a view
@@ -598,4 +604,8 @@ this one does, and it is the reason worth keeping.
 - **Underenheter** — follow-on plan (ops-dev, #711).
 - **A public endpoint for the register** — ~~Terje's decision, 2026-09-11~~ **reversed 2026-09-12**;
   see phase 4 task 4.4. `api_v1.brreg_enhet` is published.
-- **NLOD attribution across Atlas** — [INVESTIGATE-nlod-attribution](../backlog/INVESTIGATE-nlod-attribution.md).
+- **NLOD attribution across Atlas** — [INVESTIGATE-nlod-attribution](INVESTIGATE-nlod-attribution.md).
+
+## Why it is parked
+
+4.1 and 4.3 closed as already-satisfied 2026-09-13. Only 4.5 (retire raw.brreg_enheter, independent of 4.1, unblocked) remains and has sat untouched since -- parking so active/ reflects real in-flight work; unpark when picked up.

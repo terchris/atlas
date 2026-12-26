@@ -1,10 +1,18 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: ingest-ci-gates
+status: parked
+owner: atlas
+---
+
 # PLAN: Make the ingest gates real — fix the ajv typecheck break, run typecheck + tests in CI
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
 > - [WORKFLOW.md](../../WORKFLOW.md) - The implementation process
 > - [PLANS.md](../../PLANS.md) - Plan structure and best practices
 
-## Status: Backlog — **phases 1 and 2 shipped 2026-08-25**; only phase 3 (the C12 move to Node 24) remains, and it needs a real Node 24 to validate against rather than an assumption
+*Status note:* **phases 1 and 2 shipped 2026-08-25**; only phase 3 (the C12 move to Node 24) remains, and it needs a real Node 24 to validate against rather than an assumption
 
 **Goal**: Make `atlas-data/ingest`'s typecheck and test gates both *pass* and *actually run in CI*, so the PR gates named in `CLAUDE.md` mean something.
 
@@ -141,3 +149,7 @@ Full gate suite green on Node 24, and the image builds and boots its gRPC server
 
 - The dbt gates (`dbt build`, `check-osmosis.sh`) — they need a live database in CI, which is its own decision.
 - The 194 Dependabot advisories GitHub reports on the default branch. Real, and separate.
+
+## Why it is parked
+
+Phases 1-2 shipped 2026-08-25. Phase 3 (move to Node 24) needs a real Node 24 to validate against, and ops was explicit that runtimes do not change under active work -- set aside pending the fleet-wide Node 24 rollout.
