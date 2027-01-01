@@ -10,4 +10,4 @@ The full contributor guide for adding, changing, and reviewing data pipelines li
 
 GitHub renders this file at `<repo>/CONTRIBUTING.md` when someone clicks "Contributing" on the repo page. Everything that used to live here moved to the public guides above so there's a single source of truth.
 
-If you're an AI agent working on the repo, also see [`/CLAUDE.md`](../CLAUDE.md) for the agent-specific reading order (PLANS.md, WORKFLOW.md, GIT.md, WORKTREE.md).
+If you're an AI agent working on the repo, also see [`/CLAUDE.md`](../CLAUDE.md) for the agent-specific reading order (URB-PLANS.md, URB-WORKFLOW.md, URB-GIT.md, project.md).

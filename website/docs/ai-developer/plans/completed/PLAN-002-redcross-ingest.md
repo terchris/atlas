@@ -32,7 +32,7 @@ Five phases, ~5–7h. The ingest dump is static (per [Q39](INVESTIGATE-ngo-suppl
 - `marts.dim_activity` — first time built. SELECT DISTINCT from `supply__*_branch_activities`.
 - `marts.fact_chapter_activities` — first time built. JOINs supply__*_branch_activities to dim_chapter and dim_activity for `chapter_id` and `activity_id`.
 
-**Decision-points specific to PLAN-002** (per [PLANS.md](../../PLANS.md#decision-point-ids-qn) `[P2.Q<N>]` convention):
+**Decision-points specific to PLAN-002** (per [PLANS.md](../../PLANS.md) `[P2.Q<N>]` convention):
 
 - **[P2.Q1]** **Static dump path**: read from `docs/research/api-getOrganizations-output-21apr26.json` (existing location). Don't move/duplicate. The dump is a research artifact; the ingest just consumes it. When the live API client lands later, it'll write to the same `raw.*` tables with no other changes.
 - **[P2.Q2]** **Per-NGO staging models follow the `supply__<ngo_slug>_<entity>` naming pattern**, mirroring the existing `indicators__<source_id>` convention. Two models per NGO: `supply__redcross_branches`, `supply__redcross_branch_activities`. PLAN-003 adds `supply__folkehjelp_chapters`, etc.

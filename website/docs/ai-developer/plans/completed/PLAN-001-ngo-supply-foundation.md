@@ -31,7 +31,7 @@ Two real seeds, plus the documentation/ERD wiring. Estimated ~3–4 h.
 - `fact_chapter_activities` — also waits for PLAN-002 (first ingest = first data).
 - `fact_kommune_supply` aggregate — deferred per [Q37](INVESTIGATE-ngo-supply-data-model.md#decisions-resolved-during-planning-2026-04-23-conversation) (rollup added only if performance demands).
 
-**Decision-points specific to PLAN-001** (per [PLANS.md](../../PLANS.md#decision-point-ids-qn) `[Q<N>]` convention):
+**Decision-points specific to PLAN-001** (per [PLANS.md](../../PLANS.md) `[Q<N>]` convention):
 
 - **[P1.Q1]** **Defer `dim_chapter` + `dim_activity` to PLAN-002** rather than ship empty stub models in PLAN-001. Recommendation: defer. Stubs add no value (vacuous tests, empty tables in the ERD, no data to query). Schemas are captured in the investigation; PLAN-002 reads them.
 - **[P1.Q2]** **Initial NGO list scope**: ~10 Tier A NGOs from `ngo-landscape.md` (Røde Kors, Folkehjelp, Nasjonalforeningen, N.K.S., Speiderforbundet, 4H, Frelsesarmeen, Kirkens Bymisjon, Mental Helse, LHL, Diabetesforbundet — 11 candidates). Add Tier B/C orgs in follow-up plans if needed.
