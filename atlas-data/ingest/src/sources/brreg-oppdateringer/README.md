@@ -37,7 +37,7 @@ change-type test still passes, because the types it mishandles never arrive.
 
 ⚠️ `lib/brreg/client.ts`'s `paginate()` is exactly this pattern. It is correct for every other Brreg
 endpoint and wrong for this one. A source-text test asserts this module contains neither `page=` nor
-`_links.next` nor `paginate` — see `__tests__/parse.test.ts`, and `project-atlas.md` on absence-guards.
+`_links.next` nor `paginate` — see `__tests__/parse.test.ts`, and `project.md` on absence-guards.
 
 **2. Reading `body._embedded.oppdaterteEnheter`.** Once caught up, the response is:
 

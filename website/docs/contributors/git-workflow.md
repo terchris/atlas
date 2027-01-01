@@ -3,7 +3,7 @@
 Atlas follows a simple feature-branch + squash-merge flow. The agent-oriented detail (the safety rules an AI agent should follow before running `git` commands, multi-agent coordination) lives separately:
 
 - **For humans contributing manually** — read this page; it covers the day-to-day commands.
-- **For AI agents working on the repo** — read [`/website/docs/ai-developer/GIT.md`](../ai-developer/GIT.md) (safety rules, confirmation requirements) and [`/website/docs/ai-developer/WORKTREE.md`](../ai-developer/WORKTREE.md) (multi-agent worktree usage).
+- **For AI agents working on the repo** — read [`/website/docs/ai-developer/URB-GIT.md`](../ai-developer/URB-GIT.md) (safety rules, confirmation requirements) and [`/website/docs/ai-developer/project.md`](../ai-developer/project.md) (multi-agent worktree usage, if this project needs it).
 
 ---
 
@@ -84,9 +84,9 @@ Atlas is worked on **concurrently** by multiple Claude agents and a human. This 
 - Avoid long-running uncommitted state — commit often, push often.
 - If you find unexpected files in `git status`, **investigate before deleting**. They may be in-progress work from another agent or the human.
 
-For agent-specific safety rules (confirmation requirements before destructive ops), see [`/website/docs/ai-developer/GIT.md`](../ai-developer/GIT.md).
+For agent-specific safety rules (confirmation requirements before destructive ops), see [`/website/docs/ai-developer/URB-GIT.md`](../ai-developer/URB-GIT.md).
 
-For the worktree-based pattern that lets multiple agents work on the same repo without colliding on the working tree, see [`/website/docs/ai-developer/WORKTREE.md`](../ai-developer/WORKTREE.md).
+For the worktree-based pattern that lets multiple agents work on the same repo without colliding on the working tree, see [`/website/docs/ai-developer/project.md`](../ai-developer/project.md).
 
 ---
 
@@ -102,7 +102,7 @@ For the worktree-based pattern that lets multiple agents work on the same repo w
 
 ## Cross-references
 
-- [`/website/docs/ai-developer/GIT.md`](../ai-developer/GIT.md) — agent-specific git safety rules (confirmation requirements, what AI must not do without approval)
-- [`/website/docs/ai-developer/WORKTREE.md`](../ai-developer/WORKTREE.md) — git worktree usage for multi-agent / parallel work
+- [`/website/docs/ai-developer/URB-GIT.md`](../ai-developer/URB-GIT.md) — agent-specific git safety rules (confirmation requirements, what AI must not do without approval)
+- [`/website/docs/ai-developer/project.md`](../ai-developer/project.md) — git worktree usage for multi-agent / parallel work, if this project needs it
 - [testing.md](./testing.md) — what to run locally before opening a PR
 - [adding-a-source.md § PR checklist](./adding-a-source.md#pr-checklist) — the full pre-merge checklist for data-source PRs

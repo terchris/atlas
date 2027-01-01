@@ -209,7 +209,7 @@ User confirms ERD has the new node; dbt build is green.
 
 ---
 
-## Decision-points specific to PLAN-001-multi-ngo (per [PLANS.md](../../PLANS.md#decision-point-ids-qn))
+## Decision-points specific to PLAN-001-multi-ngo (per [PLANS.md](../../PLANS.md))
 
 Two implementation-level choices the plan leaves to the implementer:
 

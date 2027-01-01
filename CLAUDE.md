@@ -8,25 +8,26 @@ The repo uses the URB AI-developer workflow. **Before doing anything else, read 
 
 ## Start here (in order)
 
-1. **[`website/docs/ai-developer/project-atlas.md`](website/docs/ai-developer/project-atlas.md)** —
+1. **[`website/docs/ai-developer/project.md`](website/docs/ai-developer/project.md)** —
    the authoritative description of *this* repo: what it is, where code lives, which commands to
    run, which framework docs apply, and the non-negotiable contracts. **Read this first.**
-2. **[`website/docs/ai-developer/README.md`](website/docs/ai-developer/README.md)** — how the
-   AI-developer system works and the full reading order.
-3. Reference these as needed — only if `project-atlas.md` says they apply:
-   - [WORKFLOW.md](website/docs/ai-developer/WORKFLOW.md) — idea → plan → implementation
-   - [PLANS.md](website/docs/ai-developer/PLANS.md) — plan/investigation structure
-   - [GIT.md](website/docs/ai-developer/GIT.md) — git safety; this repo is GitHub, so `gh` applies
-   - [WORKTREE.md](website/docs/ai-developer/WORKTREE.md) — multi-agent worktree safety
+2. **[`website/docs/ai-developer/URB-README.md`](website/docs/ai-developer/URB-README.md)** —
+   how the AI-developer system works and the full reading order.
+3. Reference these as needed — only if `project.md` says they apply:
+   - [URB-WORKFLOW.md](website/docs/ai-developer/URB-WORKFLOW.md) — idea → plan → implementation
+   - [URB-PLANS.md](website/docs/ai-developer/URB-PLANS.md) — plan/investigation structure
+   - [URB-GIT.md](website/docs/ai-developer/URB-GIT.md) — git safety; this repo is GitHub, so `gh`
+     applies
+   - multi-agent worktree safety — not a shared page here; see `project.md` if this project
+     needs it
    - [SERVING-A-SOURCE.md](website/docs/ai-developer/SERVING-A-SOURCE.md) — **read before
      modelling or publishing a source.** What goes wrong between ingest and a consumer trusting
      the result, written from defects that happened, with which gate catches each one and which
      are only documented
-   - [SECURITY.md](website/docs/ai-developer/SECURITY.md) — **read before writing anything into
-     this repo or the published site; the repo is public**
-   - [AZURE-DEVOPS.md](website/docs/ai-developer/AZURE-DEVOPS.md) — not applicable here
-   - [DEVCONTAINER.md](website/docs/ai-developer/DEVCONTAINER.md) — not applicable; there is no
-     devcontainer
+   - [URB-SECURITY.md](website/docs/ai-developer/URB-SECURITY.md) and the security specifics in
+     `project.md` — **read before writing anything into this repo or the published site; the repo
+     is public**
+   - devcontainer — not applicable; there is no devcontainer (`project.md` says so)
 
 **Fleet coordination is not in this repo.** The protocol lives in `terchris/urb-agents`
 (`protocol/communication.md`), read remotely — do not clone urb-agents and do not copy `protocol/`
@@ -34,9 +35,16 @@ here. This agent's mailbox is `mailboxes/atlas/inbox/`. Do not revive `talk/` or
 fleet bus.
 
 Plans live in [`website/docs/ai-developer/plans/`](website/docs/ai-developer/plans/) (`backlog/`,
-`active/`, `completed/`). Current triage is
-[`plans/backlog/1PRIORITY.md`](website/docs/ai-developer/plans/backlog/1PRIORITY.md). Keep it true
-on a change, not on a timer.
+`active/`, `completed/`) and are managed by the `urb plan` commands described in
+[URB-PLANS.md](website/docs/ai-developer/URB-PLANS.md) and
+[URB-WORKFLOW.md](website/docs/ai-developer/URB-WORKFLOW.md) — not by moving or hand-editing a
+plan file. `plans/plan-rules.yaml` now exists in this repo (written by `urb plan init`), but
+existing plan files have not yet been adopted into the new front-matter convention
+(`urb plan adopt`); until that runs, `urb plan check`/`urb plan list` read their state from the
+text and folder the old way, same as before. Current triage is
+[`plans/backlog/1PRIORITY.md`](website/docs/ai-developer/plans/backlog/1PRIORITY.md) (the shared
+pages call this `priority.md`; this repo keeps the old name). Keep it true on a change, not on a
+timer.
 
 ## The three surfaces
 

@@ -19,7 +19,7 @@ It's deliberately **separate from**:
 
 Sibling docs that **live under `docs/` in this folder**:
 
-- [`docs/ai-developer/`](docs/ai-developer/) — implementation plans, agent workflow, planning conventions. Moved here in PLAN-003 phase 1 (matches the devcontainer-toolbox pattern). Repo-root `CLAUDE.md` points agents at `website/docs/ai-developer/PLANS.md`, `WORKFLOW.md`, etc.
+- [`docs/ai-developer/`](docs/ai-developer/) — implementation plans, agent workflow, planning conventions. Moved here in PLAN-003 phase 1 (matches the devcontainer-toolbox pattern). Repo-root `CLAUDE.md` points agents at `website/docs/ai-developer/URB-PLANS.md`, `URB-WORKFLOW.md`, etc.
 - [`docs/contributors/`](docs/contributors/) — public contributor onboarding (lands across PLAN-003 phases 2–4: `dbt-osmosis.md`, `check-osmosis.md`, `adding-a-source.md`, `setup.md`, `data-journey.md`, etc.).
 
 ## Why Docusaurus-shaped

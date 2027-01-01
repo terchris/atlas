@@ -256,7 +256,7 @@ All gates pass. User confirms by reading the three new README/docs files and agr
 
 ---
 
-## Decision-points specific to PLAN-001-scraping (per [PLANS.md](../../PLANS.md#decision-point-ids-qn))
+## Decision-points specific to PLAN-001-scraping (per [PLANS.md](../../PLANS.md))
 
 All four items were implementation-level choices; all resolved before handing the plan to implementation.
 

@@ -721,7 +721,7 @@ cross-check's renumbering (§D above) and still says `PLAN-008-imdi-bosettingsta
 one: `PLAN-009-imdi-bosetting.md`, `PLAN-010-udir-gsi.md`. Confirmed 2026-10-01 while drafting the
 IMDi plan — use that block's numbers, not this section's.
 
-Atlas's [PLANS.md `Splitting Investigations into Multiple Plans`](../../PLANS.md#splitting-investigations-into-multiple-plans) section says: group by dependency and risk, group by completeness, keep optional/deferred work separate. Applied here:
+Atlas's [PLANS.md `Splitting Investigations into Multiple Plans`](../../PLANS.md) section says: group by dependency and risk, group by completeness, keep optional/deferred work separate. Applied here:
 
 **Phase 0 — none.** Dropped 2026-10-01: `PLAN-001-new-provider-enum-and-period-monthly.md` assumed a closed `provider` enum and existing `dim_period`/`dim_indicator` tables, none of which exist (see correction above). The provider half is satisfied per-source via `publishers.yaml` (NAV/IMDi/Udir/Husbanken entries landed in #486); the period-grain and sensitivity-flag halves are per-source modelling decisions, not prerequisites. Nothing to prep — go straight to Phase 1.
 

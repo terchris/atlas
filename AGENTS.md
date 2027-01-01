@@ -7,14 +7,15 @@ as [`CLAUDE.md`](CLAUDE.md) — see that file for the full Start-Here reading or
 
 - This repo is **`atlas`** — an open semantic layer over Norwegian public data and NGO supply
   data, published through a public PostgREST API.
-- Read [`website/docs/ai-developer/project-atlas.md`](website/docs/ai-developer/project-atlas.md)
+- Read [`website/docs/ai-developer/project.md`](website/docs/ai-developer/project.md)
   first; it is the authoritative project doc.
-- Read [`website/docs/ai-developer/README.md`](website/docs/ai-developer/README.md) next for the
-  AI-developer workflow.
+- Read [`website/docs/ai-developer/URB-README.md`](website/docs/ai-developer/URB-README.md) next
+  for the AI-developer workflow.
 - Plans live in [`website/docs/ai-developer/plans/`](website/docs/ai-developer/plans/).
 - Fleet work arrives in `mailboxes/atlas/inbox/` (`terchris/urb-agents`), not in this repo.
 - 🔴 This repository is **public** — read
-  [SECURITY.md](website/docs/ai-developer/SECURITY.md) before writing anything sensitive.
+  [URB-SECURITY.md](website/docs/ai-developer/URB-SECURITY.md) and the security specifics in
+  `project.md` before writing anything sensitive.
 
 If instructions conflict, `CLAUDE.md` and task-specific runbooks under
 `website/docs/ai-developer/` win.

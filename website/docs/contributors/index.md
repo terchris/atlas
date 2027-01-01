@@ -86,7 +86,7 @@ The external HTTP API at `api-atlas.helpers.no` is a **PostgREST** instance proj
 
 ### "I want to know how PRs work"
 
-→ [git-workflow.md](./git-workflow.md). Branch naming, commit messages, multi-agent safety. For the agent-specific safety rules see [`/website/docs/ai-developer/GIT.md`](../ai-developer/GIT.md).
+→ [git-workflow.md](./git-workflow.md). Branch naming, commit messages, multi-agent safety. For the agent-specific safety rules see [`/website/docs/ai-developer/URB-GIT.md`](../ai-developer/URB-GIT.md).
 
 ---
 
