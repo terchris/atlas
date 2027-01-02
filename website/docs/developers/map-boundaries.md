@@ -53,7 +53,7 @@ from `dim_kommune` when the file is built.
 ```js
 const [geo, rows] = await Promise.all([
   fetch('https://atlas.sovereignsky.no/geo/kommuner.geojson').then(r => r.json()),
-  fetch('https://api-atlas.urbalurba.com/coverage_gap_barnefattigdom?select=kommune_nr,value_pct')
+  fetch('https://api-atlas.urbalurba.no/coverage_gap_barnefattigdom?select=kommune_nr,value_pct')
     .then(r => r.json()),
 ]);
 

@@ -41,10 +41,12 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { ATLAS_API_BASE_URL } from '../hosts.mjs';
+
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, '../static/geo/kommuner.geojson');
 const API = 'https://ws.geonorge.no/kommuneinfo/v1';
-const ATLAS_API = 'https://api-atlas.urbalurba.com';
+const ATLAS_API = ATLAS_API_BASE_URL;
 
 const argTol = process.argv.indexOf('--tolerance');
 const TOLERANCE = argTol > -1 ? Number(process.argv[argTol + 1]) : 0.0003;
