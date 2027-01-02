@@ -26,6 +26,15 @@ export const ATLAS_SITE_BASE_URL =
  * Default is what works TODAY, measured — not what looks symmetrical with the
  * site URL. The previous value was inferred by analogy from the line above and
  * never resolved.
+ *
+ * 🔴 Moved from `.com` to `.no` 2027-01-02 (urb-agents #3175): `.com` is
+ * being retired from the fleet (Terje's 2027-01-02 decision, #3146/#3174) —
+ * `.no` is now independent, seeded production, confirmed serving the same
+ * document (`diff` on both bodies: identical, both 200, both
+ * `application/openapi+json`; the live `host` field inside the document had
+ * already moved to `.no` on both domains before this edit, since they share
+ * the same UIS `openapi-server-proxy-uri` config). `.com` still answers as of
+ * this edit; it is not yet gone, but nothing here should depend on it any more.
  */
 export const ATLAS_API_BASE_URL =
-  process.env.ATLAS_API_BASE_URL || 'https://api-atlas.urbalurba.com';
+  process.env.ATLAS_API_BASE_URL || 'https://api-atlas.urbalurba.no';

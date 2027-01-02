@@ -132,10 +132,13 @@ const config: Config = {
           //   CORS   GET responses carry access-control-allow-origin: *,
           //          measured from a browser Origin (see above).
           //   host   UIS 1.6.143 set openapi-server-proxy-uri, so the live
-          //          document names api-atlas.urbalurba.com:443 / https
+          //          document named api-atlas.urbalurba.com:443 / https
           //          instead of a bind-all placeholder. The derived URL
           //          answers 200, checked — a correct-looking field is not
-          //          a working one (urb-agents #1414).
+          //          a working one (urb-agents #1414). 🔴 The domain in the
+          //          live `host` field moved to .no on 2027-01-02 (#3175,
+          //          `.com` is being retired from the fleet) — read from
+          //          `ATLAS_API_BASE_URL` below, not from this comment.
           //
           // 🔴 THIS IS WHY THE PAGE CANNOT GO STALE AGAIN. static/openapi.json
           // was a generated copy of live state committed to the repo, and it
@@ -159,7 +162,7 @@ const config: Config = {
           // the explicit port. Swagger 2.0 allows it and the URL resolves;
           // Scalar will display it. Not worth reintroducing a rewrite — and a
           // rewrite is exactly what we are removing — for six characters.
-          url: 'https://api-atlas.urbalurba.com/',
+          url: `${ATLAS_API_BASE_URL}/`,
         },
       },
     ],
