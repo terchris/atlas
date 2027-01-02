@@ -137,8 +137,8 @@ const config: Config = {
           //          answers 200, checked — a correct-looking field is not
           //          a working one (urb-agents #1414). 🔴 The domain in the
           //          live `host` field moved to .no on 2027-01-02 (#3175,
-          //          `.com` is being retired from the fleet) — read from
-          //          `ATLAS_API_BASE_URL` below, not from this comment.
+          //          `.com` is moving to the iMac, not leaving the fleet) —
+          //          read from `ATLAS_API_BASE_URL` below, not this comment.
           //
           // 🔴 THIS IS WHY THE PAGE CANNOT GO STALE AGAIN. static/openapi.json
           // was a generated copy of live state committed to the repo, and it
